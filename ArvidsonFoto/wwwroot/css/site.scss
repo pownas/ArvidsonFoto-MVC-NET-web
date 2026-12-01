@@ -1433,6 +1433,56 @@ body {
         }
     }
 
+    .btn-solid.theme-primary {
+        --bs-theme-bg: #0056b3;
+        --bs-theme-contrast: #fff;
+        --bs-theme-border: #004080;
+        --bs-theme-focus-ring: #9cc8ff;
+        --bs-btn-disabled-bg: #343a40;
+        --bs-btn-disabled-color: #f1f3f5;
+        --bs-btn-disabled-border-color: #6c757d;
+        --bs-btn-disabled-opacity: 1;
+
+        &:hover,
+        &:focus-visible {
+            --bs-btn-hover-bg: #004080;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-border-color: #003366;
+        }
+
+        &:active,
+        &.active {
+            --bs-btn-active-bg: #004080;
+            --bs-btn-active-color: #fff;
+            --bs-btn-active-border-color: #003366;
+        }
+    }
+
+    .btn-outline.theme-primary {
+        --bs-theme-bg: #0056b3;
+        --bs-theme-fg: #9cc8ff;
+        --bs-theme-contrast: #fff;
+        --bs-theme-border: #9cc8ff;
+        --bs-theme-focus-ring: #9cc8ff;
+        --bs-btn-disabled-color: #b8c0c8;
+        --bs-btn-disabled-border-color: #6c757d;
+        --bs-btn-disabled-opacity: 1;
+
+        &:hover,
+        &:focus-visible {
+            --bs-btn-hover-bg: #0056b3;
+            --bs-btn-hover-color: #fff;
+            --bs-btn-hover-border-color: #0056b3;
+        }
+
+        &:active,
+        &.active {
+            --bs-btn-active-bg: #004080;
+            --bs-btn-active-color: #fff;
+            --bs-btn-active-border-color: #003366;
+        }
+    }
+
     .admin-nav-heading {
         display: block;
         margin: 0.65rem 0 0.25rem;
@@ -1554,6 +1604,20 @@ body {
             border-left-color: var(--category-accent, #9ac7ff);
             background-color: #1a2c3c;
         }
+    }
+
+    .btn-outline.theme-primary {
+        --bs-theme-fg: #004080;
+        --bs-theme-border: #0056b3;
+        --bs-theme-focus-ring: #004080;
+        --bs-btn-disabled-color: #495057;
+        --bs-btn-disabled-border-color: #495057;
+    }
+
+    .btn-solid.theme-primary {
+        --bs-btn-disabled-bg: #e9ecef;
+        --bs-btn-disabled-color: #495057;
+        --bs-btn-disabled-border-color: #6c757d;
     }
 
     .category-tree__item--level-0 { --category-accent: #b7d5ff; }
