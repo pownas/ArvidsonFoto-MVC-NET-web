@@ -146,8 +146,9 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
     public async Task LightMode_MeetsWcagAaContrastOnHomeAndGalleryPages()
     {
         var page = await _browser!.NewPageAsync();
+        await page.SetViewportSizeAsync(1400, 900);
         await page.EmulateMediaAsync(new PageEmulateMediaOptions { ColorScheme = ColorScheme.Dark });
-        await page.AddInitScriptAsync("localStorage.setItem('theme', 'light');");
+        await page.AddInitScriptAsync("if (!sessionStorage.getItem('theme-test-initialized')) { localStorage.setItem('theme', 'light'); sessionStorage.setItem('theme-test-initialized', 'true'); }");
         var themeAtStylesheetRequest = string.Empty;
         await page.RouteAsync("**/lib/bootstrap/css/bootstrap.css*", async route =>
         {
@@ -169,12 +170,21 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         var navigationContrast = await GetContrastRatioAsync(page, "#main-menu a", ".main-nav");
         var breadcrumbLinkContrast = await GetContrastRatioAsync(page, "#page-breadcrumbs .breadcrumb-link:not(.active)", "#page-breadcrumbs .breadcrumb");
         var breadcrumbActiveContrast = await GetContrastRatioAsync(page, "#page-breadcrumbs .breadcrumb-link.active", "#page-breadcrumbs .breadcrumb");
+        var activePageContrast = await GetContrastRatioAsync(page, "#page-counter-top .page-item.active .page-link", "#page-counter-top .page-item.active .page-link");
         Assert.True(bodyContrast >= 4.5, $"Body contrast is {bodyContrast:F2}:1.");
         Assert.True(categoryContrast >= 4.5, $"Category button contrast is {categoryContrast:F2}:1 ({categoryColors}).");
         Assert.True(captionContrast >= 4.5, $"Gallery caption contrast is {captionContrast:F2}:1.");
         Assert.True(navigationContrast >= 4.5, $"Navigation link contrast is {navigationContrast:F2}:1.");
         Assert.True(breadcrumbLinkContrast >= 4.5, $"Breadcrumb link contrast is {breadcrumbLinkContrast:F2}:1.");
         Assert.True(breadcrumbActiveContrast >= 4.5, $"Active breadcrumb contrast is {breadcrumbActiveContrast:F2}:1.");
+        Assert.True(activePageContrast >= 4.5, $"Active page-number contrast is {activePageContrast:F2}:1.");
+
+        await page.Locator("#dark-mode-toggle").ClickAsync();
+        var darkBreadcrumbActiveContrast = await GetContrastRatioAsync(page, "#page-breadcrumbs .breadcrumb-link.active", "#page-breadcrumbs .breadcrumb");
+        var darkActivePageContrast = await GetContrastRatioAsync(page, "#page-counter-top .page-item.active .page-link", "#page-counter-top .page-item.active .page-link");
+        Assert.True(darkBreadcrumbActiveContrast >= 4.5, $"Dark-mode active breadcrumb contrast is {darkBreadcrumbActiveContrast:F2}:1.");
+        Assert.True(darkActivePageContrast >= 4.5, $"Dark-mode active page-number contrast is {darkActivePageContrast:F2}:1.");
+        await page.Locator("#dark-mode-toggle").ClickAsync();
 
         var hoveredBreadcrumbLink = page.Locator("#page-breadcrumbs .breadcrumb-link:not(.active)").Last;
         await hoveredBreadcrumbLink.HoverAsync();
@@ -191,18 +201,19 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await topMenuLink.HoverAsync();
         var submenuLink = page.Locator("#main-menu ul a").First;
         var submenuContrast = await GetContrastRatioAsync(page, "#main-menu ul a", "#main-menu ul");
-        await submenuLink.HoverAsync();
-        var submenuHoverContrast = await GetContrastRatioAsync(page, "#main-menu ul a:hover", "#main-menu ul a:hover");
+        await submenuLink.EvaluateAsync("element => element.classList.add('highlighted')");
+        var submenuHoverContrast = await GetContrastRatioAsync(page, "#main-menu ul a.highlighted", "#main-menu ul a.highlighted");
         var topMenuHoverContrast = await GetContrastRatioAsync(page, "#main-menu > li > a.has-submenu:hover", "#main-menu > li > a.has-submenu:hover");
         Assert.True(submenuContrast >= 4.5, $"Submenu link contrast is {submenuContrast:F2}:1.");
         Assert.True(submenuHoverContrast >= 4.5, $"Hovered submenu link contrast is {submenuHoverContrast:F2}:1.");
+        Assert.Equal("rgb(52, 58, 64)", await submenuLink.EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor"));
         Assert.True(topMenuHoverContrast >= 4.5, $"Hovered top-level navigation contrast is {topMenuHoverContrast:F2}:1.");
 
         await page.GotoAsync(app.BaseUrl);
         var homeLinkContrast = await GetContrastRatioAsync(page, "a[href^='mailto:']", "body");
         var homeCaptionContrast = await GetContrastRatioAsync(page, ".figure-caption", ".figure.alert.theme-secondary");
         var homeButtonContrast = await GetContrastRatioAsync(page, ".figure-caption a.btn-outline.theme-primary", ".figure.alert.theme-secondary");
-        var photographerImageCenterOffset = await page.Locator(".figure.alert.theme-secondary img").First.EvaluateAsync<double>("element => { const image = element.getBoundingClientRect(); const figure = element.closest('figure').getBoundingClientRect(); return Math.abs(image.left + image.width / 2 - figure.left - figure.width / 2); }");
+        var photographerImageCenterOffset = await page.Locator(".figure.alert.theme-secondary img").First.EvaluateAsync<double>("element => { const image = element.getBoundingClientRect(); const figure = element.closest('figure').getBoundingClientRect(); const wrapper = element.closest('.text-center').getBoundingClientRect(); const imageFigureOffset = Math.abs(image.left + image.width / 2 - figure.left - figure.width / 2); const figureWrapperOffset = Math.abs(figure.left + figure.width / 2 - wrapper.left - wrapper.width / 2); return Math.max(imageFigureOffset, figureWrapperOffset); }");
         Assert.True(homeLinkContrast >= 4.5, $"Home link contrast is {homeLinkContrast:F2}:1.");
         Assert.True(homeCaptionContrast >= 4.5, $"Home caption contrast is {homeCaptionContrast:F2}:1.");
         Assert.True(homeButtonContrast >= 4.5, $"Home button contrast is {homeButtonContrast:F2}:1.");
@@ -212,6 +223,9 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         const string firstRowCardCount = "elements => { const firstRowTop = elements[0].getBoundingClientRect().top; return elements.filter(element => Math.abs(element.getBoundingClientRect().top - firstRowTop) < 1).length; }";
         var exploreCards = page.Locator(".puff-card");
         Assert.Equal(4, await exploreCards.EvaluateAllAsync<int>(firstRowCardCount));
+        await page.SetViewportSizeAsync(1000, 900);
+        Assert.Equal(4, await exploreCards.EvaluateAllAsync<int>(firstRowCardCount));
+        await page.SetViewportSizeAsync(1200, 900);
         Assert.Equal("rgb(241, 243, 245)", await exploreCards.First.EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor"));
         var exploreTitleContrast = await GetContrastRatioAsync(page, ".puff-card .card-title", ".puff-card");
         var exploreDescriptionContrast = await GetContrastRatioAsync(page, ".puff-card .card-text", ".puff-card");
@@ -230,6 +244,14 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.Locator("#dark-mode-toggle").ClickAsync();
         Assert.Equal("light", await page.Locator("html").GetAttributeAsync("data-bs-theme"));
         Assert.Equal("rgb(201, 205, 208)", await page.Locator("body").EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor"));
+
+        await page.Locator(".page-language-switcher a[lang='en']").ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        Assert.Equal("light", await page.Locator("html").GetAttributeAsync("data-bs-theme"));
+        Assert.Equal("light", await page.EvaluateAsync<string>("() => localStorage.getItem('theme')"));
+        await page.Locator(".page-language-switcher a[lang='sv']").ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        Assert.Equal("light", await page.Locator("html").GetAttributeAsync("data-bs-theme"));
 
         await page.SetViewportSizeAsync(390, 844);
         var mobileNavigationContrast = await GetContrastRatioAsync(page, "#main-menu a", ".main-nav");
