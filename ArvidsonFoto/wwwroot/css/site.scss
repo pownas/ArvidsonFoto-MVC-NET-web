@@ -131,6 +131,67 @@ header {
     }
 }
 
+.page-language-switcher > a {
+    color: #f1f3f5;
+    background-color: transparent;
+    border-color: #6c757d;
+
+    &:hover {
+        color: #fff;
+        background-color: #343a40;
+        border-color: #b8c0c8;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #9cc8ff;
+        outline-offset: 2px;
+    }
+}
+
+.page-language-switcher > a[aria-current="true"] {
+    color: #fff;
+    background-color: #0056b3;
+    border-color: #004080;
+
+    &:hover {
+        color: #fff;
+        background-color: #004080;
+        border-color: #002f66;
+    }
+}
+
+.page-language-switcher .language-current-label {
+    color: inherit;
+    border-color: currentColor;
+}
+
+[data-bs-theme="light"] .page-language-switcher > a:not([aria-current="true"]) {
+    color: #004080;
+    border-color: #495057;
+
+    &:hover {
+        color: #212529;
+        background-color: #e9ecef;
+        border-color: #343a40;
+    }
+
+    &:focus-visible {
+        outline-color: #004080;
+    }
+}
+
+[data-bs-theme="dark"] .page-language-switcher > a:not([aria-current="true"]) {
+    color: #f1f3f5 !important;
+    border-color: #6c757d !important;
+
+    &:hover,
+    &:focus-visible {
+        color: #fff !important;
+        background-color: #343a40 !important;
+        border-color: #b8c0c8 !important;
+    }
+}
+
 .language-current-label {
     display: inline-flex;
     align-items: center;
@@ -962,6 +1023,47 @@ body {
 .badge {
     padding: 0.5em 0.75em;
     font-size: 0.875rem;
+}
+
+.search-example-keyword {
+    border: 1px solid;
+    text-decoration: none;
+}
+
+[data-bs-theme="light"] .search-example-keyword {
+    color: #004080;
+    background-color: #e9ecef;
+    border-color: #495057;
+
+    &:hover,
+    &:focus-visible {
+        color: #212529;
+        background-color: #d6dadd;
+        border-color: #343a40;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #004080;
+        outline-offset: 2px;
+    }
+}
+
+[data-bs-theme="dark"] .search-example-keyword {
+    color: #f1f3f5;
+    background-color: #343a40;
+    border-color: #adb5bd;
+
+    &:hover,
+    &:focus-visible {
+        color: #fff;
+        background-color: #495057;
+        border-color: #f1f3f5;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #9cc8ff;
+        outline-offset: 2px;
+    }
 }
 
 /* -------- End Gallery-fix på mobil ------------ */

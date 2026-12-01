@@ -171,6 +171,8 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
 
         var bodyContrast = await GetContrastRatioAsync(page, "body", "body");
         var selectedLanguageContrast = await GetContrastRatioAsync(page, ".page-language-switcher a[aria-current='true']", ".page-language-switcher a[aria-current='true']");
+        var selectedLanguageLabelContrast = await GetContrastRatioAsync(page, ".page-language-switcher .language-current-label", ".page-language-switcher a[aria-current='true']");
+        var unselectedLanguageContrast = await GetContrastRatioAsync(page, ".page-language-switcher a:not([aria-current='true']) > span", "body");
         var categoryContrast = await GetContrastRatioAsync(page, ".categories > a", ".categories > a");
         var categoryColors = await page.Locator(".categories > a").First.EvaluateAsync<string>("element => `${getComputedStyle(element).color} on ${getComputedStyle(element).backgroundColor}`");
         var captionContrast = await GetContrastRatioAsync(page, ".thumb-a-class .figure-caption", ".thumb-a-class");
@@ -180,6 +182,8 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         var activePageContrast = await GetContrastRatioAsync(page, "#page-counter-top .page-item.active .page-link", "#page-counter-top .page-item.active .page-link");
         Assert.True(bodyContrast >= 4.5, $"Body contrast is {bodyContrast:F2}:1.");
         Assert.True(selectedLanguageContrast >= 4.5, $"Selected-language contrast is {selectedLanguageContrast:F2}:1.");
+        Assert.True(selectedLanguageLabelContrast >= 4.5, $"Selected-language status contrast is {selectedLanguageLabelContrast:F2}:1.");
+        Assert.True(unselectedLanguageContrast >= 4.5, $"Unselected-language contrast is {unselectedLanguageContrast:F2}:1.");
         Assert.Contains("Valt", await page.Locator(".page-language-switcher a[aria-current='true']").InnerTextAsync(), StringComparison.Ordinal);
         Assert.True(categoryContrast >= 4.5, $"Category button contrast is {categoryContrast:F2}:1 ({categoryColors}).");
         Assert.True(captionContrast >= 4.5, $"Gallery caption contrast is {captionContrast:F2}:1.");
@@ -192,9 +196,14 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         var darkBreadcrumbActiveContrast = await GetContrastRatioAsync(page, "#page-breadcrumbs .breadcrumb-link.active", "#page-breadcrumbs .breadcrumb");
         var darkActivePageContrast = await GetContrastRatioAsync(page, "#page-counter-top .page-item.active .page-link", "#page-counter-top .page-item.active .page-link");
         var darkSelectedLanguageContrast = await GetContrastRatioAsync(page, ".page-language-switcher a[aria-current='true']", ".page-language-switcher a[aria-current='true']");
+        var darkSelectedLanguageLabelContrast = await GetContrastRatioAsync(page, ".page-language-switcher .language-current-label", ".page-language-switcher a[aria-current='true']");
+        var darkUnselectedLanguageContrast = await GetContrastRatioAsync(page, ".page-language-switcher a:not([aria-current='true']) > span", "body");
+        var darkUnselectedLanguageColors = await page.Locator(".page-language-switcher a:not([aria-current='true']) > span").EvaluateAsync<string>("element => { const link = element.parentElement; const matches = []; const scan = rules => { for (const rule of rules) { if (rule.selectorText && link.matches(rule.selectorText) && rule.style?.getPropertyValue('color')) matches.push(`${rule.selectorText}=${rule.style.getPropertyValue('color')}${rule.style.getPropertyPriority('color') ? '!important' : ''}`); if (rule.cssRules) scan(rule.cssRules); } }; for (const sheet of document.styleSheets) { try { scan(sheet.cssRules); } catch { } } return `${getComputedStyle(element).color} (link ${getComputedStyle(link).color}, hover ${link.matches(':hover')}, theme ${document.documentElement.getAttribute('data-bs-theme')}, matches ${matches.join(' | ')}) on ${getComputedStyle(document.body).backgroundColor}`; }");
         Assert.True(darkBreadcrumbActiveContrast >= 4.5, $"Dark-mode active breadcrumb contrast is {darkBreadcrumbActiveContrast:F2}:1.");
         Assert.True(darkActivePageContrast >= 4.5, $"Dark-mode active page-number contrast is {darkActivePageContrast:F2}:1.");
         Assert.True(darkSelectedLanguageContrast >= 4.5, $"Dark-mode selected-language contrast is {darkSelectedLanguageContrast:F2}:1.");
+        Assert.True(darkSelectedLanguageLabelContrast >= 4.5, $"Dark-mode selected-language status contrast is {darkSelectedLanguageLabelContrast:F2}:1.");
+        Assert.True(darkUnselectedLanguageContrast >= 4.5, $"Dark-mode unselected-language contrast is {darkUnselectedLanguageContrast:F2}:1 ({darkUnselectedLanguageColors}).");
         await page.Locator("#dark-mode-toggle").ClickAsync();
 
         var hoveredBreadcrumbLink = page.Locator("#page-breadcrumbs .breadcrumb-link:not(.active)").Last;
@@ -300,6 +309,34 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.SetViewportSizeAsync(390, 844);
         var mobileNavigationContrast = await GetContrastRatioAsync(page, "#main-menu a", ".main-nav");
         Assert.True(mobileNavigationContrast >= 4.5, $"Mobile navigation link contrast is {mobileNavigationContrast:F2}:1.");
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task SearchExampleKeywords_MeetWcagAaContrastInBothThemes()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.SetViewportSizeAsync(1200, 900);
+        await page.AddInitScriptAsync("localStorage.setItem('theme', 'light');");
+        await page.GotoAsync($"{app.BaseUrl}/sok");
+
+        var exampleKeywords = page.Locator(".search-example-keyword");
+        Assert.Equal(4, await exampleKeywords.CountAsync());
+        var lightContrast = await GetContrastRatioAsync(page, ".search-example-keyword", ".search-example-keyword");
+        Assert.True(lightContrast >= 4.5, $"Light-mode search example contrast is {lightContrast:F2}:1.");
+
+        await exampleKeywords.First.HoverAsync();
+        var lightHoverContrast = await GetContrastRatioAsync(page, ".search-example-keyword:hover", ".search-example-keyword:hover");
+        Assert.True(lightHoverContrast >= 4.5, $"Light-mode hovered search example contrast is {lightHoverContrast:F2}:1.");
+
+        await page.Locator("#dark-mode-toggle").ClickAsync();
+        var darkContrast = await GetContrastRatioAsync(page, ".search-example-keyword", ".search-example-keyword");
+        Assert.True(darkContrast >= 4.5, $"Dark-mode search example contrast is {darkContrast:F2}:1.");
+
+        await exampleKeywords.First.HoverAsync();
+        var darkHoverContrast = await GetContrastRatioAsync(page, ".search-example-keyword:hover", ".search-example-keyword:hover");
+        Assert.True(darkHoverContrast >= 4.5, $"Dark-mode hovered search example contrast is {darkHoverContrast:F2}:1.");
 
         await page.CloseAsync();
     }
