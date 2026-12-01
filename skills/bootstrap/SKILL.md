@@ -16,7 +16,8 @@ Use this entrypoint before editing Bootstrap markup or styles. The repository ve
 
 ## ArvidsonFoto rules
 
-- Check the installed version in `ArvidsonFoto/wwwroot/lib/bootstrap/package.json`.
+- Bootstrap is vendored under `ArvidsonFoto/wwwroot/lib/bootstrap`; the app has no NPM or Bootstrap-NuGet dependency. Its `package.json` is vendor metadata, not an app manifest.
+- Check the vendored version in `ArvidsonFoto/wwwroot/lib/bootstrap/package.json`.
 - Bootstrap is linked as a static stylesheet with `asp-append-version` in `ArvidsonFoto/Views/Shared/_Layout.cshtml`, before `site.css`; do not move it to an unversioned CSS `@import`.
 - Edit `ArvidsonFoto/wwwroot/css/site.scss`, not generated CSS. Regenerate `site.css` and `site.css.map` using `ArvidsonFoto/compilerconfig.json` after SCSS changes.
 - Bootstrap 6 responsive classes use prefix-colon syntax (for example `lg:col-2`). Confirm the relevant skill/docs for component renames and whether a responsive prefix uses viewport or container queries.

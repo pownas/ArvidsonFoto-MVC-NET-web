@@ -17,6 +17,7 @@
 - Before changing Bootstrap markup, classes, components, or Sass, start at `skills/bootstrap/SKILL.md`; it routes to the Bootstrap 6 migration, component, color-system, and bundled docs references.
 - `skills/bootstrap/llms.md` is the documentation index; search `skills/bootstrap/llms-full.md` for detailed topics. Prefer these checked-in Bootstrap 6 references over Bootstrap 5 assumptions.
 - Bootstrap 6 uses prefix-colon responsive classes (for example `lg:col-2`); check whether the component uses viewport breakpoints or container queries before diagnosing responsive behavior.
+- Bootstrap is vendored in `ArvidsonFoto/wwwroot/lib/bootstrap`; do not add an NPM or NuGet runtime dependency for its static CSS/JS assets. The Bootstrap `package.json` there is upstream vendor metadata, not an app manifest.
 
 ## Game Image API Guidelines
 - Include an `IsGameSelectable` flag on each image.

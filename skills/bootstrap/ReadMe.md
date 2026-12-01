@@ -12,7 +12,9 @@ Börja med [Bootstrap 6-skillen](SKILL.md) när en uppgift berör Bootstrap. Den
 
 ## Projektets Bootstrap-installation
 
-ArvidsonFoto använder den lokalt incheckade Bootstrap-versionen som anges i `ArvidsonFoto/wwwroot/lib/bootstrap/package.json`. Ladda Bootstrap-CSS som en separat statisk fil med `asp-append-version` före `site.css`; importera den inte via CSS `@import`, eftersom importen annars saknar ASP.NET:s cache-busting-hash.
+ArvidsonFoto använder en lokalt incheckad kopia av Bootstrap under `ArvidsonFoto/wwwroot/lib/bootstrap`; appen behöver varken NPM eller ett Bootstrap-NuGet-paket för att bygga eller köras. `wwwroot/lib/bootstrap/package.json` är metadata som följer med den kopierade Bootstrap-distributionen, inte en applikationsberoendereferens.
+
+Ladda Bootstrap-CSS som en separat statisk fil med `asp-append-version` före `site.css`; importera den inte via CSS `@import`, eftersom importen annars saknar ASP.NET:s cache-busting-hash.
 
 När Bootstrap 6-kunskap behövs:
 
