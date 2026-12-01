@@ -9,7 +9,7 @@ This project contains automated UI tests that verify the contact form functional
 ## Test Coverage
 
 ### Bootstrap 6 gallery layout
-- **Gallery_UsesBootstrapSixBreadcrumbsAndResponsiveCardSpacing**: Verifies the new breadcrumb dividers/links, category button variants, and thumbnail padding at desktop and mobile widths.
+- **Gallery_UsesBootstrapSixBreadcrumbsAndResponsiveCardSpacing**: Verifies the new breadcrumb dividers/links, category button variants, centered 140px desktop thumbnails, and mobile spacing without horizontal overflow.
 
 ### Contact Form Tests
 - **ContactForm_DisplaysCorrectly**: Verifies all form fields are visible on the contact page

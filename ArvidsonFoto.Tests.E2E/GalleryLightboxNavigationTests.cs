@@ -73,6 +73,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.Equal("0px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         var firstLink = firstFigure.Locator("a.thumb-a-class");
         Assert.Equal("12px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
+        Assert.Equal("16px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         var firstImage = firstFigure.Locator("img");
         Assert.True(await firstImage.EvaluateAsync<double>("element => element.getBoundingClientRect().width") >= 140);
         Assert.Equal("flex", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).display"));
@@ -83,6 +84,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.SetViewportSizeAsync(390, 844);
         Assert.Equal("14px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
+        Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
     }
 
