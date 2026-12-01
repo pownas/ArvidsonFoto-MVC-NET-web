@@ -1,4 +1,4 @@
-@page "{id}"
+﻿@page "{id}"
 @using ArvidsonFoto.Views.Shared
 @model RenamePasskeyModel
 @{
@@ -18,17 +18,17 @@ else
 <hr />
 
 <div class="row">
-    <div class="col-md-6">
+    <div class="md:col-6">
         <form method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div asp-validation-summary="ModelOnly" class="fg-danger"></div>
             <div class="form-group">
                 <label asp-for="Input.Name"></label>
                 <input asp-for="Input.Name" class="form-control" placeholder="@L["Identity.Manage.RenamePasskey.MyPasskey"]" />
-                <span asp-validation-for="Input.Name" class="text-danger"></span>
+                <span asp-validation-for="Input.Name" class="fg-danger"></span>
             </div>
-            <div class="form-group mt-3">
-                <button type="submit" class="btn btn-primary">@L["Identity.Manage.RenamePasskey.Save"]</button>
-                <a asp-page="./Passkeys" class="btn btn-secondary ms-2">@L["Identity.Manage.RenamePasskey.Cancel"]</a>
+            <div class="form-group mt-5">
+                <button type="submit" class="btn btn-solid theme-primary">@L["Identity.Manage.RenamePasskey.Save"]</button>
+                <a asp-page="./Passkeys" class="btn btn-solid theme-secondary ms-3">@L["Identity.Manage.RenamePasskey.Cancel"]</a>
             </div>
         </form>
     </div>

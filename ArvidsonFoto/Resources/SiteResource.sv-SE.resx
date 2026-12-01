@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -23,6 +23,7 @@
   <data name="Error.Rabbit.Message" xml:space="preserve"><value>Jag hoppas att den här kaninen muntrar upp dig lite 🙂</value></data>
   <data name="Error.Rabbit.Image" xml:space="preserve"><value>Kanin 🐇</value></data>
   <data name="Layout.Settings.Label" xml:space="preserve"><value>Språk- och utseendeinställningar</value></data>
+  <data name="Layout.Language.Selected" xml:space="preserve"><value>Valt</value></data>
   <data name="Layout.Theme.Description" xml:space="preserve"><value>Växla mellan mörkt och ljust läge</value></data>
   <data name="Layout.Theme.ToLight" xml:space="preserve"><value>Växla till ljust läge</value></data>
   <data name="Layout.Theme.ToDark" xml:space="preserve"><value>Växla till mörkt läge</value></data>

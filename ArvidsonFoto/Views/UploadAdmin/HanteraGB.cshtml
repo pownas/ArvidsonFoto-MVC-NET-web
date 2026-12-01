@@ -10,56 +10,58 @@
 }
 <nav id="page-breadcrumbs" aria-label="breadcrumb">
     <ol class="breadcrumb bg-dark-arvidsonfoto">
-        <li class="breadcrumb-item"><a href="/">ArvidsonFoto.se</a></li>
-        <li class="breadcrumb-item"><a href="/uploadadmin">@L["UploadAdmin.Controller.UploadAdmin"]</a></li>
-        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]<i class="bi bi-book-half ms-1"></i></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">ArvidsonFoto.se</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/uploadadmin">@L["UploadAdmin.Controller.UploadAdmin"]</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-link active">@ViewData["Title"]<i class="bi bi-book-half ms-1"></i></span></li>
     </ol>
 </nav>
 
-<h2 class="offset-md-4"><i class="bi bi-book-half me-2"></i>@ViewData["Title"]</h2>
+<h2 class="md:offset-4"><i class="bi bi-book-half me-5"></i>@ViewData["Title"]</h2>
 
 <div class="row">
-    <nav class="nav nav-pills col-12 col-md-4 p-0">
+    <nav class="nav nav-pills col-12 md:col-4 p-0">
         <ul class="p-0 col-11">
             <partial name="_NavUploadAdmin" />
         </ul>
     </nav>
-    <div class="col-12 col-md-8">
+    <div class="col-12 md:col-8">
         @if (Model!.DisplayMessage.Equals("ErrorGbDelete"))
         {
-            <h5 role="alert" class="alert alert-danger bg-danger text-light">@L["UploadAdmin.HanteraGB.FailedToDeleteGuestbookEntryNumber"] <span class="text-dark">@Model.UpdatedId</span></h5>
+            <h5 role="alert" class="alert theme-danger">@L["UploadAdmin.HanteraGB.FailedToDeleteGuestbookEntryNumber"] <span>@Model.UpdatedId</span></h5>
         }
         else if (Model.DisplayMessage.Equals("OkGbDelete") && Model.UpdatedId is not null)
         {
-            <h5 role="status" class="alert alert-success bg-success text-dark">@L["UploadAdmin.HanteraGB.DeletedGuestbookEntryNumber"] <span class="text-light">@Model.UpdatedId</span></h5>
+            <h5 role="status" class="alert theme-success">@L["UploadAdmin.HanteraGB.DeletedGuestbookEntryNumber"] <span>@Model.UpdatedId</span></h5>
         }
         else if (Model.DisplayMessage.Equals("OkGbRead") && Model.UpdatedId is not null)
         {
-            <h5 role="status" class="alert alert-success bg-success text-dark">@L["UploadAdmin.HanteraGB.MarkedGuestbookEntryNumberAsRead"] <span class="text-light">@Model.UpdatedId</span></h5>
+            <h5 role="status" class="alert theme-success">@L["UploadAdmin.HanteraGB.MarkedGuestbookEntryNumberAsRead"] <span>@Model.UpdatedId</span></h5>
         }
         else if (Model.DisplayMessage.Equals("ErrorGbRead") && Model.UpdatedId is not null)
         {
-            <h5 role="alert" class="alert alert-danger bg-danger text-light">@L["UploadAdmin.HanteraGB.FailedToMarkGuestbookEntryNumberAsRead"] <span class="text-dark">@Model.UpdatedId</span></h5>
+            <h5 role="alert" class="alert theme-danger">@L["UploadAdmin.HanteraGB.FailedToMarkGuestbookEntryNumberAsRead"] <span>@Model.UpdatedId</span></h5>
         }
         <p>@L["UploadAdmin.HanteraGB.ManageGuestbookEntriesHere"]</p>
-        <form method="get" asp-action="HanteraGB" class="row g-2 align-items-end mb-3">
-            <div class="col-12 col-sm-6">
+        <form method="get" asp-action="HanteraGB" class="row g-5 align-items-end mb-12">
+            <div class="col-12 sm:col-6">
                 <label for="guestbook-status" class="form-label">@L["UploadAdmin.Guestbook.Status"]</label>
-                <select id="guestbook-status" name="status" class="form-select">
+                <select id="guestbook-status" name="status" class="form-control">
                     <option value="all" selected="@(Model.StatusFilter == "all")">@L["UploadAdmin.Guestbook.All"]</option>
                     <option value="unread" selected="@(Model.StatusFilter == "unread")">@L["UploadAdmin.Guestbook.Unread"]</option>
                     <option value="read" selected="@(Model.StatusFilter == "read")">@L["UploadAdmin.Guestbook.Read"]</option>
                 </select>
             </div>
-            <div class="col-12 col-sm-4">
+            <div class="col-12 sm:col-4">
                 <label for="guestbook-sort" class="form-label">@L["UploadAdmin.Guestbook.SortByDate"]</label>
-                <select id="guestbook-sort" name="sort" class="form-select">
+                <select id="guestbook-sort" name="sort" class="form-control">
                     <option value="newest" selected="@(Model.SortOrder == "newest")">@L["UploadAdmin.Guestbook.NewestFirst"]</option>
                     <option value="oldest" selected="@(Model.SortOrder == "oldest")">@L["UploadAdmin.Guestbook.OldestFirst"]</option>
                 </select>
             </div>
-            <div class="col-12 col-sm-2">
-                <button type="submit" class="btn btn-primary w-100">@L["UploadAdmin.Statistics.Show"]</button>
+            <div class="col-12 sm:col-2">
+                <button type="submit" class="btn btn-solid theme-primary w-100">@L["UploadAdmin.Statistics.Show"]</button>
             </div>
         </form>
         <div class="row row-cols-1">
@@ -74,14 +76,14 @@
                     DateTime gbDate = gbPost.GbDate ?? new DateTime(1900, 01, 01);
                     string gbName = gbPost.GbName ?? L["UploadAdmin.Guestbook.Anonymous"].Value;
 
-                    <div class="col mb-4">
-                        <div class="card text-left text-dark">
+                    <div class="col mb-7">
+                        <div class="card text-start fg-inverse">
                             <div class="card-header row">
-                                <div class="text-left col-6">
+                                <div class="text-start col-6">
                                     <p class="my-1"><strong>@gbName</strong></p>
                                 </div>
-                                <div class="text-right col-6">
-                                    <span class="badge @(gbPost.GbReadPost is true ? "bg-secondary" : "bg-warning text-dark")">
+                                <div class="text-end col-6">
+                                    <span class="badge @(gbPost.GbReadPost is true ? "theme-secondary" : "theme-warning")">
                                         @(gbPost.GbReadPost is true ? L["UploadAdmin.Guestbook.Read"] : L["UploadAdmin.Guestbook.Unread"])
                                     </span>
                                     @if (gbPost.GbReadPost is not true)
@@ -91,67 +93,62 @@
                                             <input type="hidden" name="gbId" value="@gbPost.GbId" />
                                             <input type="hidden" name="status" value="@Model.StatusFilter" />
                                             <input type="hidden" name="sort" value="@Model.SortOrder" />
-                                            <button title="@L["UploadAdmin.HanteraGB.MarkAsRead"]" type="submit" class="btn btn-sm btn-success my-1">
-                                            <i class="bi bi-check2-square me-2"></i> @L["UploadAdmin.HanteraGB.MarkAsRead"]
+                                            <button title="@L["UploadAdmin.HanteraGB.MarkAsRead"]" type="submit" class="btn btn-sm btn-solid theme-success my-1">
+                                            <i class="bi bi-check2-square me-5"></i> @L["UploadAdmin.HanteraGB.MarkAsRead"]
                                             </button>
                                         </form>
                                     }
                                     @if (gbPost.GbEmail is not null && gbPost.GbEmail.Contains("@"))
                                     {
-                                        <a title="@L["UploadAdmin.Guestbook.ReplyOutlook"]" class="btn btn-sm btn-primary my-1" href="mailto:@gbPost.GbEmail?subject=@Uri.EscapeDataString(L["UploadAdmin.Guestbook.ReplySubject"].Value)" target="_blank" rel="noopener noreferrer">
-                                            <i class="bi bi-pencil-square me-2"></i>@L["UploadAdmin.HanteraGB.Reply"]
+                                        <a title="@L["UploadAdmin.Guestbook.ReplyOutlook"]" class="btn btn-sm btn-solid theme-primary my-1" href="mailto:@gbPost.GbEmail?subject=@Uri.EscapeDataString(L["UploadAdmin.Guestbook.ReplySubject"].Value)" target="_blank" rel="noopener noreferrer">
+                                            <i class="bi bi-pencil-square me-5"></i>@L["UploadAdmin.HanteraGB.Reply"]
                                         </a>
                                     }
-                                    <button title="@L["UploadAdmin.HanteraGB.Delete"]" type="button" class="btn btn-sm btn-danger my-1" data-bs-toggle="modal" data-bs-target="#DeleteMessage-@gbPost.GbId">
-                                        <i class="bi bi-trash me-2"></i>@L["UploadAdmin.HanteraGB.Delete"]
+                                    <button title="@L["UploadAdmin.HanteraGB.Delete"]" type="button" class="btn btn-sm btn-solid theme-danger my-1" data-bs-toggle="dialog" data-bs-target="#DeleteMessage-@gbPost.GbId">
+                                        <i class="bi bi-trash me-5"></i>@L["UploadAdmin.HanteraGB.Delete"]
                                     </button>
                                 </div>
                             </div>
                             <div class="card-body">
-                                <p class="card-text text-dark">@gbPost.GbText</p>
+                                <p class="card-text fg-inverse">@gbPost.GbText</p>
                             </div>
-                            <div class="card-footer text-muted row">
-                                <div class="text-left col-6">
+                            <div class="card-footer fg-secondary row">
+                                <div class="text-start col-6">
                                     @if (gbPost.GbHomepage is not null)
-                                    {<span class="card-text badge badge-info text-dark">@gbPost.GbHomepage</span>}
+                                    {<span class="card-text badge theme-info fg-inverse">@gbPost.GbHomepage</span>}
                                 </div>
-                                <div class="text-right col-6">@gbDate.ToString("yyyy-MM-dd")</div>
+                                <div class="text-end col-6">@gbDate.ToString("yyyy-MM-dd")</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Bootstrap-Modal id=DeleteMessage -->
-                    <div class="modal fade" id="DeleteMessage-@gbPost.GbId" tabindex="-1" aria-labelledby="DeleteMessage-@gbPost.GbId-Label" aria-hidden="true">
-                        <div class="modal-dialog modal-dialog-centered">
-                            <div class="modal-content text-dark">
-                                <div class="modal-header">
-                                    <h5 class="modal-title" id="DeleteMessage-@gbPost.GbId-Label">
-                                        @L["Admin.ConfirmDeleteGuestbook", gbName]
-                                    </h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["UploadAdmin.HanteraGB.Close"]"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <p><strong>@L["UploadAdmin.HanteraGB.EntryNumber"]</strong> @gbPost.GbId</p>
-                                    <p><strong>@L["UploadAdmin.HanteraGB.MessageText"]</strong> @gbPost.GbText <br /></p>
-                                    <p><strong>@L["UploadAdmin.HanteraGB.Received"]</strong> @gbDate.ToString("yyyy-MM-dd HH:mm")</p>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                        @L["UploadAdmin.FacebookUpload.Cancel"] <i class="bi bi-x-circle"></i>
-                                    </button>
-                                    <form asp-action="DeleteGbPost" method="post">
-                                        @Html.AntiForgeryToken()
-                                        <input type="hidden" name="gbId" value="@gbPost.GbId" />
-                                        <input type="hidden" name="status" value="@Model.StatusFilter" />
-                                        <input type="hidden" name="sort" value="@Model.SortOrder" />
-                                        <button type="submit" class="btn btn-danger">
-                                            @L["UploadAdmin.HanteraGB.Delete"] <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
+                    <dialog class="dialog" id="DeleteMessage-@gbPost.GbId" aria-labelledby="DeleteMessage-@gbPost.GbId-Label">
+                        <div class="dialog-header">
+                            <h5 class="dialog-title" id="DeleteMessage-@gbPost.GbId-Label">
+                                @L["Admin.ConfirmDeleteGuestbook", gbName]
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="@L["UploadAdmin.HanteraGB.Close"]"></button>
                         </div>
-                    </div>
+                        <div class="dialog-body">
+                            <p><strong>@L["UploadAdmin.HanteraGB.EntryNumber"]</strong> @gbPost.GbId</p>
+                            <p><strong>@L["UploadAdmin.HanteraGB.MessageText"]</strong> @gbPost.GbText <br /></p>
+                            <p><strong>@L["UploadAdmin.HanteraGB.Received"]</strong> @gbDate.ToString("yyyy-MM-dd HH:mm")</p>
+                        </div>
+                        <div class="dialog-footer">
+                            <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">
+                                @L["UploadAdmin.FacebookUpload.Cancel"] <i class="bi bi-x-circle"></i>
+                            </button>
+                            <form asp-action="DeleteGbPost" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="gbId" value="@gbPost.GbId" />
+                                <input type="hidden" name="status" value="@Model.StatusFilter" />
+                                <input type="hidden" name="sort" value="@Model.SortOrder" />
+                                <button type="submit" class="btn btn-solid theme-danger">
+                                    @L["UploadAdmin.HanteraGB.Delete"] <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </dialog>
                 }
             }
         </div>

@@ -1,0 +1,9 @@
+﻿@inject IStringLocalizer<HomeResource> H
+@model ArvidsonFoto.Core.ViewModels.GalleryViewModel
+
+<section id="page-gallery" class="mt-12 col-12 sm:col-7">
+    <partial name="../bilder/_GalleryStartpage" model="Model" />
+    <div class="text-center">
+        <small>@H["Home.RandomPhotos"]</small>
+    </div>
+</section>

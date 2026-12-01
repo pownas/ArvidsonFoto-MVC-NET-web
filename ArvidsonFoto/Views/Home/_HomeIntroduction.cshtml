@@ -1,0 +1,21 @@
+﻿@inject IStringLocalizer<HomeResource> H
+@using ArvidsonFoto.Core.Extensions
+
+<section class="col-12 sm:col-5">
+    <p>@H["Home.Intro"]</p>
+    <p>
+        @H["Home.BuyIntro"] <br>
+        @H["Home.EmailIntro"] <a href="mailto:torbjorn_arvidson@hotmail.com">torbjorn_arvidson@hotmail.com</a>.
+    </p>
+    <div class="text-center">
+        <figure class="figure alert theme-secondary" title="Torbjörn Arvidson">
+            <img class="figure-img img-fluid rounded d-block mx-auto" width="420" height="420" src="./img/Torbjorn2020.jpg" alt="@H["Home.Photo.Alt"]" title="Torbjörn Arvidson" />
+            <figcaption class="figure-caption d-flex align-items-center justify-content-center flex-wrap gap-5">
+                <span>@H["Home.Photograph"]</span>
+                <a href="@LocalizedRoutes.Page("/Info/Om_mig")" class="btn btn-outline theme-primary btn-sm">
+                    <i class="bi bi-question-circle" aria-hidden="true"></i> @H["Home.ReadAbout"]
+                </a>
+            </figcaption>
+        </figure>
+    </div>
+</section>

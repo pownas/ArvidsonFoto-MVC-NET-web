@@ -1,4 +1,4 @@
-@page
+﻿@page
 @using ArvidsonFoto.Views.Shared
 @model IndexModel
 @{
@@ -10,9 +10,9 @@
 <h4>@ViewData["Title"]</h4>
 <partial name="_StatusMessage" model="Model.StatusMessage" />
 <div class="row">
-    <div class="col-md-6">
+    <div class="md:col-6">
         <form id="profile-form" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div asp-validation-summary="ModelOnly" class="fg-danger"></div>
             <div class="form-group">
                 <label asp-for="Username"></label>
                 <input asp-for="Username" class="form-control" disabled />
@@ -20,9 +20,9 @@
             @*<div class="form-group">
                 <label asp-for="Input.PhoneNumber"></label>
                 <input asp-for="Input.PhoneNumber" class="form-control" />
-                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                <span asp-validation-for="Input.PhoneNumber" class="fg-danger"></span>
             </div>*@
-            <button id="update-profile-button" type="submit" class="btn btn-primary">@L["Identity.Manage.Index.Save"]</button>
+            <button id="update-profile-button" type="submit" class="btn btn-solid theme-primary">@L["Identity.Manage.Index.Save"]</button>
         </form>
     </div>
 </div>

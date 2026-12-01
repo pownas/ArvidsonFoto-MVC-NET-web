@@ -23,6 +23,7 @@
   <data name="Error.Rabbit.Message" xml:space="preserve"><value>I hope this rabbit cheers you up a bit 🙂</value></data>
   <data name="Error.Rabbit.Image" xml:space="preserve"><value>Rabbit 🐇</value></data>
   <data name="Layout.Settings.Label" xml:space="preserve"><value>Language and appearance settings</value></data>
+  <data name="Layout.Language.Selected" xml:space="preserve"><value>Selected</value></data>
   <data name="Layout.Theme.Description" xml:space="preserve"><value>Switch between dark and light mode</value></data>
   <data name="Layout.Theme.ToLight" xml:space="preserve"><value>Switch to light mode</value></data>
   <data name="Layout.Theme.ToDark" xml:space="preserve"><value>Switch to dark mode</value></data>

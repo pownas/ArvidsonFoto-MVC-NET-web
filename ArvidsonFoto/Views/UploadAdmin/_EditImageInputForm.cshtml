@@ -11,11 +11,11 @@
 }
 
 <form method="post" asp-controller="UploadAdmin" asp-action="@(nameof(UploadAdminController.EditImageLink))">
-    <div class="modal-body">
+    <div class="dialog-body">
         <p class="text-center"><img src="@imgThumbSrc" alt="@Model.ImageArtNamn" width="120" height="120" title="@Model.ImageArtNamn"></p>
 
         @Html.AntiForgeryToken()
-        <div id="validationSummary" asp-validation-summary="All" class="text-danger"></div>
+        <div id="validationSummary" asp-validation-summary="All" class="fg-danger"></div>
         <div class="form-group">
             <input asp-for="ImageHuvudfamilj" hidden />
             <input asp-for="ImageFamilj" hidden />
@@ -31,7 +31,7 @@
             <p><strong>@L["UploadAdmin.EditImageInputForm.ImageNumber"]</strong> @Model.ImageId</p>
             <p><strong>@L["UploadAdmin.EditImageInputForm.Species"]</strong> @Model.ImageArtNamn</p>
             <p class="m-0">@L["UploadAdmin.EditImageInputForm.WrongSpecies"]</p>
-            <p>@L["UploadAdmin.EditImageInputForm.ThenYouNeedTo"] <a title="@L["UploadAdmin.HanteraGB.Delete"]" class="text-danger" data-bs-toggle="modal" data-bs-target="#DeleteImage-@Model.ImageId">@L["UploadAdmin.HanteraGB.Delete"]</a> @L["UploadAdmin.EditImageInputForm.AndCreateANewLink"]</p>
+            <p>@L["UploadAdmin.EditImageInputForm.ThenYouNeedTo"] <a title="@L["UploadAdmin.HanteraGB.Delete"]" class="fg-danger" data-bs-toggle="dialog" data-bs-target="#DeleteImage-@Model.ImageId">@L["UploadAdmin.HanteraGB.Delete"]</a> @L["UploadAdmin.EditImageInputForm.AndCreateANewLink"]</p>
         </div>
         <div class="form-group">
             <label asp-for="ImageUrl" class="control-label"></label>
@@ -49,27 +49,27 @@
         </div>
         <fieldset class="image-description-fields">
             <legend class="h6">@L["UploadAdmin.EditImageInputForm.Descriptions"]</legend>
-            <div class="form-group mb-3">
+            <div class="form-group mb-12">
                 <label asp-for="ImageDescription" class="control-label"></label>
                 <textarea asp-for="ImageDescription" rows="2" maxlength="150" class="form-control"></textarea>
                 <span asp-validation-for="ImageDescription"></span>
             </div>
-            <div class="form-group mb-3">
+            <div class="form-group mb-12">
                 <label asp-for="ImageDescriptionEn" class="control-label"></label>
                 <textarea asp-for="ImageDescriptionEn" rows="2" maxlength="150" class="form-control"></textarea>
                 <span asp-validation-for="ImageDescriptionEn"></span>
             </div>
         </fieldset>
-        <div class="form-check">
-            <input asp-for="IsGameSelectable" class="form-check-input" />
-            <label asp-for="IsGameSelectable" class="form-check-label">@L["UploadAdmin.GameSelectable"]</label>
+        <div class="form-field">
+            <input asp-for="IsGameSelectable" class="check" />
+            <label asp-for="IsGameSelectable">@L["UploadAdmin.GameSelectable"]</label>
         </div>
     </div>
-    <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+    <div class="dialog-footer">
+        <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">
             @L["UploadAdmin.FacebookUpload.Cancel"] <i class="bi bi-x-circle"></i>
         </button>
-        <button id="SubmitButton" type="submit" class="btn btn-primary text-white">
+        <button id="SubmitButton" type="submit" class="btn btn-solid theme-primary">
             @L["UploadAdmin.EditImageInputForm.SaveChanges"] <i class="bi bi-pencil-square"></i>
         </button>
     </div>

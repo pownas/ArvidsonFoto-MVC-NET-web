@@ -963,17 +963,11 @@
   <data name="UploadAdmin.FacebookUpload.NoImagesMatch" xml:space="preserve">
     <value>Inga bilder matchar filtret.</value>
   </data>
-  <data name="UploadAdmin.NyBild.PreviewReference" xml:space="preserve">
-    <value>Förhandsgranska bildreferensen</value>
-  </data>
   <data name="UploadAdmin.NyBild.PreviewInstructions" xml:space="preserve">
-    <value>Ange ett filnamn och kontrollera att rätt miniatyr visas innan du sparar.</value>
+    <value>Ange filnamnet utan .jpg så visas miniatyren automatiskt. Kontrollera att det är rätt bild innan du sparar.</value>
   </data>
   <data name="UploadAdmin.NyBild.PreviewAlt" xml:space="preserve">
     <value>Förhandsvisning av bildfilen</value>
-  </data>
-  <data name="UploadAdmin.NyBild.ConfirmReference" xml:space="preserve">
-    <value>Jag har kontrollerat att förhandsvisningen visar rätt bild.</value>
   </data>
   <data name="UploadAdmin.NyBild.SaveVerifiedReference" xml:space="preserve">
     <value>Spara verifierad bildreferens</value>

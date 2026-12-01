@@ -40,30 +40,32 @@
 }
 <nav id="page-breadcrumbs" aria-label="breadcrumb">
     <ol class="breadcrumb bg-dark-arvidsonfoto">
-        <li class="breadcrumb-item"><a href="/">ArvidsonFoto.se</a></li>
-        <li class="breadcrumb-item"><a href="/uploadadmin">@L["UploadAdmin.Controller.UploadAdmin"]</a></li>
-        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]<i class="bi bi-file-font ms-1"></i></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">ArvidsonFoto.se</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/uploadadmin">@L["UploadAdmin.Controller.UploadAdmin"]</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-link active">@ViewData["Title"]<i class="bi bi-file-font ms-1"></i></span></li>
     </ol>
 </nav>
-<h2 class="offset-md-4"><i class="bi bi-file-font me-2"></i>@ViewData["Title"]</h2>
+<h2 class="md:offset-4"><i class="bi bi-file-font me-5"></i>@ViewData["Title"]</h2>
 
 <div class="row">
-    <nav class="nav nav-pills col-12 col-md-4 p-0">
+    <nav class="nav nav-pills col-12 md:col-4 p-0">
         <ul class="p-0 col-11">
             <partial name="_NavUploadAdmin" />
         </ul>
     </nav>
-    <div class="col-12 col-md-8">
+    <div class="col-12 md:col-8">
         <p>@L["UploadAdmin.NyKategori.HereYouCanAddANewTheSite"]</p>
         @if (Model!.CategoryCreated)
         {
-            <h5 class="alert alert-success bg-success text-dark">@L["UploadAdmin.NyKategori.CreatedTheNewCategory"] <span class="text-light">@Model.MenuText</span></h5>
+            <h5 class="alert theme-success">@L["UploadAdmin.NyKategori.CreatedTheNewCategory"] <span>@Model.MenuText</span></h5>
         }
-        <form method="post" asp-action="@(nameof(UploadAdminController.CreateCategory))" class="upload-admin-form row g-3">
+        <form method="post" asp-action="@(nameof(UploadAdminController.CreateCategory))" class="upload-admin-form row g-12">
             @Html.AntiForgeryToken()
-            <div class="form-group col-md-6">
+            <div class="form-group md:col-6">
                 <label asp-for="MainMenuId">@L["UploadAdmin.NyKategori.WhichCategoryShouldItBelongTo"]</label>
-                <select asp-for="MainMenuId" class="form-select">
+                <select asp-for="MainMenuId" class="form-control">
                     <option selected disabled value="">@L["UploadAdmin.NyKategori.ChooseACategory"]</option>
                     @foreach (var option in categoryOptions)
                     {
@@ -72,28 +74,28 @@
                 </select>
                 <span asp-validation-for="MainMenuId"></span>
             </div>
-            <div class="form-group col-md-6">
+            <div class="form-group md:col-6">
                 <label asp-for="MenuText">@L["UploadAdmin.NyKategori.NewCategoryName"]</label>
                 <input asp-for="MenuText" type="text" class="form-control">
                 <span asp-validation-for="MenuText"></span>
             </div>
-            <div class="form-group col-md-6">
+            <div class="form-group md:col-6">
                 <label asp-for="MenuTextEn">@L["UploadAdmin.NyKategori.EnglishName"]</label>
                 <input asp-for="MenuTextEn" class="form-control" maxlength="50" />
                 <span asp-validation-for="MenuTextEn"></span>
             </div>
-            <div class="form-group col-md-6">
+            <div class="form-group md:col-6">
                 <label asp-for="MenuUrlSegment">@L["UploadAdmin.NyKategori.SwedishURLSegment"]</label>
                 <input asp-for="MenuUrlSegment" class="form-control" maxlength="50" />
                 <span asp-validation-for="MenuUrlSegment"></span>
             </div>
-            <div class="form-group col-md-6">
+            <div class="form-group md:col-6">
                 <label asp-for="MenuUrlSegmentEn">@L["UploadAdmin.NyKategori.EnglishURLSegment"]</label>
                 <input asp-for="MenuUrlSegmentEn" class="form-control" maxlength="50" />
                 <span asp-validation-for="MenuUrlSegmentEn"></span>
             </div>
-            <div class="form-group col-md-6">
-                <button type="submit" class="btn btn-primary">@L["UploadAdmin.NyKategori.CreateCategory"]</button>
+            <div class="form-group md:col-6">
+                <button type="submit" class="btn btn-solid theme-primary">@L["UploadAdmin.NyKategori.CreateCategory"]</button>
             </div>
         </form>
     </div>

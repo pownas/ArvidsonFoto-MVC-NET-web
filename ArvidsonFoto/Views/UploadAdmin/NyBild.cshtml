@@ -12,36 +12,39 @@
 }
 <nav id="page-breadcrumbs" aria-label="breadcrumb">
     <ol class="breadcrumb bg-dark-arvidsonfoto">
-        <li class="breadcrumb-item"><a href="/">ArvidsonFoto.se</a></li>
-        <li class="breadcrumb-item"><a href="/uploadadmin">@L["UploadAdmin.Controller.UploadAdmin"]</a></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">ArvidsonFoto.se</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/uploadadmin">@L["UploadAdmin.Controller.UploadAdmin"]</a></li>
+        <li class="breadcrumb-divider"></li>
         @if (Model?.SelectedCategory is not null)
         {
-            <li class="breadcrumb-item">@ArvidsonFoto.Core.Extensions.LocalizedText.Select(Model.SelectedCategory.NameSv, Model.SelectedCategory.NameEn)</li>
+            <li class="breadcrumb-item"><span class="breadcrumb-link">@ArvidsonFoto.Core.Extensions.LocalizedText.Select(Model.SelectedCategory.NameSv, Model.SelectedCategory.NameEn)</span></li>
+            <li class="breadcrumb-divider"></li>
         }
-        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]<i class="bi bi-file-image ms-1"></i></li>
+        <li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-link active">@ViewData["Title"]<i class="bi bi-file-image ms-1"></i></span></li>
     </ol>
 </nav>
-<h2 class="offset-md-4"><i class="bi bi-file-image me-2"></i>@ViewData["Title"]</h2>
+<h2 class="md:offset-4"><i class="bi bi-file-image me-5"></i>@ViewData["Title"]</h2>
 
 <div class="row">
-    <nav class="nav nav-pills col-12 col-md-4 p-0">
+    <nav class="nav nav-pills col-12 md:col-4 p-0">
         <ul class="p-0 col-11">
             <partial name="_NavUploadAdmin" />
         </ul>
     </nav>
-    <div class="col-12 col-md-8 upload-image-link-content">
+    <div class="col-12 md:col-8 upload-image-link-content">
         @* Visa framgångsmeddelande från TempData *@
         @if (TempData["ImageCreated"] as bool? == true)
         {
             var categoryId = TempData["ImageCategoryId"] as int? ?? 0;
             var imageUrl = TempData["ImageUrl"] as string ?? "";
-            <h5 role="status" class="alert alert-success bg-success text-dark">
-                @L["UploadAdmin.NyBild.TheImageWasLinked"] <span class="text-light">@_categoryService.GetNameById(categoryId), @imageUrl</span>
+            <h5 role="status" class="alert theme-success">
+                @L["UploadAdmin.NyBild.TheImageWasLinked"] <span>@_categoryService.GetNameById(categoryId), @imageUrl</span>
             </h5>
         }
         else if (TempData["ImageCreated"] as bool? == false)
         {
-            <div class="alert alert-danger" role="alert">
+            <div class="alert theme-danger" role="alert">
                 @(TempData["ErrorMessage"] ?? L["Admin.ImageCreationError"].Value)
             </div>
         }
@@ -78,7 +81,7 @@
             <ul class="sitemap">
                 @foreach (var category in Model.SubCategories)
                 {
-                    <li class="my-2">
+                    <li class="my-5">
                         <a class="btn upload-category-choice has-category-tooltip" data-category-id="@category.CategoryId" data-category-name="@ArvidsonFoto.Core.Extensions.LocalizedText.Select(category.NameSv, category.NameEn)" href="@(Model.CurrentUrl + "/" + ArvidsonFoto.Core.Extensions.LocalizedRoutes.CategorySegment(category) + Context.Request.QueryString)">
                             <i class="bi bi-folder2-open" aria-hidden="true"></i>
                             <span>@category.NameSv</span>

@@ -1,4 +1,4 @@
-@page
+﻿@page
 @model Disable2faModel
 @{
     ViewData["Title"] = L["Identity.Manage.Disable2fa.DisableTwoFactorAuthentication2FA"];
@@ -8,7 +8,7 @@
 <partial name="_StatusMessage" for="StatusMessage" />
 <h2>@ViewData["Title"]</h2>
 
-<div class="alert alert-warning" role="alert">
+<div class="alert theme-warning" role="alert">
     <p>
         <strong>@L["Identity.Manage.Disable2fa.ThisActionOnlyDisables2FA"]</strong>
     </p>
@@ -19,6 +19,6 @@
 
 <div>
     <form method="post" class="form-group">
-        <button class="btn btn-danger" type="submit">@L["Identity.Manage.Disable2fa.Disable2FA"]</button>
+        <button class="btn btn-solid theme-danger" type="submit">@L["Identity.Manage.Disable2fa.Disable2FA"]</button>
     </form>
 </div>

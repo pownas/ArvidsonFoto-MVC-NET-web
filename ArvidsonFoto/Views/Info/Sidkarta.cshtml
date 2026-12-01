@@ -27,9 +27,11 @@
 }
 <nav id="page-breadcrumbs" aria-label="breadcrumb">
     <ol class="breadcrumb bg-dark-arvidsonfoto">
-        <li class="breadcrumb-item"><a href="/">ArvidsonFoto.se</a></li>
-        <li class="breadcrumb-item"><a href="@LocalizedRoutes.Page("/Info")">Info</a></li>
-        <li class="breadcrumb-item active" aria-current="page">@T["Navigation.Sitemap"]</li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">ArvidsonFoto.se</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="@LocalizedRoutes.Page("/Info")">Info</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-link active">@T["Navigation.Sitemap"]</span></li>
     </ol>
 </nav>
 <h2><i class="bi bi-diagram-3"></i> @T["Navigation.Sitemap"]</h2>

@@ -1,4 +1,4 @@
-@page
+﻿@page
 @model ResendEmailConfirmationModel
 @{
     ViewData["Title"] = L["Identity.ResendEmailConfirmation.ResendEmailConfirmation"];
@@ -9,15 +9,15 @@
 <p>@L["Identity.ExternalLogin.ContactJonasToResolveThis"]</p>
 @*<hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="md:col-4">
         <form method="post">
-            <div asp-validation-summary="All" class="text-danger"></div>
+            <div asp-validation-summary="All" class="fg-danger"></div>
             <div class="form-group">
                 <label asp-for="Input.Email"></label>
                 <input asp-for="Input.Email" class="form-control" />
-                <span asp-validation-for="Input.Email" class="text-danger"></span>
+                <span asp-validation-for="Input.Email" class="fg-danger"></span>
             </div>
-            <button type="submit" class="btn btn-primary">Resend</button>
+            <button type="submit" class="btn btn-solid theme-primary">Resend</button>
         </form>
     </div>
 </div>*@
