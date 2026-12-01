@@ -969,9 +969,6 @@
   <data name="UploadAdmin.NyBild.PreviewAlt" xml:space="preserve">
     <value>Förhandsvisning av bildfilen</value>
   </data>
-  <data name="UploadAdmin.NyBild.ConfirmReference" xml:space="preserve">
-    <value>Jag har kontrollerat att förhandsvisningen visar rätt bild.</value>
-  </data>
   <data name="UploadAdmin.NyBild.SaveVerifiedReference" xml:space="preserve">
     <value>Spara verifierad bildreferens</value>
   </data>
