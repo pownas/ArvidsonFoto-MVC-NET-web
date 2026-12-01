@@ -47,6 +47,16 @@ a.btn:hover {
                 color: #fff;
             }
         }
+
+#page-breadcrumbs {
+    width: 100%;
+
+    .breadcrumb {
+        width: 100%;
+        padding: 0.25rem 0.5rem;
+        margin-bottom: 1rem;
+    }
+}
     }
 }
 
@@ -195,12 +205,25 @@ body {
     color: #f1f3f5;
 }
 
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto {
+    background-color: #e9ecef;
+    border: 1px solid #6c757d;
+    --bs-breadcrumb-divider-color: #495057;
+    --bs-breadcrumb-link-hover-color: #212529;
+    --bs-breadcrumb-link-hover-bg: #d6dadd;
+    --bs-breadcrumb-link-active-color: #212529;
+}
+
 [data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto .breadcrumb-item {
-    color: #fff !important;
+    color: #212529 !important;
 }
 
 [data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto a.breadcrumb-link:not(.active) {
-    color: #9cc8ff !important;
+    color: #004080 !important;
+}
+
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto .breadcrumb-link.active {
+    color: #212529 !important;
 }
 
 .breadcrumb.bg-dark-arvidsonfoto .breadcrumb-link.active {
@@ -213,6 +236,13 @@ body {
     color: #fff !important;
     background-color: #343a40 !important;
     border-radius: 0.25rem;
+}
+
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto a.breadcrumb-link:not(.active):hover,
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto .breadcrumb-link.active:hover,
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto .breadcrumb-link:focus-visible {
+    color: #212529 !important;
+    background-color: #d6dadd !important;
 }
 
 .pagination .page-item.active .page-link {
@@ -846,20 +876,18 @@ body {
     text-align: center;
 }
 
-.thumb-img-startpage { min-width: 5.8rem; }
-.thumb-img-gallery { min-width: 8rem; }
+.thumb-img-startpage,
+.thumb-img-gallery {
+    width: 100%;
+    max-width: 140px;
+    min-width: 0;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
 
 /* Reduce card padding on narrow screens while retaining a visible image margin. */
 @media (max-width: 404px) {
     .thumb-a-class { padding: 0.5rem 0.5rem; }
-    .thumb-img-startpage { min-width: 4rem; }
-    .thumb-img-gallery { min-width: 4rem; }
-}
-
-@media (max-width: 240px) {
-    .thumb-a-class { padding: 0.25rem 0.25rem; }
-    .thumb-img-startpage { min-width: 2.5rem; }
-    .thumb-img-gallery { min-width: 2.5rem; }
 }
 
 /* Category Tooltip Popover Styles */

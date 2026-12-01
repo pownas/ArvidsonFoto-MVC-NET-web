@@ -39,6 +39,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
             return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
         }
         """;
+    private const string ThumbnailsFitCardsScript = "images => images.every(image => { const imageRect = image.getBoundingClientRect(); const cardRect = image.closest('.thumb-a-class').getBoundingClientRect(); return imageRect.left >= cardRect.left - 0.5 && imageRect.right <= cardRect.right + 0.5 && imageRect.top >= cardRect.top - 0.5 && imageRect.bottom <= cardRect.bottom + 0.5; })";
 
     private IPlaywright? _playwright;
     private IBrowser? _browser;
@@ -105,6 +106,9 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
 
         var breadcrumb = page.Locator("#page-breadcrumbs .breadcrumb");
         var breadcrumbItems = breadcrumb.Locator(".breadcrumb-item");
+        Assert.Equal(
+            await page.Locator("#page-breadcrumbs").EvaluateAsync<double>("element => element.getBoundingClientRect().width"),
+            await breadcrumb.EvaluateAsync<double>("element => element.getBoundingClientRect().width"));
         var breadcrumbItemCount = await breadcrumbItems.CountAsync();
         Assert.True(breadcrumbItemCount > 1);
         Assert.Equal(breadcrumbItemCount - 1, await breadcrumb.Locator(".breadcrumb-divider").CountAsync());
@@ -129,9 +133,11 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
 
         await page.SetViewportSizeAsync(800, 900);
         Assert.Equal(4, await galleryFigures.EvaluateAllAsync<int>(firstRowColumnCount));
+        Assert.True(await page.Locator("#gallery .thumb-a-class img").EvaluateAllAsync<bool>(ThumbnailsFitCardsScript));
 
         await page.SetViewportSizeAsync(390, 844);
         Assert.Equal(3, await galleryFigures.EvaluateAllAsync<int>(firstRowColumnCount));
+        Assert.True(await page.Locator("#gallery .thumb-a-class img").EvaluateAllAsync<bool>(ThumbnailsFitCardsScript));
         Assert.Equal("14px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
         Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
@@ -194,8 +200,17 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         var hoveredBreadcrumbLink = page.Locator("#page-breadcrumbs .breadcrumb-link:not(.active)").Last;
         await hoveredBreadcrumbLink.HoverAsync();
         var breadcrumbHoverContrast = await GetContrastRatioAsync(page, "#page-breadcrumbs .breadcrumb-link:not(.active):hover", "#page-breadcrumbs .breadcrumb-link:not(.active):hover");
-        Assert.Equal("rgb(52, 58, 64)", await hoveredBreadcrumbLink.EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor"));
-        Assert.True(breadcrumbHoverContrast >= 4.5, $"Hovered breadcrumb contrast is {breadcrumbHoverContrast:F2}:1.");
+        var breadcrumbHoverColors = await hoveredBreadcrumbLink.EvaluateAsync<string>("element => `${getComputedStyle(element).color} on ${getComputedStyle(element).backgroundColor}`");
+        Assert.Equal("rgb(214, 218, 221)", await hoveredBreadcrumbLink.EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor"));
+        Assert.Equal("rgb(33, 37, 41)", await hoveredBreadcrumbLink.EvaluateAsync<string>("element => getComputedStyle(element).color"));
+        Assert.True(breadcrumbHoverContrast >= 4.5, $"Hovered breadcrumb contrast is {breadcrumbHoverContrast:F2}:1 ({breadcrumbHoverColors}).");
+
+        var activeBreadcrumb = page.Locator("#page-breadcrumbs .breadcrumb-link.active");
+        await activeBreadcrumb.HoverAsync();
+        var activeBreadcrumbHoverContrast = await GetContrastRatioAsync(page, "#page-breadcrumbs .breadcrumb-link.active:hover", "#page-breadcrumbs .breadcrumb-link.active:hover");
+        var activeBreadcrumbHoverColors = await activeBreadcrumb.EvaluateAsync<string>("element => `${getComputedStyle(element).color} on ${getComputedStyle(element).backgroundColor}`");
+        Assert.Equal("rgb(33, 37, 41)", await activeBreadcrumb.EvaluateAsync<string>("element => getComputedStyle(element).color"));
+        Assert.True(activeBreadcrumbHoverContrast >= 4.5, $"Hovered active breadcrumb contrast is {activeBreadcrumbHoverContrast:F2}:1 ({activeBreadcrumbHoverColors}).");
 
         var galleryCard = page.Locator(".thumb-a-class").First;
         await galleryCard.HoverAsync();
@@ -223,6 +238,13 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.True(homeCaptionContrast >= 4.5, $"Home caption contrast is {homeCaptionContrast:F2}:1.");
         Assert.True(homeButtonContrast >= 4.5, $"Home button contrast is {homeButtonContrast:F2}:1.");
         Assert.True(photographerImageCenterOffset < 1, $"Photographer image center offset is {photographerImageCenterOffset:F2}px.");
+
+        var homeThumbnails = page.Locator("#page-gallery .thumb-a-class img");
+        foreach (var viewportWidth in new[] { 390, 600, 800, 1000, 1400 })
+        {
+            await page.SetViewportSizeAsync(viewportWidth, 900);
+            Assert.True(await homeThumbnails.EvaluateAllAsync<bool>(ThumbnailsFitCardsScript), $"A homepage thumbnail extends beyond its card at {viewportWidth}px.");
+        }
 
         await page.SetViewportSizeAsync(1200, 900);
         const string firstRowCardCount = "elements => { const firstRowTop = elements[0].getBoundingClientRect().top; return elements.filter(element => Math.abs(element.getBoundingClientRect().top - firstRowTop) < 1).length; }";
