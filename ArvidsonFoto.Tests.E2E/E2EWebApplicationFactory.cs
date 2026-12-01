@@ -50,7 +50,9 @@ public sealed class E2EHostTests(E2EWebApplicationFactory app)
         response.EnsureSuccessStatusCode();
         var html = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
 
-        Assert.Matches("<meta name=\"builddate\" content=\"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z\"\\s*/>", html);
+        var buildDateMeta = System.Text.RegularExpressions.Regex.Match(html, "<meta name=\"builddate\"[^>]*>").Value;
+        var buildDateValue = System.Text.RegularExpressions.Regex.Match(buildDateMeta, "content=\"([^\"]+)\"").Groups[1].Value;
+        Assert.Matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$", buildDateValue);
         Assert.Contains("Version: 4.11.1 (.NET11.0.0)", html);
     }
 }

@@ -32,6 +32,9 @@
             .Cast<System.Reflection.AssemblyMetadataAttribute>()
             .Single(attribute => attribute.Key == "builddate")
             .Value;
+        var buildDateUtc = DateTimeOffset.Parse(buildDate, System.Globalization.CultureInfo.InvariantCulture);
+        var buildDateLocal = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(buildDateUtc, "Europe/Stockholm")
+            .ToString("yyyy-MM-dd'T'HH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture);
         var runtimeVersion = $".NET{Environment.Version.Major}.{Environment.Version.Minor}.{Environment.Version.Build}";
         ViewData["AppVersion"] = appVersionNumber;
         ViewData["RuntimeVersion"] = runtimeVersion;
@@ -51,7 +54,7 @@
     }
     <meta name="ArvidsonFoto-version" content="v@(appVersion)" />
     <meta name="ArvidsonFoto-commit" content="https://github.com/pownas/ArvidsonFoto-MVC-NET-web/commit/@(commitId)" />
-    <meta name="builddate" content="@buildDate" />
+    <meta name="builddate" content="@buildDateLocal" />
     <meta name="last-modified" content="@lastModifiedLocal.ToString("O")">
     <partial name="_MetaData" />
     @await RenderSectionAsync("MetaData", required: false)
