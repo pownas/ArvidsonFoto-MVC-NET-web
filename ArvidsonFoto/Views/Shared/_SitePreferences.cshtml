@@ -15,8 +15,22 @@
 
 <section class="site-pre-footer-controls" aria-label="@S["Layout.Settings.Label"]">
     <nav aria-label="Language / Språk" class="page-language-switcher">
-        <a href="@LanguageLink("sv-SE")" lang="sv" hreflang="sv" class="btn btn-sm @(english ?"btn-outline theme-secondary" : "btn-solid theme-secondary")" aria-current="@(english ? null : "true")"><svg aria-hidden="true" width="20" height="14" viewBox="0 0 32 20"><path fill="#006aa7" d="M0 0h32v20H0z"/><path fill="#fecc00" d="M10 0h4v20h-4zM0 8h32v4H0z"/></svg> Svenska</a>
-        <a href="@LanguageLink("en-US")" lang="en" hreflang="en" class="btn btn-sm @(english ?"btn-solid theme-secondary" : "btn-outline theme-secondary")" aria-current="@(english ? "true" : null)"><svg aria-hidden="true" width="20" height="14" viewBox="0 0 32 20"><path fill="#012169" d="M0 0h32v20H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 32 20M32 0 0 20"/><path stroke="#c8102e" stroke-width="2" d="m0 0 32 20M32 0 0 20"/><path fill="#fff" d="M0 7h32v6H0zM13 0h6v20h-6z"/><path fill="#c8102e" d="M0 8.5h32v3H0zM14.5 0h3v20h-3z"/></svg> English</a>
+        <a href="@LanguageLink("sv-SE")" lang="sv" hreflang="sv" class="btn btn-sm @(english ? "btn-outline theme-secondary" : "btn-solid theme-primary")" aria-current="@(english ? null : "true")">
+            <svg aria-hidden="true" width="20" height="14" viewBox="0 0 32 20"><path fill="#006aa7" d="M0 0h32v20H0z"/><path fill="#fecc00" d="M10 0h4v20h-4zM0 8h32v4H0z"/></svg>
+            <span>Svenska</span>
+            @if (!english)
+            {
+                <span class="language-current-label"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> @S["Layout.Language.Selected"]</span>
+            }
+        </a>
+        <a href="@LanguageLink("en-US")" lang="en" hreflang="en" class="btn btn-sm @(english ? "btn-solid theme-primary" : "btn-outline theme-secondary")" aria-current="@(english ? "true" : null)">
+            <svg aria-hidden="true" width="20" height="14" viewBox="0 0 32 20"><path fill="#012169" d="M0 0h32v20H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 32 20M32 0 0 20"/><path stroke="#c8102e" stroke-width="2" d="m0 0 32 20M32 0 0 20"/><path fill="#fff" d="M0 7h32v6H0zM13 0h6v20h-6z"/><path fill="#c8102e" d="M0 8.5h32v3H0zM14.5 0h3v20h-3z"/></svg>
+            <span>English</span>
+            @if (english)
+            {
+                <span class="language-current-label"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> @S["Layout.Language.Selected"]</span>
+            }
+        </a>
     </nav>
     <div class="theme-switcher">
         <p id="theme-switcher-description">@S["Layout.Theme.Description"]</p>

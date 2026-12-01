@@ -164,6 +164,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.Equal("rgb(241, 243, 245)", await page.Locator(".thumb-a-class").First.EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor"));
 
         var bodyContrast = await GetContrastRatioAsync(page, "body", "body");
+        var selectedLanguageContrast = await GetContrastRatioAsync(page, ".page-language-switcher a[aria-current='true']", ".page-language-switcher a[aria-current='true']");
         var categoryContrast = await GetContrastRatioAsync(page, ".categories > a", ".categories > a");
         var categoryColors = await page.Locator(".categories > a").First.EvaluateAsync<string>("element => `${getComputedStyle(element).color} on ${getComputedStyle(element).backgroundColor}`");
         var captionContrast = await GetContrastRatioAsync(page, ".thumb-a-class .figure-caption", ".thumb-a-class");
@@ -172,6 +173,8 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         var breadcrumbActiveContrast = await GetContrastRatioAsync(page, "#page-breadcrumbs .breadcrumb-link.active", "#page-breadcrumbs .breadcrumb");
         var activePageContrast = await GetContrastRatioAsync(page, "#page-counter-top .page-item.active .page-link", "#page-counter-top .page-item.active .page-link");
         Assert.True(bodyContrast >= 4.5, $"Body contrast is {bodyContrast:F2}:1.");
+        Assert.True(selectedLanguageContrast >= 4.5, $"Selected-language contrast is {selectedLanguageContrast:F2}:1.");
+        Assert.Contains("Valt", await page.Locator(".page-language-switcher a[aria-current='true']").InnerTextAsync(), StringComparison.Ordinal);
         Assert.True(categoryContrast >= 4.5, $"Category button contrast is {categoryContrast:F2}:1 ({categoryColors}).");
         Assert.True(captionContrast >= 4.5, $"Gallery caption contrast is {captionContrast:F2}:1.");
         Assert.True(navigationContrast >= 4.5, $"Navigation link contrast is {navigationContrast:F2}:1.");
@@ -182,8 +185,10 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.Locator("#dark-mode-toggle").ClickAsync();
         var darkBreadcrumbActiveContrast = await GetContrastRatioAsync(page, "#page-breadcrumbs .breadcrumb-link.active", "#page-breadcrumbs .breadcrumb");
         var darkActivePageContrast = await GetContrastRatioAsync(page, "#page-counter-top .page-item.active .page-link", "#page-counter-top .page-item.active .page-link");
+        var darkSelectedLanguageContrast = await GetContrastRatioAsync(page, ".page-language-switcher a[aria-current='true']", ".page-language-switcher a[aria-current='true']");
         Assert.True(darkBreadcrumbActiveContrast >= 4.5, $"Dark-mode active breadcrumb contrast is {darkBreadcrumbActiveContrast:F2}:1.");
         Assert.True(darkActivePageContrast >= 4.5, $"Dark-mode active page-number contrast is {darkActivePageContrast:F2}:1.");
+        Assert.True(darkSelectedLanguageContrast >= 4.5, $"Dark-mode selected-language contrast is {darkSelectedLanguageContrast:F2}:1.");
         await page.Locator("#dark-mode-toggle").ClickAsync();
 
         var hoveredBreadcrumbLink = page.Locator("#page-breadcrumbs .breadcrumb-link:not(.active)").Last;
@@ -225,6 +230,10 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.Equal(4, await exploreCards.EvaluateAllAsync<int>(firstRowCardCount));
         await page.SetViewportSizeAsync(1000, 900);
         Assert.Equal(4, await exploreCards.EvaluateAllAsync<int>(firstRowCardCount));
+        await page.SetViewportSizeAsync(800, 900);
+        Assert.Equal(2, await exploreCards.EvaluateAllAsync<int>(firstRowCardCount));
+        await page.SetViewportSizeAsync(390, 844);
+        Assert.Equal(1, await exploreCards.EvaluateAllAsync<int>(firstRowCardCount));
         await page.SetViewportSizeAsync(1200, 900);
         Assert.Equal("rgb(241, 243, 245)", await exploreCards.First.EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor"));
         var exploreTitleContrast = await GetContrastRatioAsync(page, ".puff-card .card-title", ".puff-card");
@@ -249,9 +258,12 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         Assert.Equal("light", await page.Locator("html").GetAttributeAsync("data-bs-theme"));
         Assert.Equal("light", await page.EvaluateAsync<string>("() => localStorage.getItem('theme')"));
+        Assert.Equal("en", await page.Locator(".page-language-switcher a[aria-current='true']").GetAttributeAsync("lang"));
+        Assert.Contains("Selected", await page.Locator(".page-language-switcher a[aria-current='true']").InnerTextAsync(), StringComparison.Ordinal);
         await page.Locator(".page-language-switcher a[lang='sv']").ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         Assert.Equal("light", await page.Locator("html").GetAttributeAsync("data-bs-theme"));
+        Assert.Equal("sv", await page.Locator(".page-language-switcher a[aria-current='true']").GetAttributeAsync("lang"));
 
         await page.SetViewportSizeAsync(390, 844);
         var mobileNavigationContrast = await GetContrastRatioAsync(page, "#main-menu a", ".main-nav");
