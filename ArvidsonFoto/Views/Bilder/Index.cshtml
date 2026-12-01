@@ -137,17 +137,7 @@ else
 }
 
 
-@if (Model.TotalPages > 1)
-{
-  <partial name="_PageCounter" model="Model" view-data="@(new ViewDataDictionary(ViewData) { { "suffix", "-top" } })" />
-}
-else
-{
-  if (Model.TotalImageCount > 12)
-  {
-    <p id="page-image-counter-top" class="text-center">@G["Gallery.Counter.Images", Model.TotalImageCount, Model.CurrentPage, Model.TotalPages]</p>
-  }
-}
+<partial name="_PageCounter" model="Model" view-data="@(new ViewDataDictionary(ViewData) { { "suffix", "-top" } })" />
 
 <partial name="_Gallery" model="Model" />
 

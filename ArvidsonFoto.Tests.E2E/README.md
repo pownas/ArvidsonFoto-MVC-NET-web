@@ -10,6 +10,7 @@ This project contains automated UI tests that verify the contact form functional
 
 ### Bootstrap 6 gallery layout
 - **Gallery_UsesBootstrapSixBreadcrumbsAndResponsiveCardSpacing**: Verifies breadcrumbs, category buttons, centered 140px thumbnails, 3/4/6 columns at mobile/tablet/desktop widths, and the six-column layout on `/Senast/Fotograferad`.
+- **Dagrovfaglar_TooltipHoverUsesPageContextAndDoesNotRedirect**: Also verifies the image count and disabled single-page pager are visible above the gallery with spacing around them.
 
 ### Contact Form Tests
 - **ContactForm_DisplaysCorrectly**: Verifies all form fields are visible on the contact page

@@ -76,9 +76,12 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
         var formRow = page.Locator("form .row");
         await formRow.WaitForAsync();
         Assert.Equal("16px", await formRow.EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
+        const string captchaIsInline = "() => { const input = document.querySelector(\"input[aria-describedby='validationCode']\"); const image = input.parentElement.querySelector(\"img\"); const inputBounds = input.getBoundingClientRect(); const imageBounds = image.getBoundingClientRect(); return imageBounds.left >= inputBounds.right && Math.abs((imageBounds.top + imageBounds.height / 2) - (inputBounds.top + inputBounds.height / 2)) < 1; }";
+        Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
 
         await page.SetViewportSizeAsync(390, 844);
         Assert.Equal("14px", await formRow.EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
+        Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
         Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
 
         await page.CloseAsync();
