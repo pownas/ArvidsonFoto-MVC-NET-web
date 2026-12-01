@@ -45,7 +45,7 @@
 
 <div id="page-content" class="brodtext">
     <!-- Guestbook Form Section -->
-    <div class="card shadow-lg mb-12">
+    <div class="card shadow-lg mb-7">
         <div class="card-header bg-primary fg-contrast-primary">
             <h3 class="mb-0"><i class="bi bi-pencil-square"></i> @I["Guestbook.Form.Header"]</h3>
         </div>
@@ -66,7 +66,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@I["Form.Button.Close"]"></button>
                     </div>
                 }
-                <div class="row g-12">
+                <div class="row g-5">
                     <div class="md:col-6">
                         <label asp-for="Name" class="form-label"><i class="bi bi-person"></i> @T["Form.Label.Name"]</label>
                         <input asp-for="Name" type="text" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Name"]" aria-describedby="validationName">
@@ -104,9 +104,9 @@
     </div>
 
     <!-- Guestbook Posts Section -->
-    <h3 class="mt-12 mb-7"><i class="bi bi-chat-dots"></i> @I["Guestbook.Posts"]</h3>
+    <h3 class="mt-7 mb-5"><i class="bi bi-chat-dots"></i> @I["Guestbook.Posts"]</h3>
 
-    <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 g-7">
+    <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 g-5">
         @if (_guestBookService is not null && gbListView is not null)
         {
             @foreach (var gbPost in gbListView)

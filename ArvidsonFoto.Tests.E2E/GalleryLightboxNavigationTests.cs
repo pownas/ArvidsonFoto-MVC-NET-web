@@ -56,6 +56,9 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.SetViewportSizeAsync(1400, 900);
         await page.RouteAsync("https://arvidsonfoto.se/**", route => route.AbortAsync());
         await page.GotoAsync($"{app.BaseUrl}/bilder/faglar");
+        var galleryFigures = page.Locator("#gallery figure");
+        const string firstRowColumnCount = "elements => { const firstRowTop = elements[0].getBoundingClientRect().top; return elements.filter(element => Math.abs(element.getBoundingClientRect().top - firstRowTop) < 1).length; }";
+        Assert.Equal(6, await galleryFigures.EvaluateAllAsync<int>(firstRowColumnCount));
 
         var breadcrumb = page.Locator("#page-breadcrumbs .breadcrumb");
         var breadcrumbItems = breadcrumb.Locator(".breadcrumb-item");
@@ -73,7 +76,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.Equal("0px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         var firstLink = firstFigure.Locator("a.thumb-a-class");
         Assert.Equal("12px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
-        Assert.Equal("16px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
+        Assert.Equal("14px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         var firstImage = firstFigure.Locator("img");
         Assert.True(await firstImage.EvaluateAsync<double>("element => element.getBoundingClientRect().width") >= 140);
         Assert.Equal("flex", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).display"));
@@ -81,11 +84,19 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         var imageCenterOffset = await firstFigure.EvaluateAsync<double>("element => { const image = element.querySelector('img').getBoundingClientRect(); const link = element.querySelector('a').getBoundingClientRect(); return Math.round(image.left + image.width / 2 - link.left - link.width / 2); }");
         Assert.Equal(0, (int)imageCenterOffset);
 
+        await page.SetViewportSizeAsync(800, 900);
+        Assert.Equal(4, await galleryFigures.EvaluateAllAsync<int>(firstRowColumnCount));
+
         await page.SetViewportSizeAsync(390, 844);
+        Assert.Equal(3, await galleryFigures.EvaluateAllAsync<int>(firstRowColumnCount));
         Assert.Equal("14px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
         Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
+
+        await page.SetViewportSizeAsync(1400, 900);
+        await page.GotoAsync($"{app.BaseUrl}/Senast/Fotograferad");
+        Assert.Equal(6, await page.Locator("#gallery figure").EvaluateAllAsync<int>(firstRowColumnCount));
     }
 
     [Fact]

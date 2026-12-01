@@ -9,10 +9,11 @@ This project contains automated UI tests that verify the contact form functional
 ## Test Coverage
 
 ### Bootstrap 6 gallery layout
-- **Gallery_UsesBootstrapSixBreadcrumbsAndResponsiveCardSpacing**: Verifies the new breadcrumb dividers/links, category button variants, centered 140px desktop thumbnails, and mobile spacing without horizontal overflow.
+- **Gallery_UsesBootstrapSixBreadcrumbsAndResponsiveCardSpacing**: Verifies breadcrumbs, category buttons, centered 140px thumbnails, 3/4/6 columns at mobile/tablet/desktop widths, and the six-column layout on `/Senast/Fotograferad`.
 
 ### Contact Form Tests
 - **ContactForm_DisplaysCorrectly**: Verifies all form fields are visible on the contact page
+- **GuestbookForm_UsesCompactResponsiveSpacing**: Verifies compact form-row spacing at desktop and mobile widths without horizontal overflow
 - **ContactForm_ShowsValidationErrors_WhenFieldsEmpty**: Tests HTML5 validation when submitting empty form
 - **ContactForm_FillsOutFormCorrectly**: Tests form filling with valid data
 - **ContactForm_ShowsErrorMessage_OnEmailFailure**: Tests error message display when email sending fails

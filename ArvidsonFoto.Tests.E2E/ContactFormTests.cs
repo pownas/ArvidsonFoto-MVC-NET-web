@@ -68,6 +68,23 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
     }
 
     [Fact]
+    public async Task GuestbookForm_UsesCompactResponsiveSpacing()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{BaseUrl}/Info/Gastbok");
+
+        var formRow = page.Locator("form .row");
+        await formRow.WaitForAsync();
+        Assert.Equal("16px", await formRow.EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
+
+        await page.SetViewportSizeAsync(390, 844);
+        Assert.Equal("14px", await formRow.EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
+        Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
     public async Task ContactForm_ShowsValidationErrors_WhenFieldsEmpty()
     {
         // Arrange
