@@ -244,6 +244,16 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         {
             await page.SetViewportSizeAsync(viewportWidth, 900);
             Assert.True(await homeThumbnails.EvaluateAllAsync<bool>(ThumbnailsFitCardsScript), $"A homepage thumbnail extends beyond its card at {viewportWidth}px.");
+
+            if (viewportWidth == 800)
+            {
+                var homeGalleryFigures = page.Locator("#page-gallery #gallery > figure");
+                Assert.Equal(3, await homeGalleryFigures.EvaluateAllAsync<int>("elements => { const firstRowTop = elements[0].getBoundingClientRect().top; return elements.filter(element => Math.abs(element.getBoundingClientRect().top - firstRowTop) < 1).length; }"));
+                var thumbnailWidth = await homeThumbnails.First.EvaluateAsync<double>("element => element.getBoundingClientRect().width");
+                var thumbnailGap = await page.Locator("#page-gallery #gallery .thumb-a-class").EvaluateAllAsync<double>("cards => cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().right");
+                Assert.True(thumbnailWidth >= 80, $"Homepage thumbnails should be larger at the three-column breakpoint; width was {thumbnailWidth:F1}px.");
+                Assert.True(thumbnailGap <= 40, $"Homepage thumbnail spacing should be compact at the three-column breakpoint; gap was {thumbnailGap:F1}px.");
+            }
         }
 
         await page.SetViewportSizeAsync(1200, 900);

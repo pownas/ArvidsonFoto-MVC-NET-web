@@ -1126,6 +1126,12 @@ body {
 }
 /* -------- End Promotional boxes (puffar) -------- */
 
+@media (max-width: 1023.98px) {
+    #page-gallery #gallery {
+        --bs-gutter-x: 0.75rem;
+    }
+}
+
 /* -------- Info Pages Modern Design -------- */
 /* Guestbook and contact form improvements */
 .hover-shadow-lg {
