@@ -963,11 +963,8 @@
   <data name="UploadAdmin.FacebookUpload.NoImagesMatch" xml:space="preserve">
     <value>No images match the filter.</value>
   </data>
-  <data name="UploadAdmin.NyBild.PreviewReference" xml:space="preserve">
-    <value>Preview image reference</value>
-  </data>
   <data name="UploadAdmin.NyBild.PreviewInstructions" xml:space="preserve">
-    <value>Enter a filename and check that the correct thumbnail appears before saving.</value>
+    <value>Enter the filename without .jpg to show the thumbnail automatically. Check that it is the correct image before saving.</value>
   </data>
   <data name="UploadAdmin.NyBild.PreviewAlt" xml:space="preserve">
     <value>Preview of the image file</value>

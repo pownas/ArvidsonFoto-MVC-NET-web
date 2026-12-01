@@ -9,7 +9,7 @@
     <div class="form-group mb-2">
         <label asp-for="ImageUrl" class="control-label"></label>
         <div>
-            <input asp-for="ImageUrl" placeholder="@L["UploadAdmin.EditImageInputForm.FileNameWITHOUTJpgEGTA11234"]" class="form-control" />
+            <input asp-for="ImageUrl" maxlength="120" placeholder="@L["UploadAdmin.EditImageInputForm.FileNameWITHOUTJpgEGTA11234"]" class="form-control" />
             <span asp-validation-for="ImageUrl"></span>
         </div>
     </div>
@@ -39,7 +39,6 @@
         <span asp-validation-for="ImageDescriptionEn"></span>
     </div>
     <div class="mb-3" id="image-reference-verification" data-preview-base="@ViewData["ImagePreviewBaseUrl"]">
-        <button id="preview-image-reference" type="button" class="btn btn-outline-primary">@L["UploadAdmin.NyBild.PreviewReference"]</button>
         <figure class="mt-2 mb-0">
             <img id="image-reference-preview" class="img-fluid rounded" alt="@L["UploadAdmin.NyBild.PreviewAlt"]" hidden />
             <figcaption id="image-reference-status" class="form-text" role="status">@L["UploadAdmin.NyBild.PreviewInstructions"]</figcaption>
@@ -60,18 +59,20 @@
     (() => {
         const container = document.getElementById('image-reference-verification');
         const fileName = document.getElementById('ImageUrl');
-        const previewButton = document.getElementById('preview-image-reference');
         const preview = document.getElementById('image-reference-preview');
         const status = document.getElementById('image-reference-status');
         const confirmation = document.getElementById('confirm-image-reference');
         const submit = document.getElementById('SubmitButton');
         let previewLoaded = false;
+        let previewTimer;
+        let previewRequest = 0;
 
         function updateSubmitState() {
             submit.disabled = !previewLoaded || !confirmation.checked;
         }
 
         function resetPreview() {
+            previewRequest++;
             previewLoaded = false;
             preview.hidden = true;
             confirmation.checked = false;
@@ -79,32 +80,44 @@
             updateSubmitState();
         }
 
-        previewButton.addEventListener('click', () => {
+        function previewImage() {
+            clearTimeout(previewTimer);
+            resetPreview();
             const name = fileName.value.trim();
-            if (!name || name.includes('/') || name.includes('\\')) {
-                resetPreview();
-                status.textContent = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["UploadAdmin.NyBild.InvalidReference"].Value));
+            if (!name) {
                 return;
             }
 
-            previewLoaded = false;
-            confirmation.checked = false;
-            updateSubmitState();
-            preview.onload = () => {
-                preview.hidden = false;
-                previewLoaded = true;
-                status.textContent = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["UploadAdmin.NyBild.PreviewLoaded"].Value));
-                confirmation.focus();
-                updateSubmitState();
-            };
-            preview.onerror = () => {
-                resetPreview();
-                status.textContent = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["UploadAdmin.NyBild.PreviewFailed"].Value));
-            };
-            preview.src = `${container.dataset.previewBase}/${encodeURIComponent(name)}.thumb.jpg`;
-        });
+            previewTimer = setTimeout(() => {
+                if (name.includes('/') || name.includes('\\') || name.length > 120 || /[\u0000-\u001f\u007f-\u009f]/.test(name)) {
+                    status.textContent = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["UploadAdmin.NyBild.InvalidReference"].Value));
+                    return;
+                }
 
-        fileName.addEventListener('input', resetPreview);
+                const request = previewRequest;
+                preview.onload = () => {
+                    if (request !== previewRequest) {
+                        return;
+                    }
+
+                    preview.hidden = false;
+                    previewLoaded = true;
+                    status.textContent = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["UploadAdmin.NyBild.PreviewLoaded"].Value));
+                    updateSubmitState();
+                };
+                preview.onerror = () => {
+                    if (request !== previewRequest) {
+                        return;
+                    }
+
+                    resetPreview();
+                    status.textContent = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["UploadAdmin.NyBild.PreviewFailed"].Value));
+                };
+                preview.src = `${container.dataset.previewBase}/${encodeURIComponent(name)}.thumb.jpg`;
+            }, 300);
+        }
+
+        fileName.addEventListener('input', previewImage);
         confirmation.addEventListener('change', updateSubmitState);
     })();
 </script>
