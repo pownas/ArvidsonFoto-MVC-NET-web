@@ -69,8 +69,8 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.True(await categoryLinks.EvaluateAllAsync<bool>("elements => elements.length > 0 && elements.every(element => element.classList.contains('btn-solid') && element.classList.contains('theme-secondary'))"));
 
         var firstFigure = page.Locator("#gallery figure").First;
-        Assert.Contains("lg:p-4", await firstFigure.GetAttributeAsync("class"));
-        Assert.Equal("12px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
+        Assert.Contains("lg:p-0", await firstFigure.GetAttributeAsync("class"));
+        Assert.Equal("0px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         var firstLink = firstFigure.Locator("a.thumb-a-class");
         Assert.Equal("12px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
         var firstImage = firstFigure.Locator("img");
