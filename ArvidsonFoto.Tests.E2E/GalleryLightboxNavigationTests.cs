@@ -134,7 +134,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.SetViewportSizeAsync(800, 900);
         Assert.Equal(4, await galleryFigures.EvaluateAllAsync<int>(firstRowColumnCount));
         Assert.True(await page.Locator("#gallery .thumb-a-class img").EvaluateAllAsync<bool>(ThumbnailsFitCardsScript));
-        Assert.Equal("8px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
+        Assert.Equal("6px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         Assert.True(await firstImage.EvaluateAsync<double>("element => element.getBoundingClientRect().width") >= 100);
         var fourColumnCardGap = await page.Locator("#gallery .thumb-a-class").EvaluateAllAsync<double>("cards => cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().right");
         Assert.True(fourColumnCardGap <= 40, $"Four-column gallery spacing should be compact; gap was {fourColumnCardGap:F1}px.");
@@ -202,12 +202,12 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         var darkSelectedLanguageContrast = await GetContrastRatioAsync(page, ".page-language-switcher a[aria-current='true']", ".page-language-switcher a[aria-current='true']");
         var darkSelectedLanguageLabelContrast = await GetContrastRatioAsync(page, ".page-language-switcher .language-current-label", ".page-language-switcher a[aria-current='true']");
         var darkUnselectedLanguageContrast = await GetContrastRatioAsync(page, ".page-language-switcher a:not([aria-current='true']) > span", "body");
-        var darkUnselectedLanguageColors = await page.Locator(".page-language-switcher a:not([aria-current='true']) > span").EvaluateAsync<string>("element => { const link = element.parentElement; const matches = []; const scan = rules => { for (const rule of rules) { if (rule.selectorText && link.matches(rule.selectorText) && rule.style?.getPropertyValue('color')) matches.push(`${rule.selectorText}=${rule.style.getPropertyValue('color')}${rule.style.getPropertyPriority('color') ? '!important' : ''}`); if (rule.cssRules) scan(rule.cssRules); } }; for (const sheet of document.styleSheets) { try { scan(sheet.cssRules); } catch { } } return `${getComputedStyle(element).color} (link ${getComputedStyle(link).color}, hover ${link.matches(':hover')}, theme ${document.documentElement.getAttribute('data-bs-theme')}, matches ${matches.join(' | ')}) on ${getComputedStyle(document.body).backgroundColor}`; }");
         Assert.True(darkBreadcrumbActiveContrast >= 4.5, $"Dark-mode active breadcrumb contrast is {darkBreadcrumbActiveContrast:F2}:1.");
         Assert.True(darkActivePageContrast >= 4.5, $"Dark-mode active page-number contrast is {darkActivePageContrast:F2}:1.");
         Assert.True(darkSelectedLanguageContrast >= 4.5, $"Dark-mode selected-language contrast is {darkSelectedLanguageContrast:F2}:1.");
         Assert.True(darkSelectedLanguageLabelContrast >= 4.5, $"Dark-mode selected-language status contrast is {darkSelectedLanguageLabelContrast:F2}:1.");
-        Assert.True(darkUnselectedLanguageContrast >= 4.5, $"Dark-mode unselected-language contrast is {darkUnselectedLanguageContrast:F2}:1 ({darkUnselectedLanguageColors}).");
+        Assert.Equal("rgb(241, 243, 245)", await page.Locator(".page-language-switcher a:not([aria-current='true'])").EvaluateAsync<string>("element => getComputedStyle(element).color"));
+        Assert.True(darkUnselectedLanguageContrast >= 4.5, $"Dark-mode unselected-language contrast is {darkUnselectedLanguageContrast:F2}:1.");
         await page.Locator("#dark-mode-toggle").ClickAsync();
 
         var hoveredBreadcrumbLink = page.Locator("#page-breadcrumbs .breadcrumb-link:not(.active)").Last;

@@ -135,6 +135,7 @@ header {
     color: #f1f3f5;
     background-color: transparent;
     border-color: #6c757d;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 
     &:hover {
         color: #fff;
