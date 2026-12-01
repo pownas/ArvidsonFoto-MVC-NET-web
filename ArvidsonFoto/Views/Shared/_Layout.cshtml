@@ -20,11 +20,21 @@
     }
     <!-- Site version and last modified content -->
     @{
-        var appVersion = typeof(ArvidsonFoto.Controllers.HomeController).Assembly
+        var appAssembly = typeof(ArvidsonFoto.Controllers.HomeController).Assembly;
+        var appVersion = appAssembly
             .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), inherit: false)
             .Cast<System.Reflection.AssemblyInformationalVersionAttribute>()
             .FirstOrDefault()
             ?.InformationalVersion ?? "unknown";
+        var appVersionNumber = appVersion.Split('+')[0];
+        var buildDate = appAssembly
+            .GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), inherit: false)
+            .Cast<System.Reflection.AssemblyMetadataAttribute>()
+            .Single(attribute => attribute.Key == "builddate")
+            .Value;
+        var runtimeVersion = $".NET{Environment.Version.Major}.{Environment.Version.Minor}.{Environment.Version.Build}";
+        ViewData["AppVersion"] = appVersionNumber;
+        ViewData["RuntimeVersion"] = runtimeVersion;
         var appVersionInfo = appVersion.Split('+');
         var commitId = appVersionInfo.Length > 1 ? appVersionInfo[1] : appVersion;
         if (commitId.StartsWith("commit.", StringComparison.OrdinalIgnoreCase))
@@ -41,6 +51,7 @@
     }
     <meta name="ArvidsonFoto-version" content="v@(appVersion)" />
     <meta name="ArvidsonFoto-commit" content="https://github.com/pownas/ArvidsonFoto-MVC-NET-web/commit/@(commitId)" />
+    <meta name="builddate" content="@buildDate" />
     <meta name="last-modified" content="@lastModifiedLocal.ToString("O")">
     <partial name="_MetaData" />
     @await RenderSectionAsync("MetaData", required: false)
