@@ -69,13 +69,16 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.True(await categoryLinks.EvaluateAllAsync<bool>("elements => elements.length > 0 && elements.every(element => element.classList.contains('btn-solid') && element.classList.contains('theme-secondary'))"));
 
         var firstFigure = page.Locator("#gallery figure").First;
-        Assert.Contains("p-5", await firstFigure.GetAttributeAsync("class"));
-        Assert.Equal("16px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
+        Assert.Contains("lg:p-4", await firstFigure.GetAttributeAsync("class"));
+        Assert.Equal("12px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         var firstLink = firstFigure.Locator("a.thumb-a-class");
-        Assert.Equal("16px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
+        Assert.Equal("12px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
         var firstImage = firstFigure.Locator("img");
-        Assert.True(await firstImage.EvaluateAsync<double>("element => element.getBoundingClientRect().width") >= 130);
-        Assert.True(await firstFigure.EvaluateAsync<bool>("element => { const image = element.querySelector('img').getBoundingClientRect(); const link = element.querySelector('a').getBoundingClientRect(); return Math.abs(image.left + image.width / 2 - (link.left + link.width / 2)) < 1; }"));
+        Assert.True(await firstImage.EvaluateAsync<double>("element => element.getBoundingClientRect().width") >= 140);
+        Assert.Equal("flex", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).display"));
+        Assert.Equal("center", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).alignItems"));
+        var imageCenterOffset = await firstFigure.EvaluateAsync<double>("element => { const image = element.querySelector('img').getBoundingClientRect(); const link = element.querySelector('a').getBoundingClientRect(); return Math.round(image.left + image.width / 2 - link.left - link.width / 2); }");
+        Assert.Equal(0, (int)imageCenterOffset);
 
         await page.SetViewportSizeAsync(390, 844);
         Assert.Equal("14px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
@@ -124,6 +127,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
             <script>
                 window.lightboxCallbacks = {};
                 window.lightbox = {
+                    elements: new Array(60),
                     on: (event, callback) => window.lightboxCallbacks[event] = callback,
                     getActiveSlideIndex: () => window.activeSlideIndex
                 };

@@ -46,7 +46,7 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
 
         // Act
         await page.GotoAsync($"{BaseUrl}/Info/Kontakta");
-        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await page.Locator("input[name='Name']").WaitForAsync();
 
         // Take screenshot
         await page.ScreenshotAsync(new PageScreenshotOptions
@@ -62,6 +62,8 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
         await Assertions.Expect(page.Locator("input[name='Subject']")).ToBeVisibleAsync();
         await Assertions.Expect(page.Locator("textarea[name='Message']")).ToBeVisibleAsync();
         await Assertions.Expect(page.Locator("input[name='Code']")).ToBeVisibleAsync();
+        var formRowGap = await page.Locator("form .row").EvaluateAsync<string>("element => getComputedStyle(element).rowGap");
+        Assert.Equal("16px", formRowGap);
 
         await context.CloseAsync();
     }

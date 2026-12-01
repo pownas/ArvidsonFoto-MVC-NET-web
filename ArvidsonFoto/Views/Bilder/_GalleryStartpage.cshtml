@@ -46,7 +46,7 @@ else
             string categoryHref = img.CategoryId > 0 ? LocalizedRoutes.CategoryForId(img.CategoryId, categories) : "";
             string categoryName = !string.IsNullOrWhiteSpace(localizedCategoryName) ? localizedCategoryName : imgTitle;
 
-            <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-5">
+            <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-5 lg:p-4">
                 <a href="@imgSrc" rel="nofollow" class="glightbox rounded btn btn-solid theme-secondary thumb-a-class" data-gallery="gallery1" data-glightbox="title: @imgTitle; description: .@customDesc" title="@imgTitle@imgDesc
 @G["Gallery.Image.Enlarge"]">
                     <img src="@imgThumbSrc" alt="@imgTitle@imgDesc" class="figure-img img-fluid rounded @imgCharWidth" width="140" height="140" loading="lazy" title="@imgTitle@imgDesc
