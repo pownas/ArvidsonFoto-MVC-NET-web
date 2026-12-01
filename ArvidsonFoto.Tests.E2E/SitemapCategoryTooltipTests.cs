@@ -1,4 +1,4 @@
-using Microsoft.Playwright;
+﻿using Microsoft.Playwright;
 
 namespace ArvidsonFoto.Tests.E2E;
 
@@ -32,6 +32,7 @@ public sealed class SitemapCategoryTooltipTests(E2EWebApplicationFactory app) : 
     public async Task SitemapCategories_ShowPreviewOnlyAfterHover()
     {
         var page = await _browser!.NewPageAsync();
+        await page.AddInitScriptAsync("localStorage.setItem('theme', 'light');");
         await page.RouteAsync("https://arvidsonfoto.se/**", route => route.AbortAsync());
         var categoryRequests = 0;
         string? categoryId = null;
@@ -73,5 +74,12 @@ public sealed class SitemapCategoryTooltipTests(E2EWebApplicationFactory app) : 
         Assert.Equal(1, categoryRequests);
         Assert.Contains(await categoryLink.GetAttributeAsync("data-category-name"), await page.Locator(".category-tooltip-content").InnerTextAsync());
         Assert.Contains("category-preview.thumb.jpg", await page.Locator(".category-tooltip-content img").GetAttributeAsync("src"));
+
+        var tooltipTitle = page.Locator(".category-tooltip-name");
+        var tooltipBody = page.Locator(".category-tooltip-popover .popover-body");
+        Assert.Equal("rgb(255, 255, 255)", await tooltipTitle.EvaluateAsync<string>("element => getComputedStyle(element).color"));
+        Assert.Equal("rgb(51, 51, 51)", await tooltipBody.EvaluateAsync<string>("element => getComputedStyle(element).backgroundColor"));
+        var tooltipTitleContrast = await tooltipTitle.EvaluateAsync<double>("element => { const foreground = getComputedStyle(element).color.match(/[\\d.]+/g).map(Number); const background = getComputedStyle(element.closest('.category-tooltip-popover').querySelector('.popover-body')).backgroundColor.match(/[\\d.]+/g).map(Number); const luminance = channels => channels.map(channel => { channel /= 255; return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2; }).reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0); const foregroundLuminance = luminance(foreground); const backgroundLuminance = luminance(background); return (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) / (Math.min(foregroundLuminance, backgroundLuminance) + 0.05); }");
+        Assert.True(tooltipTitleContrast >= 4.5, $"Category tooltip title contrast is {tooltipTitleContrast:F2}:1.");
     }
 }

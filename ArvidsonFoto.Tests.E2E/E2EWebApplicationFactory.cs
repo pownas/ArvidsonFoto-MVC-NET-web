@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Hosting;
+﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 
@@ -40,5 +40,19 @@ public sealed class E2EHostTests(E2EWebApplicationFactory app)
         Assert.Equal("127.0.0.1", client.BaseAddress!.Host);
         var response = await client.GetAsync("/Info/Kop_av_bilder", TestContext.Current.CancellationToken);
         response.EnsureSuccessStatusCode();
+    }
+
+    [Fact]
+    public async Task HostedApp_ExposesBuildDateAndVersion()
+    {
+        using var client = app.CreateClient();
+        var response = await client.GetAsync("/Info/Kop_av_bilder", TestContext.Current.CancellationToken);
+        response.EnsureSuccessStatusCode();
+        var html = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+
+        var buildDateMeta = System.Text.RegularExpressions.Regex.Match(html, "<meta name=\"builddate\"[^>]*>").Value;
+        var buildDateValue = System.Text.RegularExpressions.Regex.Match(buildDateMeta, "content=\"([^\"]+)\"").Groups[1].Value;
+        Assert.Matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$", buildDateValue);
+        Assert.Contains("Version: 4.11.1 (.NET11.0.0)", html);
     }
 }

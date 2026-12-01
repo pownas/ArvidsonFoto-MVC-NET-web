@@ -1,4 +1,4 @@
-@page
+﻿@page
 @using ArvidsonFoto.Views.Shared
 @model PersonalDataModel
 @{
@@ -10,16 +10,16 @@
 <h4>@ViewData["Title"]</h4>
 
 <div class="row">
-    <div class="col-md-6">
+    <div class="md:col-6">
         <p>@L["Identity.Manage.PersonalData.YourAccountContainsPersonalDataThatThatData"]</p>
         <p>
             <strong>@L["Identity.Manage.DeletePersonalData.DeletingThisDataWillPermanentlyRemoveBeRecovered"]</strong>
         </p>
         <form id="download-data" asp-page="DownloadPersonalData" method="post" class="form-group">
-            <button class="btn btn-primary" type="submit">@L["Identity.Manage.PersonalData.Download"]</button>
+            <button class="btn btn-solid theme-primary" type="submit">@L["Identity.Manage.PersonalData.Download"]</button>
         </form>
         @*<p>
-            <a id="delete" asp-page="DeletePersonalData" class="btn btn-secondary">Delete</a>
+            <a id="delete" asp-page="DeletePersonalData" class="btn btn-solid theme-secondary">Delete</a>
         </p>*@
     </div>
 </div>

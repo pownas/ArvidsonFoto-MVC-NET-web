@@ -46,7 +46,7 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
 
         // Act
         await page.GotoAsync($"{BaseUrl}/Info/Kontakta");
-        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await page.Locator("input[name='Name']").WaitForAsync().ConfigureAwait(true);
 
         // Take screenshot
         await page.ScreenshotAsync(new PageScreenshotOptions
@@ -62,8 +62,29 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
         await Assertions.Expect(page.Locator("input[name='Subject']")).ToBeVisibleAsync();
         await Assertions.Expect(page.Locator("textarea[name='Message']")).ToBeVisibleAsync();
         await Assertions.Expect(page.Locator("input[name='Code']")).ToBeVisibleAsync();
+        Assert.Equal("16px", await page.Locator("form .row").EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
 
         await context.CloseAsync();
+    }
+
+    [Fact]
+    public async Task GuestbookForm_UsesCompactResponsiveSpacing()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{BaseUrl}/Info/Gastbok");
+
+        var formRow = page.Locator("form .row");
+        await formRow.WaitForAsync();
+        Assert.Equal("16px", await formRow.EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
+        const string captchaIsInline = "() => { const input = document.querySelector(\"input[aria-describedby='validationCode']\"); const image = input.parentElement.querySelector(\"img\"); const inputBounds = input.getBoundingClientRect(); const imageBounds = image.getBoundingClientRect(); return imageBounds.left >= inputBounds.right && Math.abs((imageBounds.top + imageBounds.height / 2) - (inputBounds.top + inputBounds.height / 2)) < 1; }";
+        Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
+
+        await page.SetViewportSizeAsync(390, 844);
+        Assert.Equal("14px", await formRow.EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
+        Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
+        Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
+
+        await page.CloseAsync();
     }
 
     [Fact]

@@ -22,23 +22,17 @@
   int pageOffset = Math.Max(0, Model.CurrentPage - 1) * Math.Max(1, Model.PageSize);
   int totalCount = Model.TotalImageCount > 0 ? Model.TotalImageCount : imageCount;
 
-  //Kontroll om det är startsidan eller ej...
-  bool startsidan = false;
-  if (imageCount.Equals(12) && Model!.SelectedCategory is null || Model!.SelectedCategory is null)
-      startsidan = true;
-
-  //Om modellen är exakt 12 (som på startsidan) , så kommer det att justeras i bredd för startsidans, annars : justeras det för bredare galleri.
-  string rowSizeClass = startsidan ? "col-4 col-lg-3" : "col-4 col-sm-3 col-lg-2";
-  //bredden innan texten bryts på tumnaglarna (olika på startsidan/övriga):
-  string imgCharWidth = startsidan ? "thumb-img-startpage" : "thumb-img-gallery";
-  string figcaptionCharWidth = startsidan ? "thumb-figcaption-startpage" : "thumb-figcaption-gallery";
+  // The home page uses _GalleryStartpage; other galleries use 3/4/6 columns.
+  string rowSizeClass = "col-4 sm:col-3 lg:col-2";
+  string imgCharWidth = "thumb-img-gallery";
+  string figcaptionCharWidth = "thumb-figcaption-gallery";
 }
 
 @if (imageList is null || imageList.Count.Equals(0))
 {
   if (Model.SelectedCategory?.NameSv == "Fåglar")
   {
-    <p class="m-4">@G["Gallery.Empty.ChooseBirdCategory"] ⤴</p>
+    <p class="m-7">@G["Gallery.Empty.ChooseBirdCategory"] ⤴</p>
   }
   else
   {
@@ -46,17 +40,17 @@
       @G["Gallery.Empty.Message"] <br />
       @G["Gallery.Empty.SeeAllPhotos"] <a href="@LocalizedRoutes.Page("/Senast/Fotograferad")">ArvidsonFoto.se@(LocalizedRoutes.Page("/Senast/Fotograferad"))</a>.
     </p>
-    <p class="mt-4">
+    <p class="mt-7">
       @G["Gallery.Empty.RabbitInstead"] 🐇
     </p>
-    <div id="imageRabbit" class="col-12 col-sm-10 col-md-8 col-lg-6">
-      <figure class="figure alert alert-light" title="@G["Gallery.Empty.Rabbit"] 🐇">
+    <div id="imageRabbit" class="col-12 sm:col-10 md:col-8 lg:col-6">
+      <figure class="figure alert theme-secondary" title="@G["Gallery.Empty.Rabbit"] 🐇">
         <img class="figure-img img-fluid rounded" src="https://arvidsonfoto.se/bilder/D%C3%A4ggdjur/Kanin/B57V4570.jpg" alt="@G["Gallery.Empty.Rabbit"]" />
         <figcaption class="figure-caption text-center text-truncate">@G["Gallery.Empty.Rabbit"] 🐇</figcaption>
       </figure>
     </div>
     <h3>@G["Gallery.Empty.SearchCategories"]</h3>
-    <div id="search" class="mb-5">
+    <div id="search" class="mb-12">
       @G["Gallery.Empty.SearchOrSitemap"]
       <a href="@LocalizedRoutes.Page("/Info/Sidkarta")">@T["Navigation.Sitemap"] <i class="bi bi-diagram-3"></i></a><br />
       <partial name="../bilder/_SearchBar" />
@@ -65,7 +59,7 @@
 }
 else
 {
-  <div id="gallery" class="row"
+  <div id="gallery" class="row photo-gallery-grid"
        data-current-page="@Model.CurrentPage"
        data-total-pages="@Model.TotalPages"
        data-page-size="@Model.PageSize"
@@ -111,19 +105,19 @@ else
 
       if (Model.SelectedCategory is not null && Model.SelectedCategory.UrlCategoryPathSv is not null && Model.SelectedCategory.UrlCategoryPathSv.Equals("/sok", StringComparison.OrdinalIgnoreCase))
       {
-        <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-2">
-          <a href="@imgHref" rel="nofollow" class="rounded btn btn-light thumb-a-class" title="@G["Gallery.Image.ViewAllOf", imgTitle]@imgDesc">
-            <img src="@imgThumbSrc" alt="@imgTitle@imgDesc" class="figure-img img-fluid rounded @imgCharWidth" width="120" height="120" title="@G["Gallery.Image.ViewAllOf", imgTitle]@imgDesc">
+        <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-2 lg:p-0">
+          <a href="@imgHref" rel="nofollow" class="rounded btn btn-solid theme-secondary thumb-a-class" title="@G["Gallery.Image.ViewAllOf", imgTitle]@imgDesc">
+            <img src="@imgThumbSrc" alt="@imgTitle@imgDesc" class="figure-img img-fluid rounded @imgCharWidth" width="140" height="140" title="@G["Gallery.Image.ViewAllOf", imgTitle]@imgDesc">
             <figcaption class="figure-caption d-block text-truncate @figcaptionCharWidth">@imgTitle</figcaption>
           </a>
         </figure>
       }
       else
       {
-        <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-2">
-          <a href="@imgSrc" rel="nofollow" class="glightbox rounded btn btn-light thumb-a-class" data-gallery="gallery1" data-glightbox="title: @imgTitle; description: .@customDesc" title="@imgTitle@imgDesc
+        <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-2 lg:p-0">
+          <a href="@imgSrc" rel="nofollow" class="glightbox rounded btn btn-solid theme-secondary thumb-a-class" data-gallery="gallery1" data-glightbox="title: @imgTitle; description: .@customDesc" title="@imgTitle@imgDesc
 @G["Gallery.Image.Enlarge"]">
-            <img src="@imgThumbSrc" alt="@imgTitle@imgDesc" class="figure-img img-fluid rounded @imgCharWidth" width="120" height="120" title="@imgTitle@imgDesc
+            <img src="@imgThumbSrc" alt="@imgTitle@imgDesc" class="figure-img img-fluid rounded @imgCharWidth" width="140" height="140" title="@imgTitle@imgDesc
 @G["Gallery.Image.Enlarge"]">
             <figcaption class="figure-caption d-block text-truncate @figcaptionCharWidth">@imgTitle</figcaption>
           </a>

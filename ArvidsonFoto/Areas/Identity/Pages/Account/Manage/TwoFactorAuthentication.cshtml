@@ -1,4 +1,4 @@
-@page
+﻿@page
 @using ArvidsonFoto.Views.Shared
 @model TwoFactorAuthenticationModel
 @{
@@ -13,21 +13,21 @@
 {
     if (Model.RecoveryCodesLeft == 0)
     {
-        <div class="alert alert-danger">
+        <div class="alert theme-danger">
             <strong>@L["Identity.Manage.TwoFactorAuthentication.YouHaveNoRecoveryCodesLeft"]</strong>
             <p>@L["Identity.Manage.TwoFactorAuthentication.YouMust"] <a asp-page="./GenerateRecoveryCodes">@L["Identity.Manage.TwoFactorAuthentication.GenerateANewSetOfRecoveryCodes"]</a> @L["Identity.Manage.TwoFactorAuthentication.BeforeYouCanLogInWithRecoveryCode"]</p>
         </div>
     }
     else if (Model.RecoveryCodesLeft == 1)
     {
-        <div class="alert alert-danger">
+        <div class="alert theme-danger">
             <strong>@L["Identity.Manage.TwoFactorAuthentication.YouHave1RecoveryCodeLeft"]</strong>
             <p>@L["Identity.Manage.TwoFactorAuthentication.YouCan"] <a asp-page="./GenerateRecoveryCodes">@L["Identity.Manage.TwoFactorAuthentication.GenerateANewSetOfRecoveryCodes"]</a>.</p>
         </div>
     }
     else if (Model.RecoveryCodesLeft <= 3)
     {
-        <div class="alert alert-warning">
+        <div class="alert theme-warning">
             <strong>@L["Manage.RecoveryCodesLeft", Model.RecoveryCodesLeft]</strong>
             <p>@L["Identity.Manage.TwoFactorAuthentication.YouShould"] <a asp-page="./GenerateRecoveryCodes">@L["Identity.Manage.TwoFactorAuthentication.GenerateANewSetOfRecoveryCodes"]</a>.</p>
         </div>
@@ -36,22 +36,22 @@
     if (Model.IsMachineRemembered)
     {
         <form method="post" style="display: inline-block">
-            <button type="submit" class="btn btn-primary">@L["Identity.Manage.TwoFactorAuthentication.ForgetThisBrowser"]</button>
+            <button type="submit" class="btn btn-solid theme-primary">@L["Identity.Manage.TwoFactorAuthentication.ForgetThisBrowser"]</button>
         </form>
     }
-    <a asp-page="./Disable2fa" class="btn btn-primary">@L["Identity.Manage.Disable2fa.Disable2FA"]</a>
-    <a asp-page="./GenerateRecoveryCodes" class="btn btn-primary">@L["Identity.Manage.TwoFactorAuthentication.ResetRecoveryCodes"]</a>
+    <a asp-page="./Disable2fa" class="btn btn-solid theme-primary">@L["Identity.Manage.Disable2fa.Disable2FA"]</a>
+    <a asp-page="./GenerateRecoveryCodes" class="btn btn-solid theme-primary">@L["Identity.Manage.TwoFactorAuthentication.ResetRecoveryCodes"]</a>
 }
 
 <h5>@L["Identity.Manage.TwoFactorAuthentication.AuthenticatorApp"]</h5>
 @if (!Model.HasAuthenticator)
 {
-    <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary">@L["Identity.Manage.TwoFactorAuthentication.AddAuthenticatorApp"]</a>
+    <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-solid theme-primary">@L["Identity.Manage.TwoFactorAuthentication.AddAuthenticatorApp"]</a>
 }
 else
 {
-    <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary">@L["Identity.Manage.TwoFactorAuthentication.SetupAuthenticatorApp"]</a>
-    <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="btn btn-primary">@L["Identity.Manage.TwoFactorAuthentication.ResetAuthenticatorApp"]</a>
+    <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-solid theme-primary">@L["Identity.Manage.TwoFactorAuthentication.SetupAuthenticatorApp"]</a>
+    <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="btn btn-solid theme-primary">@L["Identity.Manage.TwoFactorAuthentication.ResetAuthenticatorApp"]</a>
 }
 
 @section Scripts {

@@ -12,6 +12,17 @@
     <PathMap>$(MSBuildProjectDirectory)=/__/</PathMap>
   </PropertyGroup>
 
+  <PropertyGroup Label="BuildMetadata">
+    <BuildDate Condition="'$(BuildDate)' == ''">$([System.DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))</BuildDate>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>builddate</_Parameter1>
+      <_Parameter2>$(BuildDate)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
   <ItemGroup>
     <Content Include="packages.lock.json" />
   </ItemGroup>

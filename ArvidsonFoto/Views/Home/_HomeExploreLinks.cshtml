@@ -1,0 +1,46 @@
+﻿@inject IStringLocalizer<HomeResource> H
+@using ArvidsonFoto.Core.Extensions
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> T
+
+<section class="row mt-12 mb-7 home-explore-grid" aria-labelledby="home-explore-title">
+    <div class="col-12">
+        <h3 id="home-explore-title" class="text-center mb-7">@H["Home.Explore"]</h3>
+    </div>
+    <div class="col-12 sm:col-6 lg:col-3 home-explore-column mb-12">
+        <a href="@LocalizedRoutes.Page("/Senast/Fotograferad")" class="card puff-card h-100 text-decoration-none" aria-labelledby="latest-photos-title" aria-describedby="latest-photos-description">
+            <div class="card-body text-center">
+                <i class="bi bi-camera puff-icon" aria-hidden="true"></i>
+                <h4 id="latest-photos-title" class="card-title mt-12">@H["Home.LatestPhotos"]</h4>
+                <p id="latest-photos-description" class="card-text">@H["Home.LatestPhotosDetail"]</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 sm:col-6 lg:col-3 home-explore-column mb-12">
+        <a href="@LocalizedRoutes.Page("/Senast/Per kategori")" class="card puff-card h-100 text-decoration-none" aria-labelledby="all-categories-title" aria-describedby="all-categories-description">
+            <div class="card-body text-center">
+                <i class="bi bi-grid-3x3-gap puff-icon" aria-hidden="true"></i>
+                <h4 id="all-categories-title" class="card-title mt-12">@H["Home.AllCategories"]</h4>
+                <p id="all-categories-description" class="card-text">@H["Home.AllCategoriesDetail"]</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 sm:col-6 lg:col-3 home-explore-column mb-12">
+        <a href="@LocalizedRoutes.Page("/Info/Kop_av_bilder")" class="card puff-card h-100 text-decoration-none" aria-labelledby="buy-photos-title" aria-describedby="buy-photos-description">
+            <div class="card-body text-center">
+                <i class="bi bi-cart3 puff-icon" aria-hidden="true"></i>
+                <h4 id="buy-photos-title" class="card-title mt-12">@T["Navigation.BuyPhotos"]</h4>
+                <p id="buy-photos-description" class="card-text">@H["Home.BuyPhotosDetail"]</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-12 sm:col-6 lg:col-3 home-explore-column mb-12">
+        <a href="@LocalizedRoutes.Page("/Info/Sidkarta")" class="card puff-card h-100 text-decoration-none" aria-labelledby="sitemap-title" aria-describedby="sitemap-description">
+            <div class="card-body text-center">
+                <i class="bi bi-diagram-3 puff-icon" aria-hidden="true"></i>
+                <h4 id="sitemap-title" class="card-title mt-12">@T["Navigation.Sitemap"]</h4>
+                <p id="sitemap-description" class="card-text">@H["Home.SitemapDetail"]</p>
+            </div>
+        </a>
+    </div>
+</section>

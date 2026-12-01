@@ -1,9 +1,6 @@
-﻿Endast filerna under /dist/ , ifrån: 
-https://github.com/twbs/bootstrap/releases/tag/v5.3.3
+Endast filerna under /dist/, från Bootstrap 6.0.0-alpha.2:
+https://www.npmjs.com/package/bootstrap/v/6.0.0-alpha.2
 
+Paketversion och licens finns i package.json respektive LICENSE.
 
-Version 5.3.3 (hämtad 2025-12-13): 
-https://github.com/twbs/bootstrap/releases
-
-Notera: Bootstrap 5.3.3 inkluderar Popper v2 i bootstrap.bundle.js, 
-så separat popper.js behövs inte längre.
+JavaScript-paketet är ES-moduler och kräver type="module".

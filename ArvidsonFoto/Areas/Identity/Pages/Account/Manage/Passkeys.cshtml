@@ -1,4 +1,4 @@
-@page
+﻿@page
 @using System.Buffers.Text
 @using ArvidsonFoto.Views.Shared
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
@@ -23,9 +23,9 @@
                 <tr>
                     <td>@(passkey.Name ?? L["Manage.UnnamedPasskey"].Value)</td>
                     <td>
-                        <a asp-page="./RenamePasskey" asp-route-id="@credentialId" class="btn btn-sm btn-primary">@L["Identity.Manage.Passkeys.Rename"]</a>
+                        <a asp-page="./RenamePasskey" asp-route-id="@credentialId" class="btn btn-sm btn-solid theme-primary">@L["Identity.Manage.Passkeys.Rename"]</a>
                         <form method="post" asp-page-handler="DeletePasskey" asp-route-credentialId="@credentialId" style="display:inline">
-                            <button type="submit" class="btn btn-sm btn-danger"
+                            <button type="submit" class="btn btn-sm btn-solid theme-danger"
                                     onclick="return confirm(@System.Text.Json.JsonSerializer.Serialize(L["Manage.ConfirmDeletePasskey"].Value))">@L["Identity.Manage.Passkeys.Delete"]</button>
                         </form>
                     </td>
@@ -41,7 +41,7 @@ else
 
 @if (Model.CurrentPasskeys.Count >= 100)
 {
-    <p class="text-danger">@L["Identity.Manage.Passkeys.YouHaveReachedTheMaximumNumberNewOne"]</p>
+    <p class="fg-danger">@L["Identity.Manage.Passkeys.YouHaveReachedTheMaximumNumberNewOne"]</p>
 }
 else
 {
@@ -52,7 +52,7 @@ else
             request-token-name="@antiforgeryTokens.HeaderName"
             request-token-value="@antiforgeryTokens.RequestToken">
         </passkey-submit>
-        <button type="submit" name="__passkeySubmit" class="btn btn-primary">@L["Identity.Manage.Passkeys.AddNewPasskey"]</button>
+        <button type="submit" name="__passkeySubmit" class="btn btn-solid theme-primary">@L["Identity.Manage.Passkeys.AddNewPasskey"]</button>
     </form>
 }
 

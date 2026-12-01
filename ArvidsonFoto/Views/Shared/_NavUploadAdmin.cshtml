@@ -20,7 +20,7 @@
         <li><a href="./UploadAdmin/NyKategori" class="nav-link @UploadAdminNavPages.NyKategoriNavClass(ViewContext)" aria-current="@(UploadAdminNavPages.NyKategoriNavClass(ViewContext) is not null ? "page" : null)" title="@L["UploadAdmin.Navigation.AddANewCategoryOnTheSite"]"><i class="bi bi-folder-plus" aria-hidden="true"></i> @L["UploadAdmin.Navigation.NewCategory"]</a></li>
         <li><a asp-controller="UploadAdmin" asp-action="RedigeraKategori" class="nav-link @UploadAdminNavPages.RedigeraKategoriNavClass(ViewContext)" aria-current="@(UploadAdminNavPages.RedigeraKategoriNavClass(ViewContext) is not null ? "page" : null)"><i class="bi bi-diagram-3" aria-hidden="true"></i> @L["UploadAdmin.Navigation.EditCategoriesAndSpecies"]</a></li>
         <li>
-            <div class="dropdown-divider"></div>
+            <div class="menu-divider"></div>
             <a href="./UploadAdmin/RedigeraBilder" class="nav-link @UploadAdminNavPages.RedigeraBilderNavClass(ViewContext)" aria-current="@(UploadAdminNavPages.RedigeraBilderNavClass(ViewContext) is not null ? "page" : null)" title="@L["UploadAdmin.Navigation.EditRecentlyUploadedImages"]"><i class="bi bi-pencil-square" aria-hidden="true"></i> @L["UploadAdmin.Navigation.EditImages"]</a>
         </li>
         <li class="admin-nav-group"><span class="admin-nav-heading" role="heading" aria-level="2">@L["UploadAdmin.Navigation.Content"]</span></li>
@@ -30,7 +30,7 @@
                 <i class="bi bi-book-half" aria-hidden="true"></i> @L["UploadAdmin.Navigation.ManageGuestbookEntries"]
                 @if (countOfUnreadGbPosts > 0)
                 {
-                    <span class="badge badge-success text-light">@L["Admin.Unread", countOfUnreadGbPosts]</span>
+                    <span class="badge theme-success">@L["Admin.Unread", countOfUnreadGbPosts]</span>
                 }
             </a>
         </li>
@@ -39,12 +39,12 @@
         </li>
         <li class="admin-nav-group"><span class="admin-nav-heading" role="heading" aria-level="2">@L["UploadAdmin.Navigation.Monitoring"]</span></li>
         <li>
-            <div class="dropdown-divider"></div>
+            <div class="menu-divider"></div>
             <a href="./UploadAdmin/Statistik" class="nav-link @UploadAdminNavPages.StatistikNavClass(ViewContext)" aria-current="@(UploadAdminNavPages.StatistikNavClass(ViewContext) is not null ? "page" : null)" title="@L["UploadAdmin.Navigation.ViewSiteStatistics"]"><i class="bi bi-speedometer2" aria-hidden="true"></i> @L["UploadAdmin.Navigation.SiteStatistics"]</a>
         </li>
         <li><a href="./UploadAdmin/VisaLoggboken?datum=@DateTime.Now.AddDays(-1).ToString("yyyy-MM-dd")" class="nav-link @UploadAdminNavPages.VisaLoggbokenNavClass(ViewContext)" aria-current="@(UploadAdminNavPages.VisaLoggbokenNavClass(ViewContext) is not null ? "page" : null)" title="@L["UploadAdmin.Navigation.ReadTheLogbookAndErrorLogs"]"><i class="bi bi-journal-code" aria-hidden="true"></i> @L["UploadAdmin.Navigation.ReadLogs"]</a></li>
         <li>
-            <div class="dropdown-divider"></div>
+            <div class="menu-divider"></div>
             <a asp-area="Identity" asp-page="/Account/Manage/Index" title="@L["UploadAdmin.Navigation.ManageYourAccount"]" class="nav-link @UploadAdminNavPages.HanteraKontotNavClass(ViewContext)"><i class="bi bi-file-person"></i> @L["Admin.Account", username]</a>
         </li>
         <li><a asp-area="Identity" asp-page="/Account/Logout" class="nav-link @UploadAdminNavPages.LoggaUtNavClass(ViewContext)" title="@L["UploadAdmin.Navigation.LogOut"]"><i class="bi bi-lock"></i> @L["UploadAdmin.Navigation.LogOut"]</a></li>

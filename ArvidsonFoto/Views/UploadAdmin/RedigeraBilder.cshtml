@@ -23,44 +23,46 @@
 }
 <nav id="page-breadcrumbs" aria-label="breadcrumb">
     <ol class="breadcrumb bg-dark-arvidsonfoto">
-        <li class="breadcrumb-item"><a href="/">ArvidsonFoto.se</a></li>
-        <li class="breadcrumb-item"><a href="/uploadadmin">@L["UploadAdmin.Controller.UploadAdmin"]</a></li>
-        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]<i class="bi bi-pencil-square ms-1"></i></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">ArvidsonFoto.se</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/uploadadmin">@L["UploadAdmin.Controller.UploadAdmin"]</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-link active">@ViewData["Title"]<i class="bi bi-pencil-square ms-1"></i></span></li>
     </ol>
 </nav>
-<h2 class="offset-md-4"><i class="bi bi-pencil-square me-2"></i>@ViewData["Title"]</h2>
+<h2 class="md:offset-4"><i class="bi bi-pencil-square me-5"></i>@ViewData["Title"]</h2>
 <div class="row">
-    <nav class="nav nav-pills col-12 col-md-4 p-0">
+    <nav class="nav nav-pills col-12 md:col-4 p-0">
         <ul class="p-0 col-11">
             <partial name="_NavUploadAdmin" />
         </ul>
     </nav>
-    <div class="col-12 col-md-8">
+    <div class="col-12 md:col-8">
         @if (Model!.DisplayMessage is not null && Model.DisplayMessage.Equals("ErrorImgEdit") && Model.UpdatedId is not null)
         {
-            <h5 role="alert" class="alert alert-danger bg-danger text-light">@L["UploadAdmin.RedigeraBilder.FailedToEditImageNumber"] <span class="text-dark">@Model.UpdatedId</span></h5>
+            <h5 role="alert" class="alert theme-danger">@L["UploadAdmin.RedigeraBilder.FailedToEditImageNumber"] <span>@Model.UpdatedId</span></h5>
         }
         else if (Model.DisplayMessage is not null && Model.DisplayMessage.Equals("OkImgDelete") && Model.UpdatedId is not null)
         {
-            <h5 role="status" class="alert alert-success bg-success text-dark">@L["UploadAdmin.RedigeraBilder.DeletedTheLinkForImageNumber"] <span class="text-light">@Model.UpdatedId</span></h5>
+            <h5 role="status" class="alert theme-success">@L["UploadAdmin.RedigeraBilder.DeletedTheLinkForImageNumber"] <span>@Model.UpdatedId</span></h5>
         }
         else if (Model.DisplayMessage is not null && Model.DisplayMessage.Equals("ErrorImgDelete") && Model.UpdatedId is not null)
         {
-            <h5 role="alert" class="alert alert-danger bg-danger text-light">@L["UploadAdmin.RedigeraBilder.FailedToDeleteImageNumber"] <span class="text-dark">@Model.UpdatedId</span></h5>
+            <h5 role="alert" class="alert theme-danger">@L["UploadAdmin.RedigeraBilder.FailedToDeleteImageNumber"] <span>@Model.UpdatedId</span></h5>
         }
         else if (Model.DisplayMessage is not null && Model.DisplayMessage.Equals("OkImgEdit") && Model.UpdatedId is not null)
         {
-            <h5 role="status" class="alert alert-success bg-success text-dark">@L["UploadAdmin.RedigeraBilder.SavedChangesForImage"] <span class="text-light">@_categoryService.GetNameById(Model.UpdatedId)</span></h5>
+            <h5 role="status" class="alert theme-success">@L["UploadAdmin.RedigeraBilder.SavedChangesForImage"] <span>@_categoryService.GetNameById(Model.UpdatedId)</span></h5>
         }
         <p>@L["UploadAdmin.RedigeraBilder.EditTheLatestImagesBelow"]</p>
-        <form method="get" action="@Model.CurrentUrl" class="row g-2 align-items-end mb-3">
-            <div class="col-12 col-md-4">
+        <form method="get" action="@Model.CurrentUrl" class="row g-5 align-items-end mb-12">
+            <div class="col-12 md:col-4">
                 <label for="image-search" class="form-label">@L["UploadAdmin.Images.Search"]</label>
                 <input id="image-search" type="search" name="search" value="@Model.SearchQuery" maxlength="100" class="form-control" />
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 md:col-4">
                 <label for="image-category" class="form-label">@L["UploadAdmin.Images.Category"]</label>
-                <select id="image-category" name="categoryId" class="form-select">
+                <select id="image-category" name="categoryId" class="form-control">
                     <option value="">@L["UploadAdmin.Images.AllCategories"]</option>
                     @foreach (var category in Model.Categories)
                     {
@@ -70,27 +72,27 @@
                     }
                 </select>
             </div>
-            <div class="col-6 col-md-2">
+            <div class="col-6 md:col-2">
                 <label for="image-date-from" class="form-label">@L["UploadAdmin.Images.DateFrom"]</label>
                 <input id="image-date-from" type="date" name="dateFrom" value="@Model.DateFrom?.ToString("yyyy-MM-dd")" class="form-control" />
             </div>
-            <div class="col-6 col-md-2">
+            <div class="col-6 md:col-2">
                 <label for="image-date-to" class="form-label">@L["UploadAdmin.Images.DateTo"]</label>
                 <input id="image-date-to" type="date" name="dateTo" value="@Model.DateTo?.ToString("yyyy-MM-dd")" class="form-control" />
             </div>
-            <div class="col-12 col-md-8 d-flex flex-wrap gap-3">
-                <div class="form-check">
-                    <input id="missing-swedish" type="checkbox" name="missingSwedishDescription" value="true" checked="@Model.MissingSwedishDescription" class="form-check-input" />
-                    <label for="missing-swedish" class="form-check-label">@L["UploadAdmin.Images.MissingSwedish"]</label>
+            <div class="col-12 md:col-8 d-flex flex-wrap gap-12">
+                <div class="form-field">
+                    <input id="missing-swedish" type="checkbox" name="missingSwedishDescription" value="true" checked="@Model.MissingSwedishDescription" class="check" />
+                    <label for="missing-swedish" class="">@L["UploadAdmin.Images.MissingSwedish"]</label>
                 </div>
-                <div class="form-check">
-                    <input id="missing-english" type="checkbox" name="missingEnglishDescription" value="true" checked="@Model.MissingEnglishDescription" class="form-check-input" />
-                    <label for="missing-english" class="form-check-label">@L["UploadAdmin.Images.MissingEnglish"]</label>
+                <div class="form-field">
+                    <input id="missing-english" type="checkbox" name="missingEnglishDescription" value="true" checked="@Model.MissingEnglishDescription" class="check" />
+                    <label for="missing-english" class="">@L["UploadAdmin.Images.MissingEnglish"]</label>
                 </div>
             </div>
-            <div class="col-12 col-md-4 d-flex gap-2">
-                <button type="submit" class="btn btn-primary flex-fill">@L["UploadAdmin.Review.Search"]</button>
-                <a href="@Model.CurrentUrl" class="btn btn-outline-secondary">@L["UploadAdmin.Images.Reset"]</a>
+            <div class="col-12 md:col-4 d-flex gap-5">
+                <button type="submit" class="btn btn-solid theme-primary flex-fill">@L["UploadAdmin.Review.Search"]</button>
+                <a href="@Model.CurrentUrl" class="btn btn-outline theme-secondary">@L["UploadAdmin.Images.Reset"]</a>
             </div>
         </form>
         <p id="image-result-count" role="status">@L["UploadAdmin.Images.ResultCount", Model.ResultCount]</p>
@@ -98,13 +100,13 @@
 </div>
 @if (Model.DisplayImagesList.Count == 0)
 {
-    <p class="alert alert-info" role="status">@L["UploadAdmin.Images.NoResults"]</p>
+    <p class="alert theme-info" role="status">@L["UploadAdmin.Images.NoResults"]</p>
 }
 else
 {
 <div class="col-12">
     <div class="table-responsive">
-        <table class="table table-bordered table-striped table-dark">
+        <table class="table table-bordered table-striped">
             <thead>
                 <tr>
                     <th scope="col">@L["UploadAdmin.RedigeraBilder.Image"]</th>
@@ -134,14 +136,14 @@ else
                             <td>@image.ImageDescription</td>
                             <td>@image.ImageDescriptionEn</td>
                             <td>
-                                <p class="m-0 mb-3">
-                                    <button title="@L["UploadAdmin.Images.EditTitle", image.ImageUrl ?? string.Empty]" type="button" class="btn btn-sm btn-primary" style="width:6rem;" data-bs-toggle="modal" data-bs-target="#EditImage-@image.ImageId">
-                                        <i class="bi bi-pencil-square me-2"></i> @L["UploadAdmin.RedigeraBilder.Change"]
+                                <p class="m-0 mb-12">
+                                    <button title="@L["UploadAdmin.Images.EditTitle", image.ImageUrl ?? string.Empty]" type="button" class="btn btn-sm btn-solid theme-primary" style="width:6rem;" data-bs-toggle="dialog" data-bs-target="#EditImage-@image.ImageId">
+                                        <i class="bi bi-pencil-square me-5"></i> @L["UploadAdmin.RedigeraBilder.Change"]
                                     </button>
                                 </p>
                                 <p class="m-0">
-                                    <button title="@L["UploadAdmin.Images.DeleteTitle", image.ImageUrl ?? string.Empty]" type="button" class="btn btn-sm btn-danger" style="width:6rem;" data-bs-toggle="modal" data-bs-target="#DeleteImage-@image.ImageId">
-                                        <i class="bi bi-trash me-2"></i> @L["UploadAdmin.HanteraGB.Delete"]
+                                    <button title="@L["UploadAdmin.Images.DeleteTitle", image.ImageUrl ?? string.Empty]" type="button" class="btn btn-sm btn-solid theme-danger" style="width:6rem;" data-bs-toggle="dialog" data-bs-target="#DeleteImage-@image.ImageId">
+                                        <i class="bi bi-trash me-5"></i> @L["UploadAdmin.HanteraGB.Delete"]
                                     </button>
                                 </p>
                             </td>
@@ -158,68 +160,55 @@ else
             </tbody>
         </table>
     </div>
-    <section id="page-Modals">
-        @foreach (var image in Model.DisplayImagesList) //Modal-loop (Popup rutorna Delete och Edit)
+    <section id="page-dialogs">
+        @foreach (var image in Model.DisplayImagesList) //Dialog-loop (Popup rutorna Delete och Edit)
         {
             string imgThumbSrc = image.ImageUrlFullSrc + ".thumb.jpg";
 
-            @*<!-- Bootstrap-Modal id=EditImage -->*@
-            <div class="modal fade" id="EditImage-@image.ImageId" tabindex="-1" aria-labelledby="EditImage-@image.ImageId-Label" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content text-dark">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="EditImage-@image.ImageId-Label">
-                                @L["Admin.EditImage", image.ImageUrl ?? string.Empty, image.ImageArtNamn ?? string.Empty]
-                            </h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["UploadAdmin.HanteraGB.Close"]"></button>
-                        </div>
-                        <partial name="_EditImageInputForm" model="@image" /> @*<!-- Formuläret för att ändra på bilden ligger i denna filen... -->*@
-                    </div>
+            <dialog class="dialog" id="EditImage-@image.ImageId" aria-labelledby="EditImage-@image.ImageId-Label">
+                <div class="dialog-header">
+                    <h5 class="dialog-title" id="EditImage-@image.ImageId-Label">
+                        @L["Admin.EditImage", image.ImageUrl ?? string.Empty, image.ImageArtNamn ?? string.Empty]
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="@L["UploadAdmin.HanteraGB.Close"]"></button>
                 </div>
-            </div>@*<!-- End of Bootstrap-Modal-->*@
+                <partial name="_EditImageInputForm" model="@image" />
+            </dialog>
 
-            @*<!-- Bootstrap-Modal id=DeleteImage -->*@
-            <div class="modal fade" id="DeleteImage-@image.ImageId" tabindex="-1" aria-labelledby="DeleteImage-@image.ImageId-Label" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content text-dark">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="DeleteImage-@image.ImageId-Label">
-                                @L["Admin.DeleteImage", image.ImageUrl ?? string.Empty, image.ImageArtNamn ?? string.Empty]
-                            </h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@L["UploadAdmin.HanteraGB.Close"]"></button>
-                        </div>
-                        <div class="modal-body">
-                            <p class="text-center"><img src="@imgThumbSrc" alt="@image.ImageArtNamn" width="120" height="120" title="@image.ImageArtNamn"></p>
-                            <p>@L["Admin.ConfirmDeleteImage", image.ImageArtNamn ?? string.Empty]</p>
-                            <p><strong>@L["UploadAdmin.EditImageInputForm.ImageNumber"]</strong> @image.ImageId</p>
-                            <p><strong>@L["UploadAdmin.RedigeraBilder.FileName"]</strong> @image.ImageUrl</p>
-                            <p><strong>@L["UploadAdmin.RedigeraBilder.Uploaded"]</strong> @image.ImageUpdate.ToString("yyyy-MM-dd HH:mm")</p>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                @L["UploadAdmin.FacebookUpload.Cancel"] <i class="bi bi-x-circle"></i>
-                            </button>
-                            <form asp-action="DeleteImage" method="post">
-                                @Html.AntiForgeryToken()
-                                <input type="hidden" name="imgId" value="@image.ImageId" />
-                                <input type="hidden" name="sida" value="@Model.CurrentPage" />
-                                <input type="hidden" name="search" value="@Model.SearchQuery" />
-                                <input type="hidden" name="categoryId" value="@Model.CategoryId" />
-                                <input type="hidden" name="dateFrom" value="@Model.DateFrom?.ToString("yyyy-MM-dd")" />
-                                <input type="hidden" name="dateTo" value="@Model.DateTo?.ToString("yyyy-MM-dd")" />
-                                <input type="hidden" name="missingSwedishDescription" value="@Model.MissingSwedishDescription" />
-                                <input type="hidden" name="missingEnglishDescription" value="@Model.MissingEnglishDescription" />
-                                <button type="submit" class="btn btn-danger">
-                                    @L["UploadAdmin.HanteraGB.Delete"] <i class="bi bi-trash"></i>
-                                </button>
-                            </form>
-                            @*<a onclick="alert('Hoppsan, denna funktionen fungerar inte än!')" class="btn btn-danger">
-                                Radera bilden <i class="bi bi-trash"></i>
-                            </a>*@
-                        </div>
-                    </div>
+            <dialog class="dialog" id="DeleteImage-@image.ImageId" aria-labelledby="DeleteImage-@image.ImageId-Label">
+                <div class="dialog-header">
+                    <h5 class="dialog-title" id="DeleteImage-@image.ImageId-Label">
+                        @L["Admin.DeleteImage", image.ImageUrl ?? string.Empty, image.ImageArtNamn ?? string.Empty]
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="@L["UploadAdmin.HanteraGB.Close"]"></button>
                 </div>
-            </div>@*<!-- End of Bootstrap-Modal-->*@
+                <div class="dialog-body">
+                    <p class="text-center"><img src="@imgThumbSrc" alt="@image.ImageArtNamn" width="120" height="120" title="@image.ImageArtNamn"></p>
+                    <p>@L["Admin.ConfirmDeleteImage", image.ImageArtNamn ?? string.Empty]</p>
+                    <p><strong>@L["UploadAdmin.EditImageInputForm.ImageNumber"]</strong> @image.ImageId</p>
+                    <p><strong>@L["UploadAdmin.RedigeraBilder.FileName"]</strong> @image.ImageUrl</p>
+                    <p><strong>@L["UploadAdmin.RedigeraBilder.Uploaded"]</strong> @image.ImageUpdate.ToString("yyyy-MM-dd HH:mm")</p>
+                </div>
+                <div class="dialog-footer">
+                    <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">
+                        @L["UploadAdmin.FacebookUpload.Cancel"] <i class="bi bi-x-circle"></i>
+                    </button>
+                    <form asp-action="DeleteImage" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="imgId" value="@image.ImageId" />
+                        <input type="hidden" name="sida" value="@Model.CurrentPage" />
+                        <input type="hidden" name="search" value="@Model.SearchQuery" />
+                        <input type="hidden" name="categoryId" value="@Model.CategoryId" />
+                        <input type="hidden" name="dateFrom" value="@Model.DateFrom?.ToString("yyyy-MM-dd")" />
+                        <input type="hidden" name="dateTo" value="@Model.DateTo?.ToString("yyyy-MM-dd")" />
+                        <input type="hidden" name="missingSwedishDescription" value="@Model.MissingSwedishDescription" />
+                        <input type="hidden" name="missingEnglishDescription" value="@Model.MissingEnglishDescription" />
+                        <button type="submit" class="btn btn-solid theme-danger">
+                            @L["UploadAdmin.HanteraGB.Delete"] <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </div>
+            </dialog>
         }
     </section>
 
@@ -238,7 +227,7 @@ else
                     <li class="page-item disabled"><a class="page-link" tabindex="-1" aria-disabled="true">@L["UploadAdmin.RedigeraBilder.First"]</a></li>
                     <li class="page-item disabled"><a class="page-link" tabindex="-1" aria-disabled="true">«</a></li>
                 }
-                <li class="page-item active"><a class="page-link" aria-label="@L["UploadAdmin.RedigeraBilder.Current"]">@(Model.CurrentPage)<span class="sr-only"> @L["UploadAdmin.RedigeraBilder.Current2"]</span></a></li>
+                <li class="page-item active"><a class="page-link" aria-label="@L["UploadAdmin.RedigeraBilder.Current"]">@(Model.CurrentPage)<span class="visually-hidden"> @L["UploadAdmin.RedigeraBilder.Current2"]</span></a></li>
                 @if (Model.CurrentPage == Model.TotalPages)
                 {
                     <li class="page-item disabled"><a class="page-link" tabindex="-1" aria-disabled="true"> »</a></li>

@@ -76,12 +76,12 @@
     string escapedImageUrl = WebUtility.HtmlEncode(imageUrl) ?? string.Empty;
     string popoverContent = $"<div class='category-tooltip'><img src='{escapedImageUrl}' alt='{escapedCategoryName}' class='img-fluid' /><div class='category-name'>{escapedCategoryName}</div></div>";
 
-    return $"data-toggle=\"popover\" data-trigger=\"hover\" data-html=\"true\" data-content=\"{WebUtility.HtmlEncode(popoverContent)}\" data-placement=\"right\"";
+    return $"data-bs-toggle=\"popover\" data-bs-custom-class=\"category-tooltip-popover\" data-bs-trigger=\"hover\" data-bs-html=\"true\" data-bs-content=\"{WebUtility.HtmlEncode(popoverContent)}\" data-bs-placement=\"right\"";
   }
 }
 <nav id="page-breadcrumbs" aria-label="breadcrumb">
   <ol class="breadcrumb bg-dark-arvidsonfoto">
-    <li class="breadcrumb-item"><a href="/">ArvidsonFoto.se</a></li>
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">ArvidsonFoto.se</a></li>
     @{
       string[] splittUrl = Model.CurrentUrl.Split('/', StringSplitOptions.RemoveEmptyEntries);
       string currentUrl = "";
@@ -96,13 +96,14 @@
         var breadcrumbCategory = i == 0 ? null : ArvidsonFoto.Core.Extensions.LocalizedRoutes.ResolveCategoryPath(breadcrumbSegments, allCategories);
         var label = i == 0 ? T["Navigation.Photos"].Value :
           breadcrumbCategory is not null ? LocalizedText.Select(breadcrumbCategory.NameSv, breadcrumbCategory.NameEn) : splittUrl[i];
+        <li class="breadcrumb-divider"></li>
         if (i == splittUrl.Length - 1)
         {
-          <li class="breadcrumb-item active" aria-current="page">@label</li>
+          <li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-link active">@label</span></li>
         }
         else
         {
-          <li class="breadcrumb-item"><a href="@currentUrl">@label</a></li>
+          <li class="breadcrumb-item"><a class="breadcrumb-link" href="@currentUrl">@label</a></li>
         }
       }
     }
@@ -130,23 +131,13 @@ else
   {
     string segment = ArvidsonFoto.Core.Extensions.LocalizedRoutes.CategorySegment(category);
     string popoverAttrs = GetPopoverAttributes(category);
-    <a id="MenuId-@category.CategoryId" class="my-1 p-1 btn btn-light btn-outline-primary text-dark" href="@(Model.CurrentUrl + "/" + segment)" @Html.Raw(popoverAttrs)>@LocalizedText.Select(category.NameSv, category.NameEn)</a>
+    <a id="MenuId-@category.CategoryId" class="my-1 p-1 btn btn-solid theme-secondary" href="@(Model.CurrentUrl + "/" + segment)" @Html.Raw(popoverAttrs)>@LocalizedText.Select(category.NameSv, category.NameEn)</a>
   }
   </div>
 }
 
 
-@if (Model.TotalPages > 1)
-{
-  <partial name="_PageCounter" model="Model" view-data="@(new ViewDataDictionary(ViewData) { { "suffix", "-top" } })" />
-}
-else
-{
-  if (Model.TotalImageCount > 12)
-  {
-    <p id="page-image-counter-top" class="text-center">@G["Gallery.Counter.Images", Model.TotalImageCount, Model.CurrentPage, Model.TotalPages]</p>
-  }
-}
+<partial name="_PageCounter" model="Model" view-data="@(new ViewDataDictionary(ViewData) { { "suffix", "-top" } })" />
 
 <partial name="_Gallery" model="Model" />
 
