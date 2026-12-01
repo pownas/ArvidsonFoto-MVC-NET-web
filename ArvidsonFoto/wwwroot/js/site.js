@@ -30,34 +30,10 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
         
-        // Check for saved theme preference or use system preference
+        // The layout sets the initial theme before stylesheets load to avoid a flash.
         const savedTheme = localStorage.getItem('theme');
-        let isDarkMode = false;
-
-        const canDetectSystemTheme = !!window.matchMedia;
-        const systemPrefersDark = canDetectSystemTheme && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const systemPrefersLight = canDetectSystemTheme && window.matchMedia('(prefers-color-scheme: light)').matches;
-        
-        if (savedTheme) {
-            // User has explicitly chosen a theme
-            isDarkMode = savedTheme === 'dark';
-        } else if (systemPrefersDark) {
-            isDarkMode = true;
-        } else if (systemPrefersLight) {
-            isDarkMode = false;
-        } else {
-            // No system preference (or browser can't determine) -> default to dark
-            isDarkMode = true;
-        }
-        
-        // Apply theme
-        if (isDarkMode) {
-            document.documentElement.setAttribute('data-bs-theme', 'dark');
-            updateIcon(true);
-        } else {
-            document.documentElement.removeAttribute('data-bs-theme');
-            updateIcon(false);
-        }
+        const isDarkMode = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+        updateIcon(isDarkMode);
         
         // Listen for system theme changes (if user hasn't set preference)
         if (!savedTheme && window.matchMedia) {
@@ -72,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     document.documentElement.setAttribute('data-bs-theme', 'dark');
                     updateIcon(true);
                 } else if (lightQuery.matches) {
-                    document.documentElement.removeAttribute('data-bs-theme');
+                    document.documentElement.setAttribute('data-bs-theme', 'light');
                     updateIcon(false);
                 } else {
                     // No system preference -> default dark
@@ -92,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const currentTheme = document.documentElement.getAttribute('data-bs-theme');
             
             if (currentTheme === 'dark') {
-                document.documentElement.removeAttribute('data-bs-theme');
+                document.documentElement.setAttribute('data-bs-theme', 'light');
                 localStorage.setItem('theme', 'light');
                 updateIcon(false);
             } else {

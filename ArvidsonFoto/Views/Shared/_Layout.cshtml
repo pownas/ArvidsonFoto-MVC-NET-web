@@ -45,6 +45,18 @@
     <partial name="_MetaData" />
     @await RenderSectionAsync("MetaData", required: false)
     <title>@ViewData["Title"] - ArvidsonFoto.se</title>
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem('theme');
+            const canDetectSystemTheme = typeof window.matchMedia === 'function';
+            const systemPrefersDark = canDetectSystemTheme && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const systemPrefersLight = canDetectSystemTheme && window.matchMedia('(prefers-color-scheme: light)').matches;
+            const theme = savedTheme
+                ? (savedTheme === 'dark' ? 'dark' : 'light')
+                : (systemPrefersDark ? 'dark' : systemPrefersLight ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
     <base href="~/" />
     <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /> @* Custom styles and supporting CSS imports are in site.scss. *@

@@ -12,9 +12,21 @@ a.navbar-brand {
     word-break: break-all;
 }
 
-/* Provide sufficient contrast against white background */
+/* Use a WCAG AA link color on light surfaces. */
 a {
-    color: #0078ff;
+    color: #004080;
+}
+
+a:hover {
+    color: #003366;
+}
+
+a.btn {
+    color: var(--bs-btn-color);
+}
+
+a.btn:hover {
+    color: var(--bs-btn-hover-color);
 }
 
 .bg-dark-arvidsonfoto {
@@ -122,8 +134,148 @@ body {
     /* Margin bottom by footer height */
     margin-bottom: 60px;
     overflow-y: scroll;
-    background-color: #444;
-    color: #ddd;
+    background-color: #c9cdd0;
+    color: #212529;
+}
+
+.figure-caption {
+    color: #495057;
+}
+
+[data-bs-theme="light"] .fg-secondary,
+[data-bs-theme="light"] .form-text,
+[data-bs-theme="light"] .text-muted {
+    color: #495057 !important;
+}
+
+[data-bs-theme="light"] .btn-solid.theme-primary {
+    --bs-theme-bg: #0056b3;
+    --bs-theme-border: #004080;
+    --bs-theme-focus-ring: #004080;
+    --bs-theme-contrast: #fff;
+}
+
+[data-bs-theme="light"] .btn-solid.theme-secondary {
+    --bs-theme-bg: #f1f3f5;
+    --bs-theme-contrast: #212529;
+    --bs-btn-border-color: #6c757d;
+    --bs-btn-hover-bg: #e9ecef;
+    --bs-btn-hover-border-color: #495057;
+    --bs-btn-hover-color: #212529;
+}
+
+[data-bs-theme="light"] .alert.theme-secondary {
+    background-color: #f1f3f5;
+    border-color: #6c757d;
+    color: #212529;
+}
+
+.main-nav .sm-mint > li > a {
+    color: #f1f3f5;
+}
+
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto .breadcrumb-item {
+    color: #fff !important;
+}
+
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto a.breadcrumb-link:not(.active) {
+    color: #9cc8ff !important;
+}
+
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto .breadcrumb-link.active {
+    color: #fff !important;
+    font-weight: 600;
+}
+
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto a.breadcrumb-link:hover,
+[data-bs-theme="light"] .breadcrumb.bg-dark-arvidsonfoto a.breadcrumb-link:focus-visible {
+    color: #fff !important;
+    background-color: #343a40 !important;
+    border-radius: 0.25rem;
+}
+
+@media (min-width: 768px) {
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a:hover,
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a:focus,
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a:active,
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a.highlighted {
+        background-color: #343a40 !important;
+        color: #fff !important;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul {
+        background-color: #f1f3f5 !important;
+        border: 1px solid #6c757d;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul a,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:link,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:visited {
+        background-color: #f1f3f5 !important;
+        color: #212529 !important;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:hover,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:focus,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:active,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a.highlighted {
+        background-color: #343a40 !important;
+        color: #fff !important;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul a.disabled {
+        background-color: #f1f3f5 !important;
+        color: #495057 !important;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul a .sub-arrow {
+        border-color: transparent transparent transparent #495057;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:hover .sub-arrow,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:focus .sub-arrow,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:active .sub-arrow,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a.highlighted .sub-arrow {
+        border-color: transparent transparent transparent #fff;
+    }
+}
+
+@media (max-width: 767px) {
+    [data-bs-theme="light"] .main-nav .sm-mint {
+        background-color: #111;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a {
+        background-color: #111;
+        color: #f1f3f5;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a:hover,
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a:focus,
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a:active,
+    [data-bs-theme="light"] .main-nav .sm-mint > li > a.highlighted {
+        background-color: #343a40 !important;
+        color: #fff !important;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul {
+        background-color: #222 !important;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul a,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:link,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:visited {
+        background-color: #222 !important;
+        color: #f1f3f5 !important;
+    }
+
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:hover,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:focus,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a:active,
+    [data-bs-theme="light"] .main-nav .sm-mint ul a.highlighted {
+        background-color: #343a40 !important;
+        color: #fff !important;
+    }
 }
 
 /* Bootstrap 6 dark mode support - Kolsvart (coal black) theme */
@@ -491,17 +643,17 @@ body {
         gap: 0.5rem;
         min-height: 2rem;
         border-radius: 0.25rem;
-        color: #9cc8ff;
+        color: #004080;
 
         &:hover,
         &:focus-visible {
-            color: #fff;
+            color: #003366;
             text-decoration-thickness: 2px;
             text-underline-offset: 0.15em;
         }
 
         &:focus-visible {
-            outline: 3px solid #9ac7ff;
+            outline: 3px solid #0056b3;
             outline-offset: 2px;
         }
     }
@@ -511,14 +663,34 @@ body {
         font-weight: 600;
     }
 
-    .sitemap-category-level-0 > .sitemap-category-link { color: #b7d5ff; }
-    .sitemap-category-level-1 > .sitemap-category-link { color: #a9dce5; }
-    .sitemap-category-level-2 > .sitemap-category-link { color: #c5b8ff; }
-    .sitemap-category-level-3 > .sitemap-category-link { color: #f3c8e8; }
+    .sitemap-category-level-0 > .sitemap-category-link { color: #004080; }
+    .sitemap-category-level-1 > .sitemap-category-link { color: #146c43; }
+    .sitemap-category-level-2 > .sitemap-category-link { color: #59359a; }
+    .sitemap-category-level-3 > .sitemap-category-link { color: #8a2458; }
 
     .sitemap-page-icon {
         color: #d0d8e0;
     }
+
+[data-bs-theme="dark"] .sitemap-category-tree {
+    a {
+        color: #9cc8ff;
+
+        &:hover,
+        &:focus-visible {
+            color: #fff;
+        }
+
+        &:focus-visible {
+            outline-color: #9ac7ff;
+        }
+    }
+
+    .sitemap-category-level-0 > .sitemap-category-link { color: #b7d5ff; }
+    .sitemap-category-level-1 > .sitemap-category-link { color: #a9dce5; }
+    .sitemap-category-level-2 > .sitemap-category-link { color: #c5b8ff; }
+    .sitemap-category-level-3 > .sitemap-category-link { color: #f3c8e8; }
+}
 }
 
 /* Footer-xs fix på Container */
@@ -615,6 +787,17 @@ body {
     align-items: center;
     width: 100%;
     container-type: inline-size;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-bs-theme="light"] a.thumb-a-class.btn-solid.theme-secondary:hover,
+[data-bs-theme="light"] a.thumb-a-class.btn-solid.theme-secondary:focus-visible,
+[data-bs-theme="light"] a.glightbox.btn-solid.theme-secondary:hover,
+[data-bs-theme="light"] a.glightbox.btn-solid.theme-secondary:focus-visible {
+    background-color: #c9cdd0 !important;
+    border-color: #004080 !important;
+    box-shadow: 0 0 0 2px rgba(0, 64, 128, 0.25);
+    color: #212529 !important;
 }
 
 .thumb-a-class > .figure-img {
@@ -653,11 +836,14 @@ body {
 .category-tooltip-popover {
     max-width: 350px;
     z-index: 10000 !important; // Higher than menu z-index to appear on top
+    --bs-popover-bg: #333;
+    --bs-popover-border-color: #555;
+    --bs-popover-body-color: #fff;
     
     .popover-body {
         padding: 0.5rem;
-        background-color: #333;
-        color: #ddd;
+        background-color: #333 !important;
+        color: #fff !important;
         
         img {
             border-radius: 4px;
@@ -766,9 +952,13 @@ body {
     .category-name {
         padding: 8px;
         font-weight: bold;
-        color: #ddd;
+        color: #fff !important;
         font-size: 14px;
     }
+}
+
+.category-tooltip-popover .category-tooltip-name {
+    color: #fff !important;
 }
 /* -------- End Category Tooltip Popover Styles -------- */
 
@@ -779,10 +969,10 @@ body {
 
 /* -------- Promotional boxes (puffar) on home page -------- */
 .puff-card {
-    border: 1px solid #444;
+    border: 1px solid #6c757d;
     border-radius: 1rem;
-    background-color: #333;
-    color: inherit;
+    background-color: #f1f3f5;
+    color: #212529;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
     
@@ -790,11 +980,11 @@ body {
     &:focus-within {
         transform: translateY(-4px);
         box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.25);
-        border-color: #0078ff;
+        border-color: #0056b3;
     }
 
     &:focus-visible {
-        outline: 3px solid #9cc8ff;
+        outline: 3px solid #0056b3;
         outline-offset: 3px;
     }
     
@@ -811,19 +1001,19 @@ body {
         width: 3.5rem;
         height: 3.5rem;
         border-radius: 1rem;
-        background-color: rgba(0, 120, 255, 0.12);
+        background-color: rgba(0, 86, 179, 0.12);
         font-size: 1.75rem;
-        color: #0078ff;
+        color: #004080;
     }
     
     .card-title {
         font-size: 1.25rem;
         font-weight: 600;
-        color: #ddd;
+        color: #212529;
     }
     
     .card-text {
-        color: #aaa;
+        color: #495057;
         margin-bottom: 1.5rem;
         line-height: 1.5;
         flex-grow: 1;
@@ -838,6 +1028,10 @@ body {
         
         &:hover {
             border-color: #6c9bd1;
+        }
+
+        &:focus-visible {
+            outline-color: #9cc8ff;
         }
         
         .puff-icon {
@@ -884,14 +1078,16 @@ body {
 
 /* Card improvements for info pages */
 .card-header.bg-primary {
-    background-color: #0078ff;
-    border-bottom: 2px solid #0066dd;
+    background-color: #0056b3;
+    border-bottom: 2px solid #004080;
+    color: #fff;
 }
 
 [data-bs-theme="dark"] {
     .card-header.bg-primary {
-        background-color: #6c9bd1;
-        border-bottom: 2px solid #5a89bf;
+        background-color: #355f8a;
+        border-bottom: 2px solid #29496e;
+        color: #fff;
     }
 }
 

@@ -76,7 +76,7 @@
     string escapedImageUrl = WebUtility.HtmlEncode(imageUrl) ?? string.Empty;
     string popoverContent = $"<div class='category-tooltip'><img src='{escapedImageUrl}' alt='{escapedCategoryName}' class='img-fluid' /><div class='category-name'>{escapedCategoryName}</div></div>";
 
-    return $"data-bs-toggle=\"popover\" data-bs-trigger=\"hover\" data-bs-html=\"true\" data-bs-content=\"{WebUtility.HtmlEncode(popoverContent)}\" data-bs-placement=\"right\"";
+    return $"data-bs-toggle=\"popover\" data-bs-custom-class=\"category-tooltip-popover\" data-bs-trigger=\"hover\" data-bs-html=\"true\" data-bs-content=\"{WebUtility.HtmlEncode(popoverContent)}\" data-bs-placement=\"right\"";
   }
 }
 <nav id="page-breadcrumbs" aria-label="breadcrumb">

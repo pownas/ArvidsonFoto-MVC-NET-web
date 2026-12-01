@@ -117,7 +117,7 @@ import { Popover } from '../lib/bootstrap/js/bootstrap.bundle.min.js?v=6.0.0-alp
         html += 'style="max-width: ' + config.imageMaxWidth + 'px; max-height: ' + config.imageMaxHeight + 'px; width: auto; height: auto; display: block;" />';
         
         if (categoryName) {
-            html += '<div class="mt-2 fw-bold" style="color: #ddd !important;">' + escapeHtml(categoryName) + '</div>';
+            html += '<div class="category-tooltip-name mt-2 fw-bold">' + escapeHtml(categoryName) + '</div>';
         }
         
         if (imageData.dateImageTaken) {
