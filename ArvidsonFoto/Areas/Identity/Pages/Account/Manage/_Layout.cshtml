@@ -13,14 +13,17 @@
 }
 <nav id="page-breadcrumbs" aria-label="breadcrumb">
     <ol class="breadcrumb bg-dark-arvidsonfoto">
-        <li class="breadcrumb-item"><a href="/">ArvidsonFoto.se</a></li>
-        <li class="breadcrumb-item"><a href="/uploadadmin">@L["Identity.Logout.UploadAdmin"]</a></li>
-        <li class="breadcrumb-item"><a href="/areas/identity/pages/account/manage">@L["Identity.Manage.Layout.ManageAccount"]</a></li>
-        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]<i class="bi bi-file-person ml-1"></i></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">ArvidsonFoto.se</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/uploadadmin">@L["Identity.Logout.UploadAdmin"]</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item"><a class="breadcrumb-link" href="/areas/identity/pages/account/manage">@L["Identity.Manage.Layout.ManageAccount"]</a></li>
+        <li class="breadcrumb-divider"></li>
+        <li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-link active">@ViewData["Title"]<i class="bi bi-file-person ms-1"></i></span></li>
     </ol>
 </nav>
 
-<h2 class="md:offset-4"><i class="bi bi-file-person mr-2"></i>@L["Identity.Manage.Layout.ManageYourAccount"]</h2>
+<h2 class="md:offset-4"><i class="bi bi-file-person me-2"></i>@L["Identity.Manage.Layout.ManageYourAccount"]</h2>
 
 <div class="row">
     <nav class="nav nav-pills col-12 md:col-4 p-0">

@@ -606,13 +606,13 @@ body {
 
 /* ---------- Gallery-fix på mobil ------------- */
 
-/* Make the thumbnail card a container for CSS Container Queries,
-   and display as block so it fills the column width.
-   Use zero horizontal padding so the figcaption text can occupy the
-   full card width, preventing premature ellipsis truncation. */
+/* Keep the thumbnail card full-width while leaving visible space around
+   the image inside the card. */
 .thumb-a-class {
-    padding: 0.25rem 0;
-    display: block;
+    padding: 0.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
     container-type: inline-size;
 }
@@ -631,17 +631,15 @@ body {
 .thumb-img-startpage { min-width: 5.8rem; }
 .thumb-img-gallery { min-width: 8rem; }
 
-/* On mobile screens remove the button's horizontal padding so the full
-   column width is available for the figcaption text, reducing the risk
-   of early ellipsis truncation. */
+/* Reduce card padding on narrow screens while retaining a visible image margin. */
 @media (max-width: 404px) {
-    .thumb-a-class { padding: 0.5rem 0; }
+    .thumb-a-class { padding: 0.5rem 0.5rem; }
     .thumb-img-startpage { min-width: 4rem; }
     .thumb-img-gallery { min-width: 4rem; }
 }
 
 @media (max-width: 240px) {
-    .thumb-a-class { padding: 0.25rem 0; }
+    .thumb-a-class { padding: 0.25rem 0.25rem; }
     .thumb-img-startpage { min-width: 2.5rem; }
     .thumb-img-gallery { min-width: 2.5rem; }
 }

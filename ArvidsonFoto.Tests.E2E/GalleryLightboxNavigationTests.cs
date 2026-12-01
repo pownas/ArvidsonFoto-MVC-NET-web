@@ -50,6 +50,40 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
     }
 
     [Fact]
+    public async Task Gallery_UsesBootstrapSixBreadcrumbsAndResponsiveCardSpacing()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.SetViewportSizeAsync(1400, 900);
+        await page.RouteAsync("https://arvidsonfoto.se/**", route => route.AbortAsync());
+        await page.GotoAsync($"{app.BaseUrl}/bilder/faglar");
+
+        var breadcrumb = page.Locator("#page-breadcrumbs .breadcrumb");
+        var breadcrumbItems = breadcrumb.Locator(".breadcrumb-item");
+        var breadcrumbItemCount = await breadcrumbItems.CountAsync();
+        Assert.True(breadcrumbItemCount > 1);
+        Assert.Equal(breadcrumbItemCount - 1, await breadcrumb.Locator(".breadcrumb-divider").CountAsync());
+        Assert.Equal(breadcrumbItemCount, await breadcrumbItems.Locator(".breadcrumb-link").CountAsync());
+        Assert.Equal(1, await breadcrumb.Locator(".breadcrumb-link.active").CountAsync());
+
+        var categoryLinks = page.Locator(".categories > a");
+        Assert.True(await categoryLinks.EvaluateAllAsync<bool>("elements => elements.length > 0 && elements.every(element => element.classList.contains('btn-solid') && element.classList.contains('theme-secondary'))"));
+
+        var firstFigure = page.Locator("#gallery figure").First;
+        Assert.Contains("p-5", await firstFigure.GetAttributeAsync("class"));
+        Assert.Equal("16px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
+        var firstLink = firstFigure.Locator("a.thumb-a-class");
+        Assert.Equal("16px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
+        var firstImage = firstFigure.Locator("img");
+        Assert.True(await firstImage.EvaluateAsync<double>("element => element.getBoundingClientRect().width") >= 130);
+        Assert.True(await firstFigure.EvaluateAsync<bool>("element => { const image = element.querySelector('img').getBoundingClientRect(); const link = element.querySelector('a').getBoundingClientRect(); return Math.abs(image.left + image.width / 2 - (link.left + link.width / 2)) < 1; }"));
+
+        await page.SetViewportSizeAsync(390, 844);
+        Assert.Equal("14px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
+        Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
+        Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
+    }
+
+    [Fact]
     public async Task FetchHelper_PreservesHeadersWithoutLeakingPageContextToOtherOrigin()
     {
         var page = await _browser!.NewPageAsync();
@@ -102,10 +136,10 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         });
         await page.EvaluateAsync("() => initGalleryInfiniteScroll()");
 
-        await page.EvaluateAsync("() => { window.activeSlideIndex = 47; window.lightboxCallbacks.close(); }");
-        Assert.Equal($"{app.BaseUrl}/Info/Kontakta?keep=1&sida=2", page.Url);
+        await page.EvaluateAsync("() => { window.lightboxCallbacks.slide_changed({ current: { slideIndex: 47 } }); window.lightboxCallbacks.close(); }");
+        Assert.Equal($"{app.BaseUrl}/info/kontakta?keep=1&sida=2", page.Url);
 
-        await page.EvaluateAsync("() => { window.activeSlideIndex = 48; window.lightboxCallbacks.close(); }");
+        await page.EvaluateAsync("() => { window.lightboxCallbacks.slide_changed({ current: { slideIndex: 48 } }); window.lightboxCallbacks.close(); }");
         await page.WaitForURLAsync(url => new Uri(url).Query.Contains("sida=3", StringComparison.Ordinal));
         Assert.Contains("keep=1", new Uri(page.Url).Query, StringComparison.Ordinal);
     }

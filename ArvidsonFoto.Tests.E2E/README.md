@@ -1,4 +1,4 @@
-# ArvidsonFoto.Tests.E2E
+﻿# ArvidsonFoto.Tests.E2E
 
 End-to-end tests for ArvidsonFoto using Playwright.
 
@@ -7,6 +7,9 @@ End-to-end tests for ArvidsonFoto using Playwright.
 This project contains automated UI tests that verify the contact form functionality on the ArvidsonFoto website. The tests use Playwright for browser automation and capture screenshots of the UI.
 
 ## Test Coverage
+
+### Bootstrap 6 gallery layout
+- **Gallery_UsesBootstrapSixBreadcrumbsAndResponsiveCardSpacing**: Verifies the new breadcrumb dividers/links, category button variants, and thumbnail padding at desktop and mobile widths.
 
 ### Contact Form Tests
 - **ContactForm_DisplaysCorrectly**: Verifies all form fields are visible on the contact page
@@ -40,7 +43,7 @@ All tests capture screenshots that are saved to the `screenshots/` directory:
    pwsh artifacts/bin/ArvidsonFoto.Tests.E2E/debug/playwright.ps1 install chromium
    ```
 
-No separate application or database needs to be started. The tests start the application with an in-memory database on a free localhost HTTP port and stop it after the tests. Browser installation is a one-time Playwright prerequisite.
+No separate application or database needs to be started. The tests start the application with an in-memory database on a free localhost HTTP port and stop it after the tests. They do not call the live site; use `arvidsonfoto.se` only as a manual visual reference so test results remain deterministic. Browser installation is a one-time Playwright prerequisite.
 
 ### Run Tests
 ```bash
@@ -49,8 +52,10 @@ dotnet test ArvidsonFoto.Tests.E2E/ArvidsonFoto.Tests.E2E.csproj
 
 ### Run Tests with Verbose Output
 ```bash
-dotnet test ArvidsonFoto.Tests.E2E/ArvidsonFoto.Tests.E2E.csproj --logger "console;verbosity=detailed"
+dotnet test ArvidsonFoto.Tests.E2E/ArvidsonFoto.Tests.E2E.csproj --output normal
 ```
+
+This project uses Microsoft.Testing.Platform, so VSTest's `--logger` option is not supported.
 
 ## Test Configuration
 
