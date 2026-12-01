@@ -3,31 +3,31 @@
     ViewData["Title"] = L["Dev.Portal.DevelopmentAdminPortal"];
 }
 
-<div class="container mt-5 dev-portal">
+<div class="container mt-12 dev-portal">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <div class="text-center mb-5">
-                <h1 class="display-4">
+        <div class="lg:col-8">
+            <div class="text-center mb-12">
+                <h1 class="fs-4xl fw-bold">
                     <i class="bi bi-tools"></i> ArvidsonFoto
                 </h1>
                 <h2>@L["Dev.Portal.DevelopmentAdminPortal"]</h2>
-                <p class="text-muted">@L["Dev.Portal.QuickAccessToDevelopmentToolsAndAdminFeatures"]</p>
+                <p class="fg-secondary">@L["Dev.Portal.QuickAccessToDevelopmentToolsAndAdminFeatures"]</p>
             </div>
 
             <!-- API Documentation Card -->
-            <div class="card mb-4 shadow hover-shadow-lg">
-                <div class="card-header bg-primary text-white">
+            <div class="card mb-7 shadow hover-shadow-lg">
+                <div class="card-header bg-primary fg-contrast-primary">
                     <h3 class="mb-0">
                         <i class="bi bi-file-code"></i> @L["Dev.Portal.APIDocumentation"]
                     </h3>
                 </div>
                 <div class="card-body">
                     <p class="card-text">@L["Dev.Intro"]</p>
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-                        <a href="/scalar/v1" class="btn btn-primary btn-lg" target="_blank">
+                    <div class="d-grid gap-5 md:d-flex md:justify-content-start">
+                        <a href="/scalar/v1" class="btn btn-solid theme-primary btn-lg" target="_blank">
                             <i class="bi bi-rocket-takeoff"></i> @L["Dev.Portal.OpenScalarAPIDocs"]
                         </a>
-                        <a href="/openapi/v1.json" class="btn btn-outline-secondary" target="_blank">
+                        <a href="/openapi/v1.json" class="btn btn-outline theme-secondary" target="_blank">
                             <i class="bi bi-file-earmark-code"></i> @L["Dev.Portal.ViewOpenAPIJSON"]
                         </a>
                     </div>
@@ -35,8 +35,8 @@
             </div>
 
             <!-- Admin Panel Card -->
-            <div class="card mb-4 shadow hover-shadow-lg">
-                <div class="card-header bg-success text-white">
+            <div class="card mb-7 shadow hover-shadow-lg">
+                <div class="card-header bg-success fg-contrast-success">
                     <h3 class="mb-0">
                         <i class="bi bi-shield-lock"></i> @L["Dev.Portal.AdminPanel"]
                     </h3>
@@ -46,14 +46,14 @@
                         @L["Dev.Portal.ManageImagesCategoriesAndViewStatistics"]
                         <strong>@L["Dev.Portal.Note"]</strong> @L["Dev.Portal.AuthenticationRequired"]
                     </p>
-                    <div class="d-grid gap-2 d-md-flex justify-content-md-start">
-                        <a href="/uploadadmin" class="btn btn-success btn-lg">
+                    <div class="d-grid gap-5 md:d-flex md:justify-content-start">
+                        <a href="/uploadadmin" class="btn btn-solid theme-success btn-lg">
                             <i class="bi bi-gear"></i> @L["Dev.Portal.OpenAdminPanel"]
                         </a>
-                        <a href="/uploadadmin/redigerabilder" class="btn btn-outline-success">
+                        <a href="/uploadadmin/redigerabilder" class="btn btn-outline theme-success">
                             <i class="bi bi-pencil-square"></i> @L["Dev.Portal.EditImages"]
                         </a>
-                        <a href="/uploadadmin/hanteragb" class="btn btn-outline-success">
+                        <a href="/uploadadmin/hanteragb" class="btn btn-outline theme-success">
                             <i class="bi bi-book"></i> @L["Dev.Portal.ManageGuestbook"]
                         </a>
                     </div>
@@ -61,15 +61,15 @@
             </div>
 
             <!-- Database & Tools Card -->
-            <div class="card mb-4 shadow hover-shadow-lg">
-                <div class="card-header bg-info text-white">
+            <div class="card mb-7 shadow hover-shadow-lg">
+                <div class="card-header bg-info fg-contrast-info">
                     <h3 class="mb-0">
                         <i class="bi bi-database"></i> @L["Dev.Portal.DevelopmentTools"]
                     </h3>
                 </div>
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="md:col-6 mb-12">
                             <h5><i class="bi bi-check-circle"></i> @L["Dev.Portal.Environment"]</h5>
                             <ul class="list-unstyled">
                                 <li>✅ @L["Dev.InMemoryDatabase"]</li>
@@ -78,7 +78,7 @@
                                 <li>✅ @L["Dev.CorsEnabled"]</li>
                             </ul>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="md:col-6 mb-12">
                             <h5><i class="bi bi-link-45deg"></i> @L["Dev.Portal.QuickLinks"]</h5>
                             <ul class="list-unstyled">
                                 <li><a href="/"><i class="bi bi-house"></i> @L["Dev.Portal.MainWebsite"]</a></li>
@@ -91,13 +91,13 @@
             </div>
 
             <!-- Aspire Dashboard Info -->
-            <div class="alert alert-light border" role="alert">
+            <div class="alert theme-secondary border" role="alert">
                 <h5 class="alert-heading"><i class="bi bi-info-circle"></i> @L["Dev.Portal.RunningViaNETAspire"]</h5>
                 <p class="mb-0">@L["Dev.Aspire"]</p>
             </div>
 
-            <div class="text-center mt-4">
-                <p class="text-muted">
+            <div class="text-center mt-7">
+                <p class="fg-secondary">
                     <small>
                         <i class="bi bi-exclamation-triangle"></i> 
                         @L["Dev.Portal.ThisPageIsOnlyAccessibleInDevelopmentMode"]
@@ -132,7 +132,7 @@
         color: #fff;
     }
 
-    .dev-portal .btn-primary {
+    .dev-portal .btn-solid.theme-primary {
         --bs-btn-bg: #0b5ed7;
         --bs-btn-border-color: #0b5ed7;
         --bs-btn-hover-bg: #084298;
@@ -141,7 +141,7 @@
         --bs-btn-active-border-color: #062f67;
     }
 
-    .dev-portal .btn-success {
+    .dev-portal .btn-solid.theme-success {
         --bs-btn-bg: #146c43;
         --bs-btn-border-color: #146c43;
         --bs-btn-hover-bg: #0f5132;

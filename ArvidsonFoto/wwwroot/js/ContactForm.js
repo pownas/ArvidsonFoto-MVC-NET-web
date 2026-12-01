@@ -1,10 +1,9 @@
-﻿// Bootstrap 5 Form Validation
+// Bootstrap 6 form validation
 $(() => {
     // Hide validation summary initially
     $('#validationSummary').addClass('d-none');
 
-    // Bootstrap 5 form validation
-    const forms = document.querySelectorAll('.needs-validation');
+    const forms = document.querySelectorAll('form[data-bs-validate]');
 
     // Validate input and apply Bootstrap classes
     const validateInput = (input) => {
@@ -45,7 +44,6 @@ $(() => {
                 $('#validationSummary').removeClass('d-none');
             }
 
-            form.classList.add('was-validated');
         }, false);
     });
 });

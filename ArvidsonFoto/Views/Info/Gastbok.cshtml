@@ -43,56 +43,56 @@
 
 <div id="page-content" class="brodtext">
     <!-- Guestbook Form Section -->
-    <div class="card shadow-lg mb-5">
-        <div class="card-header bg-primary text-white">
+    <div class="card shadow-lg mb-12">
+        <div class="card-header bg-primary fg-contrast-primary">
             <h3 class="mb-0"><i class="bi bi-pencil-square"></i> @I["Guestbook.Form.Header"]</h3>
         </div>
         <div class="card-body">
-            <form asp-action="@(nameof(InfoController.PostToGb))" method="post" class="needs-validation" novalidate>
-                <div id="validationSummary" asp-validation-summary="All" class="alert alert-danger d-none" role="alert"></div>
+            <form asp-action="@(nameof(InfoController.PostToGb))" method="post" data-bs-validate novalidate>
+                <div id="validationSummary" asp-validation-summary="All" class="alert theme-danger d-none" role="alert"></div>
                 @if (Model!.DisplayErrorPublish)
                 {
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <div class="alert theme-danger alert-dismissible fade show" role="alert">
                         <strong><i class="bi bi-exclamation-triangle-fill"></i> @I["Form.Feedback.Error"]</strong> @I["Guestbook.Form.Feedback.Failed"]
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@I["Form.Button.Close"]"></button>
                     </div>
                 }
                 @if (Model.DisplayPublished)
                 {
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <div class="alert theme-success alert-dismissible fade show" role="alert">
                         <strong><i class="bi bi-check-circle-fill"></i> @I["Guestbook.Form.Feedback.Published"]</strong>
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@I["Form.Button.Close"]"></button>
                     </div>
                 }
-                <div class="row g-3">
-                    <div class="col-md-6">
+                <div class="row g-12">
+                    <div class="md:col-6">
                         <label asp-for="Name" class="form-label"><i class="bi bi-person"></i> @T["Form.Label.Name"]</label>
                         <input asp-for="Name" type="text" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Name"]" aria-describedby="validationName">
                         <div id="validationName" class="invalid-feedback" asp-validation-for="Name"></div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="md:col-6">
                         <label asp-for="Email" class="form-label"><i class="bi bi-envelope"></i> @T["Form.Label.Email"]</label>
                         <input asp-for="Email" type="email" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Email"]" aria-describedby="validationEmail">
                         <div id="validationEmail" class="invalid-feedback" asp-validation-for="Email"></div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="md:col-6">
                         <label asp-for="Homepage" class="form-label"><i class="bi bi-globe"></i> @T["Form.Label.Homepage"]</label>
                         <input asp-for="Homepage" type="url" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Website"]" aria-describedby="validationHomepage">
                         <div id="validationHomepage" class="invalid-feedback" asp-validation-for="Homepage"></div>
                     </div>
-                    <div class="col-md-6">
-                        <label asp-for="Code" class="form-label"><i class="bi bi-shield-check"></i> @I["Form.Captcha.Prompt"] <span class="text-danger">*</span></label>
+                    <div class="md:col-6">
+                        <label asp-for="Code" class="form-label"><i class="bi bi-shield-check"></i> @I["Form.Captcha.Prompt"] <span class="fg-danger">*</span></label>
                         <input asp-for="Code" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Digits"]" required aria-required="true" aria-describedby="validationCode">
                         <div id="validationCode" class="invalid-feedback" asp-validation-for="Code"></div>
-                        <img src="/img/a575grj5dgs575389aw.gif" class="img-fluid mt-2 rounded" alt="@I["Form.Captcha.Alt"]" style="max-width: 200px;">
+                        <img src="/img/a575grj5dgs575389aw.gif" class="img-fluid mt-5 rounded" alt="@I["Form.Captcha.Alt"]" style="max-width: 200px;">
                     </div>
                     <div class="col-12">
-                        <label asp-for="Message" class="form-label"><i class="bi bi-chat-left-text"></i> @T["Form.Label.Message"] <span class="text-danger">*</span></label>
+                        <label asp-for="Message" class="form-label"><i class="bi bi-chat-left-text"></i> @T["Form.Label.Message"] <span class="fg-danger">*</span></label>
                         <textarea asp-for="Message" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Message"]" rows="5" required aria-required="true" aria-describedby="validationMessage"></textarea>
                         <div id="validationMessage" class="invalid-feedback" asp-validation-for="Message"></div>
                     </div>
                     <div class="col-12">
-                        <button id="SubmitButton" type="submit" class="btn btn-primary btn-lg">
+                        <button id="SubmitButton" type="submit" class="btn btn-solid theme-primary btn-lg">
                             <i class="bi bi-send-fill"></i> @I["Guestbook.Form.Button.Submit"]
                         </button>
                     </div>
@@ -102,9 +102,9 @@
     </div>
 
     <!-- Guestbook Posts Section -->
-    <h3 class="mt-5 mb-4"><i class="bi bi-chat-dots"></i> @I["Guestbook.Posts"]</h3>
+    <h3 class="mt-12 mb-7"><i class="bi bi-chat-dots"></i> @I["Guestbook.Posts"]</h3>
 
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+    <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 g-7">
         @if (_guestBookService is not null && gbListView is not null)
         {
             @foreach (var gbPost in gbListView)
@@ -115,7 +115,7 @@
                     <div class="card h-100 shadow hover-shadow-lg transition-all">
                         <div class="card-header">
                             <div class="d-flex align-items-center">
-                                <i class="bi bi-person-circle me-2 fs-5"></i>
+                                <i class="bi bi-person-circle me-5 fs-lg"></i>
                                 <strong>@(LocalizedText.Select(gbPost.GbName, gbPost.GbNameEn) is { Length: > 0 } name ? name : I["Guestbook.Entry.Anonymous"].Value)</strong>
                             </div>
                         </div>
@@ -124,14 +124,14 @@
                             <p class="card-text" style="white-space: pre-wrap;">@HttpUtility.HtmlDecode(LocalizedText.Select(gbPost.GbText, gbPost.GbTextEn).Replace("<br>", "\n"))</p>
                         </div>
                         <div class="card-footer">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-5">
                                 <div>
                                     @if (!string.IsNullOrWhiteSpace(gbPost.GbHomepage))
                                     {
-                                        <span class="badge bg-info text-dark"><i class="bi bi-globe2"></i> @gbPost.GbHomepage</span>
+                                        <span class="badge theme-info"><i class="bi bi-globe2"></i> @gbPost.GbHomepage</span>
                                     }
                                 </div>
-                                <small class="text-muted">
+                                <small class="fg-secondary">
                                     <i class="bi bi-calendar-event"></i> @gbDate.ToString("yyyy-MM-dd")
                                 </small>
                             </div>

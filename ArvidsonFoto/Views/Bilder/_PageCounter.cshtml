@@ -30,7 +30,7 @@
       <li class="page-item disabled"><a class="page-link" tabindex="-1" aria-disabled="true">@G["Gallery.Pagination.First"]</a></li>
       <li class="page-item disabled"><a class="page-link" tabindex="-1" aria-disabled="true">«</a></li>
     }
-      <li class="page-item active"><a class="page-link" aria-label="@G["Gallery.Pagination.Current"]">@(Model.CurrentPage)<span class="sr-only"> (@G["Gallery.Pagination.Current"])</span></a></li>
+      <li class="page-item active"><a class="page-link" aria-label="@G["Gallery.Pagination.Current"]">@(Model.CurrentPage)<span class="visually-hidden"> (@G["Gallery.Pagination.Current"])</span></a></li>
     @if (Model.CurrentPage == Model.TotalPages)
     {
       <li class="page-item disabled"><a class="page-link" tabindex="-1" aria-disabled="true"> »</a></li>

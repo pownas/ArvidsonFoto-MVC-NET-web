@@ -19,15 +19,15 @@
         <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]<i class="bi bi-journal-code ms-1"></i></li>
     </ol>
 </nav>
-<h2 class="offset-md-4"><i class="bi bi-journal-code me-2"></i>@ViewData["Title"]</h2>
+<h2 class="md:offset-4"><i class="bi bi-journal-code me-5"></i>@ViewData["Title"]</h2>
 
 <div class="row">
-    <nav class="nav nav-pills col-12 col-md-4 p-0">
+    <nav class="nav nav-pills col-12 md:col-4 p-0">
         <ul class="p-0 col-11">
             <partial name="_NavUploadAdmin" />
         </ul>
     </nav>
-    <div class="col-12 col-md-8">
+    <div class="col-12 md:col-8">
         <p>@L["UploadAdmin.VisaLoggboken.ChooseADayToView"]</p>
         <p>
             @{ //Start på kalender-vy
@@ -78,11 +78,11 @@
 
                             if (getDate.ToString("yyyy-MM-dd") == date.ToString("yyyy-MM-dd"))
                             {
-                                <td class="bg-primary">@date.Day</td>
+                                <td class="bg-primary fg-contrast-primary">@date.Day</td>
                             }
                             else if (DateTime.Now.ToString("yyyy-MM-dd") == date.ToString("yyyy-MM-dd"))
                             {
-                                <td class="bg-secondary">@L["UploadAdmin.VisaLoggboken.Today"]</td>
+                                <td class="bg-secondary fg-contrast-secondary">@L["UploadAdmin.VisaLoggboken.Today"]</td>
                             }
                             else
                             {
@@ -107,37 +107,37 @@
                 </tbody>
             </table>
         </p>
-        <form asp-action="ToggleShowAllLogs" method="post" class="mb-3">
+        <form asp-action="ToggleShowAllLogs" method="post" class="mb-12">
             @Html.AntiForgeryToken()
             <input type="hidden" name="date" value="@Model.DateShown.ToString("yyyy-MM-dd")" />
             @if (Model.ShowAllLogs)
             {
-                <button type="submit" class="btn btn-outline-danger">@L["UploadAdmin.VisaLoggboken.HideFilteredLogs"]</button>
+                <button type="submit" class="btn btn-outline theme-danger">@L["UploadAdmin.VisaLoggboken.HideFilteredLogs"]</button>
             }
             else
             {
-                <button type="submit" class="btn btn-success">@L["UploadAdmin.VisaLoggboken.ShowAllLogs"]</button>
+                <button type="submit" class="btn btn-solid theme-success">@L["UploadAdmin.VisaLoggboken.ShowAllLogs"]</button>
             }
         </form>
-        <form asp-action="SearchLogbook" method="post" class="row g-2 align-items-end mb-3">
+        <form asp-action="SearchLogbook" method="post" class="row g-5 align-items-end mb-12">
             @Html.AntiForgeryToken()
             <input type="hidden" name="datum" value="@Model.DateShown.ToString("yyyy-MM-dd")" />
-            <div class="col-12 col-md-6">
+            <div class="col-12 md:col-6">
                 <label for="log-search" class="form-label">@L["UploadAdmin.Logbook.Search"]</label>
                 <input id="log-search" type="search" name="search" value="@Model.SearchQuery" maxlength="100" class="form-control" />
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 md:col-4">
                 <label for="log-level" class="form-label">@L["UploadAdmin.Logbook.Level"]</label>
-                <select id="log-level" name="level" class="form-select">
+                <select id="log-level" name="level" class="form-control">
                     <option value="all" selected="@(Model.LevelFilter == "all")">@L["UploadAdmin.Logbook.AllLevels"]</option>
                     <option value="error" selected="@(Model.LevelFilter == "error")">@L["UploadAdmin.Logbook.Error"]</option>
                     <option value="warning" selected="@(Model.LevelFilter == "warning")">@L["UploadAdmin.Logbook.Warning"]</option>
                     <option value="info" selected="@(Model.LevelFilter == "info")">@L["UploadAdmin.Logbook.Information"]</option>
                 </select>
             </div>
-            <div class="col-12 col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-primary flex-fill">@L["UploadAdmin.Review.Search"]</button>
-                <a class="btn btn-outline-secondary" href="/uploadadmin/visaloggboken?datum=@Model.DateShown.ToString("yyyy-MM-dd")">@L["UploadAdmin.Images.Reset"]</a>
+            <div class="col-12 md:col-2 d-flex gap-5">
+                <button type="submit" class="btn btn-solid theme-primary flex-fill">@L["UploadAdmin.Review.Search"]</button>
+                <a class="btn btn-outline theme-secondary" href="/uploadadmin/visaloggboken?datum=@Model.DateShown.ToString("yyyy-MM-dd")">@L["UploadAdmin.Images.Reset"]</a>
             </div>
         </form>
         <p role="status">@L["UploadAdmin.Logbook.ResultCount", Model.FilteredCount]</p>

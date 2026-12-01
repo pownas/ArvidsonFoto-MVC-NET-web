@@ -8,7 +8,7 @@
 @{
     var imageList = Model!.DisplayImagesList;
     var categories = CategoryService.GetAll();
-    string rowSizeClass = "col-4 col-lg-3";
+    string rowSizeClass = "col-4 lg:col-3";
     string imgCharWidth = "thumb-img-startpage";
     string figcaptionCharWidth = "thumb-figcaption-startpage";
 }
@@ -46,8 +46,8 @@ else
             string categoryHref = img.CategoryId > 0 ? LocalizedRoutes.CategoryForId(img.CategoryId, categories) : "";
             string categoryName = !string.IsNullOrWhiteSpace(localizedCategoryName) ? localizedCategoryName : imgTitle;
 
-            <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-2">
-                <a href="@imgSrc" rel="nofollow" class="glightbox rounded btn btn-light thumb-a-class" data-gallery="gallery1" data-glightbox="title: @imgTitle; description: .@customDesc" title="@imgTitle@imgDesc
+            <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-5">
+                <a href="@imgSrc" rel="nofollow" class="glightbox rounded btn btn-solid theme-secondary thumb-a-class" data-gallery="gallery1" data-glightbox="title: @imgTitle; description: .@customDesc" title="@imgTitle@imgDesc
 @G["Gallery.Image.Enlarge"]">
                     <img src="@imgThumbSrc" alt="@imgTitle@imgDesc" class="figure-img img-fluid rounded @imgCharWidth" width="120" height="120" loading="lazy" title="@imgTitle@imgDesc
 @G["Gallery.Image.Enlarge"]">

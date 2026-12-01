@@ -1,11 +1,11 @@
-@page
+﻿@page
 @model ErrorModel
 @{
     ViewData["Title"] = L["Identity.Error.Error"];
 }
 
-<h2 class="text-danger">@L["Identity.Error.Error2"]</h2>
-<h2 class="text-danger">@L["Identity.Error.AnErrorOccurredWhileProcessingYourRequest"]</h2>
+<h2 class="fg-danger">@L["Identity.Error.Error2"]</h2>
+<h2 class="fg-danger">@L["Identity.Error.AnErrorOccurredWhileProcessingYourRequest"]</h2>
 
 @if (Model.ShowRequestId)
 {

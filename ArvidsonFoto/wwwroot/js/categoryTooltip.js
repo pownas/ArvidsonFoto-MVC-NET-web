@@ -2,8 +2,10 @@
  * Category Tooltip Feature - Optimized Version
  * Displays a popover with the latest image when hovering over subcategory links
  * Uses lazy loading to avoid N database queries on page load
- * Updated for Bootstrap 5.3 - vanilla JavaScript
+ * Uses Bootstrap 6 popovers with vanilla JavaScript
  */
+import { Popover } from '../lib/bootstrap/js/bootstrap.bundle.min.js?v=6.0.0-alpha.2';
+
 (function () {
     'use strict';
 
@@ -99,7 +101,7 @@
      */
     function generatePopoverContent(imageData, categoryName) {
         if (!imageData || !imageData.urlImage || !/^\/?bilder\//i.test(imageData.urlImage) || imageData.urlImage.includes('..')) {
-            return '<div class="text-muted small">' + escapeHtml(labels.tooltipNoImage) + '</div>';
+            return '<div class="fg-secondary small">' + escapeHtml(labels.tooltipNoImage) + '</div>';
         }
 
         var imagePath = imageData.urlImage.split('/').map(encodePathSegment).join('/');
@@ -121,7 +123,7 @@
         if (imageData.dateImageTaken) {
             var date = new Date(imageData.dateImageTaken);
             var formattedDate = date.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'sv-SE');
-            html += '<div class="mt-1 small text-muted" style="color: #aaa !important;">' + escapeHtml(labels.tooltipDate) + ': ' + escapeHtml(formattedDate) + '</div>';
+            html += '<div class="mt-1 small fg-secondary" style="color: #aaa !important;">' + escapeHtml(labels.tooltipDate) + ': ' + escapeHtml(formattedDate) + '</div>';
         }
         
         html += '</div>';
@@ -142,7 +144,6 @@
             container: 'body',
             content: content,
             template: '<div class="popover category-tooltip-popover" role="tooltip"><div class="popover-arrow"></div><div class="popover-body"></div></div>',
-            boundary: 'viewport',
             offset: offsetConfig,
             animation: true // Smooth fade-in
         };
@@ -216,7 +217,7 @@
                 // Hide other popovers
                 links.forEach(function (otherLink) {
                     if (otherLink !== linkElement) {
-                        var otherPopover = bootstrap.Popover.getInstance(otherLink);
+                        var otherPopover = Popover.getInstance(otherLink);
                         if (otherPopover) {
                             otherPopover.hide();
                         }
@@ -232,13 +233,13 @@
                     // Check if already in cache - instant show!
                     if (imageCache[categoryId]) {
                         var content = generatePopoverContent(imageCache[categoryId], categoryName);
-                        popoverInstance = new bootstrap.Popover(linkElement, getPopoverConfig(content));
+                        popoverInstance = new Popover(linkElement, getPopoverConfig(content));
                         popoverInstance.show();
                         isVisible = true;
                     } else {
                         // Show loading state
                         var loadingContent = '<div class="text-center"><span class="spinner-border spinner-border-sm" role="status"></span> ' + escapeHtml(labels.tooltipLoading) + '</div>';
-                        popoverInstance = new bootstrap.Popover(linkElement, getPopoverConfig(loadingContent));
+                        popoverInstance = new Popover(linkElement, getPopoverConfig(loadingContent));
                         popoverInstance.show();
                         isVisible = true;
 
@@ -247,7 +248,7 @@
                             if (isVisible) {
                                 var content = generatePopoverContent(imageData, categoryName);
                                 popoverInstance.dispose();
-                                popoverInstance = new bootstrap.Popover(linkElement, getPopoverConfig(content));
+                                popoverInstance = new Popover(linkElement, getPopoverConfig(content));
                                 popoverInstance.show();
                             }
                         });
@@ -273,7 +274,7 @@
         // Hide popover on click
         document.addEventListener('click', function () {
             links.forEach(function (link) {
-                var popover = bootstrap.Popover.getInstance(link);
+                var popover = Popover.getInstance(link);
                 if (popover) {
                     popover.hide();
                 }

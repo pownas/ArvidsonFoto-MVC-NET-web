@@ -1,16 +1,6 @@
-﻿/* .css filen ska INTE uppdateras, skriv CSS-koden i .scss filen istället och kompilera om .css filen ifrån .scss filen 
-    (Använder NuGet-paketet: BuildWebCompiler, för detta). 
+/* Edit site.scss and regenerate site.css and its source map using compilerconfig.json. */
 
-    Steg för kompilering: 
-    1. Skriv kod i: "site.scss"
-    2. Kompilera filen sedan genom att köra en Rebuild på projektet. 
-
-    Mer info via BuildWebCompiler: https://github.com/madskristensen/WebCompiler
-    
-    Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
-
-@import '../lib/bootstrap/css/bootstrap.css'; /*<!-- version: 5.3.3-dist -->*/
+@import '../lib/bootstrap/css/bootstrap.css'; /* Bootstrap 6.0.0-alpha.2 */
 @import '../lib/bootstrap-icons/bootstrap-icons.min.css'; /*<!-- version: 1.3.0 , men har gjort en egen .min.css, via compilerconfig -->*/
 @import '../lib/jQuery.smartmenus/css/sm-core-css.css'; /*<!-- version: 1.1.1 -->*/
 @import '../lib/jQuery.smartmenus/css/sm-mint/sm-mint.css'; /*<!-- version: 1.1.1 -->*/
@@ -27,12 +17,6 @@ a.navbar-brand {
 a {
     color: #0078ff;
 }
-
-/*.btn-primary {
-    color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
-}*/
 
 .bg-dark-arvidsonfoto {
     background-color: #444;
@@ -231,8 +215,8 @@ body {
     }
 
     /* Buttons for dark mode */
-    .btn-light,
-    a.btn-light {
+    .btn-solid.theme-secondary,
+    a.btn-solid.theme-secondary {
         background-color: #333 !important;
         border-color: #444 !important;
         color: #ddd !important;
@@ -247,8 +231,8 @@ body {
 
     /* Gallery thumbnails dark mode fix - more specific selectors */
     .thumb-a-class,
-    a.thumb-a-class.btn-light,
-    a.glightbox.btn-light {
+    a.thumb-a-class.btn-solid.theme-secondary,
+    a.glightbox.btn-solid.theme-secondary {
         background-color: #333 !important;
         border-color: #444 !important;
         
@@ -259,19 +243,19 @@ body {
     }
 
     /* Alerts - make them darker */
-    .alert-light {
+    .alert.theme-secondary {
         background-color: #222;
         border-color: #333;
         color: #ddd;
     }
 
-    .alert-success {
+    .alert.theme-success {
         background-color: #1a3d1a;
         border-color: #2d5a2d;
         color: #a8e6a8;
     }
 
-    .alert-danger {
+    .alert.theme-danger {
         background-color: #3d1a1a;
         border-color: #5a2d2d;
         color: #e6a8a8;
@@ -349,7 +333,7 @@ body {
         }
     }
 
-    .form-select {
+    select.form-control {
         background-color: #222;
         border-color: #444;
         color: #ddd;
@@ -384,51 +368,51 @@ body {
         border-color: #333;
     }
 
-    /* Modals */
-    .modal-content {
+    /* Dialogs */
+    .dialog {
         background-color: #1a1a1a;
         border-color: #333;
         color: #ddd;
     }
 
-    .modal-header {
+    .dialog-header {
         border-color: #333;
     }
 
-    .modal-footer {
+    .dialog-footer {
         border-color: #333;
     }
 
     /* Badges */
-    .badge.bg-light {
+    .badge.bg-1 {
         background-color: #333 !important;
         color: #ddd;
     }
 
-    .badge.bg-info {
+    .badge.theme-info {
         background-color: #1a3a3a !important;
         color: #a8d8e6;
     }
 
-    .badge.text-dark {
+    .badge.fg-inverse {
         color: #ddd !important;
     }
 
     /* Text utilities */
-    .text-dark {
+    .fg-inverse {
         color: #ddd !important;
     }
 
-    .text-muted {
+    .fg-secondary {
         color: #888 !important;
     }
 
     /* Background utilities */
-    .bg-light {
+    .bg-1 {
         background-color: #222 !important;
     }
 
-    .bg-white {
+    .bg-2 {
         background-color: #1a1a1a !important;
     }
 
@@ -718,13 +702,13 @@ body {
     }
     
     // Fix for date text in light mode - always light text on dark background
-    .small.text-muted {
+    .small.fg-secondary {
         color: #aaa !important;
     }
 }
 
 /* Search page badges gap fix */
-.gap-2 {
+.gap-3 {
     gap: 0.5rem !important;
 }
 
@@ -748,7 +732,7 @@ body {
         color: #ddd;
     }
     
-    /* Bootstrap 5.3 popover arrow styling */
+    /* Bootstrap 6 popover arrow styling */
     &.bs-popover-end .popover-arrow::after {
         border-right-color: #222;
     }
@@ -909,7 +893,7 @@ body {
 }
 
 /* Improved spacing for form groups */
-.row.g-3 > * {
+.row.g-5 > * {
     padding-bottom: 0.5rem;
 }
 
@@ -936,14 +920,14 @@ body {
     }
 
     h1,
-    h2.offset-md-4 {
+    h2.md\:offset-4 {
         margin: 0 0 1.25rem;
         font-size: clamp(1.6rem, 3vw, 2.2rem);
         font-weight: 700;
         line-height: 1.25;
     }
 
-    h2.offset-md-4 {
+    h2.md\:offset-4 {
         margin-left: 0;
     }
 
@@ -993,18 +977,18 @@ body {
         gap: 1rem;
     }
 
-    .upload-image-date-game-row .form-check {
+    .upload-image-date-game-row .form-field {
         display: flex;
         align-items: center;
         gap: 0.35rem;
     }
 
-    .upload-image-date-game-row .form-check-input {
+    .upload-image-date-game-row .check {
         flex: 0 0 auto;
         margin: 0;
     }
 
-    .upload-image-date-game-row .form-check-label {
+    .upload-image-date-game-row .form-field > label {
         margin: 0;
     }
 
@@ -1313,12 +1297,12 @@ body {
     }
 
     .form-text,
-    .text-muted {
+    .fg-secondary {
         color: var(--upload-admin-muted) !important;
     }
 
     .form-control,
-    .form-select {
+    select.form-control {
         min-height: 2.75rem;
         border-color: #626a72;
         background-color: #101214;
@@ -1330,7 +1314,7 @@ body {
         }
     }
 
-    input[type="checkbox"].form-check-input {
+    input[type="checkbox"].check {
         width: 1.2rem;
         height: 1.2rem;
     }
@@ -1382,33 +1366,33 @@ body {
         color: #ffe3e7;
     }
 
-    .badge.bg-warning.text-dark {
+    .badge.bg-warning.fg-inverse {
         border: 1px solid #b58b00;
         background-color: #493900 !important;
         color: #fff3c4 !important;
     }
 
-    .alert-warning {
+    .alert.theme-warning {
         border-color: #8a6d00;
         background-color: #493900;
         color: #fff3c4;
     }
 
-    .alert-success,
-    .bg-success.text-dark {
+    .alert.theme-success,
+    .bg-success.fg-inverse {
         border-color: #2c805c;
         background-color: #174a34 !important;
         color: #d8ffea !important;
     }
 
-    .alert-danger,
-    .bg-danger.text-light {
+    .alert.theme-danger,
+    .bg-danger.fg-inverse {
         border-color: #9b3c4d;
         background-color: #4a2028 !important;
         color: #ffe3e7 !important;
     }
 
-    .alert-info {
+    .alert.theme-info {
         border-color: #2d7c86;
         background-color: #12363d;
         color: #d5f7fa;

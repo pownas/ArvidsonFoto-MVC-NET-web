@@ -15,20 +15,20 @@
         <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]<i class="bi bi-facebook ms-1"></i></li>
     </ol>
 </nav>
-<h2 class="offset-md-4"><i class="bi bi-facebook me-2"></i>@ViewData["Title"]</h2>
+<h2 class="md:offset-4"><i class="bi bi-facebook me-5"></i>@ViewData["Title"]</h2>
 <div class="row">
-    <nav class="nav nav-pills col-12 col-md-4 p-0">
+    <nav class="nav nav-pills col-12 md:col-4 p-0">
         <ul class="p-0 col-11">
             <partial name="_NavUploadAdmin" />
         </ul>
     </nav>
-    <div class="col-12 col-md-8">
+    <div class="col-12 md:col-8">
         @if (Model!.DisplayMessage == "Success" && !string.IsNullOrEmpty(Model.FacebookPostUrl))
         {
-            <div class="alert alert-success bg-success text-dark">
-                <h5><i class="bi bi-check-circle me-2"></i>@L["UploadAdmin.FacebookUpload.ThePostWasPublishedOnFacebook"]</h5>
+            <div class="alert theme-success">
+                <h5><i class="bi bi-check-circle me-5"></i>@L["UploadAdmin.FacebookUpload.ThePostWasPublishedOnFacebook"]</h5>
                 <p class="mb-0">
-                    <a href="@Model.FacebookPostUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <a href="@Model.FacebookPostUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-solid theme-primary">
                         <i class="bi bi-box-arrow-up-right me-1"></i>@L["UploadAdmin.FacebookUpload.ViewPostOnFacebook"]
                     </a>
                 </p>
@@ -36,36 +36,36 @@
         }
         else if (Model.DisplayMessage == "FacebookError")
         {
-            <div class="alert alert-danger bg-danger text-light">
-                <h5><i class="bi bi-exclamation-triangle me-2"></i>@L["UploadAdmin.FacebookUpload.PublishingFailed"]</h5>
+            <div class="alert theme-danger">
+                <h5><i class="bi bi-exclamation-triangle me-5"></i>@L["UploadAdmin.FacebookUpload.PublishingFailed"]</h5>
                 <p class="mb-0">@L["UploadAdmin.FacebookUpload.CommunicationWithFacebookFailedCheckTheTryAgain"]</p>
             </div>
         }
         else if (Model.DisplayMessage == "NotConfigured")
         {
-            <div class="alert alert-warning bg-warning text-dark">
-                <h5><i class="bi bi-exclamation-triangle me-2"></i>@L["UploadAdmin.FacebookUpload.FacebookIsNotConfigured"]</h5>
+            <div class="alert theme-warning">
+                <h5><i class="bi bi-exclamation-triangle me-5"></i>@L["UploadAdmin.FacebookUpload.FacebookIsNotConfigured"]</h5>
                 <p class="mb-0">@L["UploadAdmin.FacebookUpload.FacebookIntegrationIsNotConfiguredContactTheAdministrator"]</p>
             </div>
         }
         else if (Model.DisplayMessage == "NoImagesSelected")
         {
-            <div class="alert alert-warning bg-warning text-dark">
-                <h5><i class="bi bi-exclamation-triangle me-2"></i>@L["UploadAdmin.FacebookUpload.NoImagesSelected"]</h5>
+            <div class="alert theme-warning">
+                <h5><i class="bi bi-exclamation-triangle me-5"></i>@L["UploadAdmin.FacebookUpload.NoImagesSelected"]</h5>
                 <p class="mb-0">@L["UploadAdmin.FacebookUpload.YouMustSelectAtLeastOneToShare"]</p>
             </div>
         }
         else if (Model.DisplayMessage == "ValidationError")
         {
-            <div class="alert alert-warning bg-warning text-dark">
-                <h5><i class="bi bi-exclamation-triangle me-2"></i>@L["UploadAdmin.FacebookUpload.ValidationError"]</h5>
+            <div class="alert theme-warning">
+                <h5><i class="bi bi-exclamation-triangle me-5"></i>@L["UploadAdmin.FacebookUpload.ValidationError"]</h5>
                 <p class="mb-0">@L["UploadAdmin.FacebookUpload.CheckThatAllRequiredFieldsAreInCorrectly"]</p>
             </div>
         }
         else if (Model.DisplayMessage == "Error")
         {
-            <div class="alert alert-danger bg-danger text-light">
-                <h5><i class="bi bi-exclamation-triangle me-2"></i>@L["UploadAdmin.FacebookUpload.AnErrorOccurred"]</h5>
+            <div class="alert theme-danger">
+                <h5><i class="bi bi-exclamation-triangle me-5"></i>@L["UploadAdmin.FacebookUpload.AnErrorOccurred"]</h5>
                 <p class="mb-0">@L["UploadAdmin.FacebookUpload.AnUnexpectedErrorOccurredTryAgainLater"]</p>
             </div>
         }
@@ -75,27 +75,27 @@
         <form method="post" asp-action="CreateFacebookPost" asp-controller="UploadAdmin" id="facebookUploadForm">
             @Html.AntiForgeryToken()
             
-            <div class="mb-3">
-                <label for="message" class="form-label">@L["UploadAdmin.FacebookUpload.PostMessage"] <span class="text-danger">*</span></label>
+            <div class="mb-12">
+                <label for="message" class="form-label">@L["UploadAdmin.FacebookUpload.PostMessage"] <span class="fg-danger">*</span></label>
                 <textarea class="form-control" id="message" name="Message" rows="4" maxlength="5000" required 
                           placeholder="@L["UploadAdmin.FacebookUpload.WriteAMessageToAccompanyTheOnFacebook"]"></textarea>
                 <div class="form-text">@L["UploadAdmin.FacebookUpload.Maximum5000Characters"]</div>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">@L["UploadAdmin.FacebookUpload.SelectImages110"] <span class="text-danger">*</span></label>
-                <div id="selectedCount" class="badge bg-secondary mb-2">@L["UploadAdmin.FacebookUpload.Number0Selected"]</div>
-                <p class="text-muted small">@L["UploadAdmin.FacebookUpload.ClickImagesToSelectOrDeselect10Images"]</p>
+            <div class="mb-12">
+                <label class="form-label">@L["UploadAdmin.FacebookUpload.SelectImages110"] <span class="fg-danger">*</span></label>
+                <div id="selectedCount" class="badge theme-secondary mb-5">@L["UploadAdmin.FacebookUpload.Number0Selected"]</div>
+                <p class="fg-secondary small">@L["UploadAdmin.FacebookUpload.ClickImagesToSelectOrDeselect10Images"]</p>
             </div>
 
-            <div class="row g-2 mb-3">
-                <div class="col-12 col-md-7">
+            <div class="row g-5 mb-12">
+                <div class="col-12 md:col-7">
                     <label for="facebook-image-search" class="form-label">@L["UploadAdmin.FacebookUpload.SearchImages"]</label>
                     <input id="facebook-image-search" type="search" class="form-control" />
                 </div>
-                <div class="col-12 col-md-5">
+                <div class="col-12 md:col-5">
                     <label for="facebook-category-filter" class="form-label">@L["UploadAdmin.FacebookUpload.FilterCategory"]</label>
-                    <select id="facebook-category-filter" class="form-select">
+                    <select id="facebook-category-filter" class="form-control">
                         <option value="">@L["UploadAdmin.Images.AllCategories"]</option>
                         @foreach (var categoryName in Model.RecentImages.Select(image => image.ImageArtNamn).Where(name => !string.IsNullOrWhiteSpace(name)).Distinct().OrderBy(name => name))
                         {
@@ -108,18 +108,18 @@
                 @foreach (var image in Model.RecentImages)
                 {
                     string imgThumbSrc = image.ImageUrlFullSrc + ".thumb.jpg";
-                    <div class="col-6 col-md-4 col-lg-3 mb-3">
+                    <div class="col-6 md:col-4 lg:col-3 mb-12">
                         <div class="card h-100 image-selection-card" data-image-id="@image.ImageId" data-image-name="@image.ImageUrl" data-category-name="@image.ImageArtNamn">
                             <img src="@imgThumbSrc" class="card-img-top" alt="@image.ImageArtNamn" 
                                  style="cursor: pointer; object-fit: cover; height: 200px;">
-                            <div class="card-body p-2">
+                            <div class="card-body p-5">
                                 <p class="card-text small mb-1"><strong>@image.ImageArtNamn</strong></p>
                                 <p class="card-text small mb-1">@image.ImageDate.ToString("yyyy-MM-dd")</p>
-                                <div class="form-check">
-                                    <input class="form-check-input image-checkbox" type="checkbox" 
+                                <div class="form-field">
+                                    <input class="check image-checkbox" type="checkbox"
                                            name="SelectedImageIds" value="@image.ImageId" 
                                            id="img-@image.ImageId">
-                                    <label class="form-check-label small" for="img-@image.ImageId">
+                                    <label class="small" for="img-@image.ImageId">
                                         @L["UploadAdmin.FacebookUpload.Select"]
                                     </label>
                                 </div>
@@ -128,14 +128,14 @@
                     </div>
                 }
             </div>
-            <p id="facebook-no-results" class="alert alert-info" role="status" hidden>@L["UploadAdmin.FacebookUpload.NoImagesMatch"]</p>
+            <p id="facebook-no-results" class="alert theme-info" role="status" hidden>@L["UploadAdmin.FacebookUpload.NoImagesMatch"]</p>
 
-            <div class="mt-4 mb-4">
-                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
-                    <i class="bi bi-facebook me-2"></i>@L["UploadAdmin.FacebookUpload.PublishOnFacebook"]
+            <div class="mt-7 mb-7">
+                <button type="submit" class="btn btn-solid theme-primary btn-lg" id="submitBtn">
+                    <i class="bi bi-facebook me-5"></i>@L["UploadAdmin.FacebookUpload.PublishOnFacebook"]
                 </button>
-                <a href="/uploadadmin" class="btn btn-secondary btn-lg">
-                    <i class="bi bi-x-circle me-2"></i>@L["UploadAdmin.FacebookUpload.Cancel"]
+                <a href="/uploadadmin" class="btn btn-solid theme-secondary btn-lg">
+                    <i class="bi bi-x-circle me-5"></i>@L["UploadAdmin.FacebookUpload.Cancel"]
                 </a>
             </div>
         </form>
@@ -173,16 +173,16 @@
                 selectedCountBadge.textContent = @(Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Admin.SelectedCount"].Value))).replace('{0}', checkedCount);
                 
                 if (checkedCount === 0) {
-                    selectedCountBadge.classList.remove('bg-primary', 'bg-success');
-                    selectedCountBadge.classList.add('bg-secondary');
+                    selectedCountBadge.classList.remove('theme-primary', 'theme-success');
+                    selectedCountBadge.classList.add('theme-secondary');
                     submitBtn.disabled = true;
                 } else if (checkedCount > maxImages) {
-                    selectedCountBadge.classList.remove('bg-primary', 'bg-success', 'bg-secondary');
-                    selectedCountBadge.classList.add('bg-danger');
+                    selectedCountBadge.classList.remove('theme-primary', 'theme-success', 'theme-secondary');
+                    selectedCountBadge.classList.add('theme-danger');
                     submitBtn.disabled = true;
                 } else {
-                    selectedCountBadge.classList.remove('bg-secondary', 'bg-danger');
-                    selectedCountBadge.classList.add('bg-primary');
+                    selectedCountBadge.classList.remove('theme-secondary', 'theme-danger');
+                    selectedCountBadge.classList.add('theme-primary');
                     submitBtn.disabled = false;
                 }
 
@@ -262,7 +262,7 @@
                 
                 // Disable submit button to prevent double submission
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>' + @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Admin.Publishing"].Value));
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-5" role="status" aria-hidden="true"></span>' + @Html.Raw(System.Text.Json.JsonSerializer.Serialize(L["Admin.Publishing"].Value));
             });
         })();
     </script>

@@ -2,11 +2,11 @@
 @model UploadImageInputDto
 <form method="post" asp-controller="UploadAdmin" asp-action="@(nameof(UploadAdminController.CreateImageLink))" class="upload-admin-form">
     @Html.AntiForgeryToken()
-    <div id="validationSummary" asp-validation-summary="All" class="text-danger"></div>
+    <div id="validationSummary" asp-validation-summary="All" class="fg-danger"></div>
     <input asp-for="ImageHuvudfamilj" hidden />
     <input asp-for="ImageFamilj" hidden />
     <input asp-for="ImageArt" hidden />
-    <div class="form-group mb-2">
+    <div class="form-group mb-5">
         <label asp-for="ImageUrl" class="control-label"></label>
         <div>
             <input asp-for="ImageUrl" placeholder="@L["UploadAdmin.EditImageInputForm.FileNameWITHOUTJpgEGTA11234"]" class="form-control" />
@@ -14,44 +14,44 @@
         </div>
     </div>
     <div class="upload-image-date-game-row">
-        <div class="form-group mb-2">
+        <div class="form-group mb-5">
             <label asp-for="ImageDate" class="control-label"></label>
             <div>
                 <input asp-for="ImageDate" value="@DateTime.Now.ToString("yyyy-MM-dd")" type="date" placeholder="@L["UploadAdmin.EditImageInputForm.YYYYMMDD"]" class="form-control" />
                 <span asp-validation-for="ImageDate"></span>
             </div>
         </div>
-        <div class="form-check mb-2">
-            <input asp-for="IsGameSelectable" class="form-check-input" />
-            <label asp-for="IsGameSelectable" class="form-check-label">@L["UploadAdmin.GameSelectable"]</label>
+        <div class="form-field mb-5">
+            <input asp-for="IsGameSelectable" class="check" />
+            <label asp-for="IsGameSelectable" class="">@L["UploadAdmin.GameSelectable"]</label>
         </div>
     </div>
-    <div class="form-group mb-2">
+    <div class="form-group mb-5">
         <label asp-for="ImageDescription" class="control-label"></label>
         <div>
             <input asp-for="ImageDescription" placeholder="" class="form-control" />
             <span asp-validation-for="ImageDescription"></span>
         </div>
     </div>
-    <div class="form-group mb-2">
+    <div class="form-group mb-5">
         <label asp-for="ImageDescriptionEn" class="control-label"></label>
         <input asp-for="ImageDescriptionEn" class="form-control" />
         <span asp-validation-for="ImageDescriptionEn"></span>
     </div>
-    <div class="mb-3" id="image-reference-verification" data-preview-base="@ViewData["ImagePreviewBaseUrl"]">
-        <button id="preview-image-reference" type="button" class="btn btn-outline-primary">@L["UploadAdmin.NyBild.PreviewReference"]</button>
-        <figure class="mt-2 mb-0">
+    <div class="mb-12" id="image-reference-verification" data-preview-base="@ViewData["ImagePreviewBaseUrl"]">
+        <button id="preview-image-reference" type="button" class="btn btn-outline theme-primary">@L["UploadAdmin.NyBild.PreviewReference"]</button>
+        <figure class="mt-5 mb-0">
             <img id="image-reference-preview" class="img-fluid rounded" alt="@L["UploadAdmin.NyBild.PreviewAlt"]" hidden />
             <figcaption id="image-reference-status" class="form-text" role="status">@L["UploadAdmin.NyBild.PreviewInstructions"]</figcaption>
         </figure>
-        <div class="form-check mt-2">
-            <input id="confirm-image-reference" type="checkbox" class="form-check-input" />
-            <label for="confirm-image-reference" class="form-check-label">@L["UploadAdmin.NyBild.ConfirmReference"]</label>
+        <div class="form-field mt-5">
+            <input id="confirm-image-reference" type="checkbox" class="check" />
+            <label for="confirm-image-reference" class="">@L["UploadAdmin.NyBild.ConfirmReference"]</label>
         </div>
     </div>
     <div class="form-group">
         <div class="upload-image-link-submit">
-            <button id="SubmitButton" type="submit" class="btn btn-light btn-outline-primary text-dark" disabled><i class="bi bi-link-45deg"></i> @L["UploadAdmin.NyBild.SaveVerifiedReference"]</button>
+            <button id="SubmitButton" type="submit" class="btn btn-outline theme-primary" disabled><i class="bi bi-link-45deg"></i> @L["UploadAdmin.NyBild.SaveVerifiedReference"]</button>
         </div>
     </div>
 </form>
