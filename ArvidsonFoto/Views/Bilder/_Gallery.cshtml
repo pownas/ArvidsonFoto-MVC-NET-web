@@ -59,7 +59,7 @@
 }
 else
 {
-  <div id="gallery" class="row"
+  <div id="gallery" class="row photo-gallery-grid"
        data-current-page="@Model.CurrentPage"
        data-total-pages="@Model.TotalPages"
        data-page-size="@Model.PageSize"
@@ -105,7 +105,7 @@ else
 
       if (Model.SelectedCategory is not null && Model.SelectedCategory.UrlCategoryPathSv is not null && Model.SelectedCategory.UrlCategoryPathSv.Equals("/sok", StringComparison.OrdinalIgnoreCase))
       {
-        <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-5 lg:p-0">
+        <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-5 sm:p-2 lg:p-0">
           <a href="@imgHref" rel="nofollow" class="rounded btn btn-solid theme-secondary thumb-a-class" title="@G["Gallery.Image.ViewAllOf", imgTitle]@imgDesc">
             <img src="@imgThumbSrc" alt="@imgTitle@imgDesc" class="figure-img img-fluid rounded @imgCharWidth" width="140" height="140" title="@G["Gallery.Image.ViewAllOf", imgTitle]@imgDesc">
             <figcaption class="figure-caption d-block text-truncate @figcaptionCharWidth">@imgTitle</figcaption>
@@ -114,7 +114,7 @@ else
       }
       else
       {
-        <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-5 lg:p-0">
+        <figure id="ImgId-@img.ImageId" class="figure @rowSizeClass p-5 sm:p-2 lg:p-0">
           <a href="@imgSrc" rel="nofollow" class="glightbox rounded btn btn-solid theme-secondary thumb-a-class" data-gallery="gallery1" data-glightbox="title: @imgTitle; description: .@customDesc" title="@imgTitle@imgDesc
 @G["Gallery.Image.Enlarge"]">
             <img src="@imgThumbSrc" alt="@imgTitle@imgDesc" class="figure-img img-fluid rounded @imgCharWidth" width="140" height="140" title="@imgTitle@imgDesc
