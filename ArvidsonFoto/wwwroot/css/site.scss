@@ -1402,7 +1402,9 @@ body {
     .nav-pills .nav-link {
         display: flex;
         align-items: center;
+        justify-content: flex-start;
         gap: 0.55rem;
+        width: 100%;
         min-height: 2.75rem;
         margin-bottom: 0.25rem;
         padding: 0.65rem 0.8rem;
@@ -1432,6 +1434,7 @@ body {
     }
 
     .admin-nav-heading {
+        display: block;
         margin: 0.65rem 0 0.25rem;
         padding: 0.5rem 0.8rem;
         border-left: 3px solid #45c5d0;
@@ -1710,6 +1713,12 @@ body {
         border-color: var(--upload-admin-border);
     }
 
+    .admin-log-calendar {
+        width: 23rem;
+        min-width: 0;
+        table-layout: fixed;
+    }
+
     .upload-admin-chart {
         position: relative;
         min-height: 19rem;
@@ -1776,6 +1785,247 @@ body {
     }
 }
 
+[data-bs-theme="light"] .upload-admin-page {
+    --upload-admin-panel: #f8f9fa;
+    --upload-admin-border: #868e96;
+    --upload-admin-muted: #495057;
+    --upload-admin-focus: #004080;
+    color: #212529;
+
+    .nav-pills .nav-link {
+        color: #004080;
+        text-align: left;
+
+        &:hover,
+        &:focus-visible {
+            border-color: #6c757d;
+            background-color: #e9ecef;
+            color: #212529;
+        }
+
+        &.active {
+            border-color: #004080;
+            background-color: #0056b3;
+            color: #fff;
+        }
+    }
+
+    .admin-nav-heading {
+        border-left-color: #0056b3;
+        background-color: #e9ecef;
+        color: #212529;
+    }
+
+    .card,
+    .upload-admin-form,
+    .upload-review-summary,
+    .upload-review-record {
+        border-color: var(--upload-admin-border);
+        background-color: var(--upload-admin-panel);
+        color: #212529;
+    }
+
+    .card-header,
+    .card-footer {
+        border-color: var(--upload-admin-border);
+        background-color: #e9ecef;
+        color: #212529;
+    }
+
+    .upload-review-summary,
+    .upload-review-record {
+        border-left-color: #0056b3;
+    }
+
+    .upload-review-record {
+        background-color: #fff;
+    }
+
+    .upload-review-record__name {
+        color: #004080;
+    }
+
+    .category-tree__item {
+        background-color: var(--upload-admin-panel);
+        color: #212529;
+
+        &.is-selected {
+            border-color: #0056b3;
+            border-left-color: var(--category-accent, #004080);
+            background-color: #dbe8f5;
+        }
+    }
+
+    .category-tree__item--level-0 { --category-accent: #004080; }
+    .category-tree__item--level-1 { --category-accent: #006064; }
+    .category-tree__item--level-2 { --category-accent: #59359a; }
+    .category-tree__item--level-3 { --category-accent: #8a2458; }
+
+    .category-tree__game-status--enabled {
+        border-color: #198754;
+        background-color: #d1e7dd;
+        color: #0f5132;
+    }
+
+    .category-tree__game-status--disabled {
+        border-color: #b02a37;
+        background-color: #f8d7da;
+        color: #842029;
+    }
+
+    .category-tree__edit {
+        color: #004080;
+
+        &:hover,
+        &:focus-visible {
+            border-color: #004080;
+            background-color: #0056b3;
+            color: #fff;
+        }
+    }
+
+    .upload-category-choice {
+        border-color: #6c757d;
+        background-color: #fff;
+        color: #004080;
+
+        &:hover,
+        &:focus-visible {
+            border-color: #495057;
+            background-color: #e9ecef;
+            color: #212529;
+        }
+
+        &:focus-visible {
+            outline: 3px solid #004080;
+            outline-offset: 2px;
+        }
+    }
+
+    .upload-category-preview {
+        background-color: #fff;
+    }
+
+    .form-label,
+    label {
+        color: #212529;
+    }
+
+    .form-text,
+    .fg-secondary {
+        color: #495057 !important;
+    }
+
+    .form-control,
+    select.form-control {
+        color-scheme: light;
+        border-color: #6c757d;
+        background-color: #fff;
+        color: #212529;
+
+        &:focus {
+            border-color: #004080;
+            background-color: #fff;
+            color: #212529;
+            box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25);
+        }
+
+        &::placeholder {
+            color: #495057;
+            opacity: 1;
+        }
+    }
+
+    .invalid-feedback {
+        color: #b02a37;
+    }
+
+    .table {
+        --bs-table-color: #212529;
+        --bs-table-bg: #f8f9fa;
+        --bs-table-border-color: #adb5bd;
+        --bs-table-striped-bg: #e9ecef;
+        --bs-table-striped-color: #212529;
+        color: #212529;
+    }
+
+    .table-responsive {
+        border-color: var(--upload-admin-border);
+    }
+
+    .admin-log-calendar-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .dialog {
+        border-color: var(--upload-admin-border);
+        background-color: #fff;
+        color: #212529;
+    }
+
+    .dialog-header,
+    .dialog-footer {
+        border-color: var(--upload-admin-border);
+    }
+
+    .admin-log-entry {
+        border: 1px solid var(--upload-admin-border);
+        background-color: #e9ecef;
+        color: #212529;
+    }
+
+    .admin-log-entry--info {
+        border-left-color: #0b5ed7;
+        background-color: #cff4fc;
+        color: #055160;
+    }
+
+    .admin-log-entry--warning {
+        border-left-color: #997404;
+        background-color: #fff3cd;
+        color: #664d03;
+    }
+
+    .admin-log-entry--error {
+        border-left-color: #b02a37;
+        background-color: #f8d7da;
+        color: #842029;
+    }
+
+    .badge.bg-warning.fg-inverse,
+    .alert.theme-warning {
+        border-color: #997404;
+        background-color: #fff3cd !important;
+        color: #664d03 !important;
+    }
+
+    .alert.theme-success,
+    .bg-success.fg-inverse {
+        border-color: #198754;
+        background-color: #d1e7dd !important;
+        color: #0f5132 !important;
+    }
+
+    .alert.theme-danger,
+    .bg-danger.fg-inverse {
+        border-color: #b02a37;
+        background-color: #f8d7da !important;
+        color: #842029 !important;
+    }
+
+    .alert.theme-info,
+    .badge.theme-info {
+        border-color: #0b5ed7;
+        background-color: #cff4fc !important;
+        color: #055160 !important;
+    }
+
+    .fg-inverse {
+        color: #212529 !important;
+    }
+}
+
 @media (max-width: 767.98px) {
     .upload-admin-page {
         .upload-image-category-summary {
@@ -1794,6 +2044,10 @@ body {
 
         .table {
             min-width: 34rem;
+        }
+
+        .admin-log-calendar {
+            min-width: 0;
         }
 
         .btn {
