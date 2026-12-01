@@ -969,9 +969,6 @@
   <data name="UploadAdmin.NyBild.PreviewAlt" xml:space="preserve">
     <value>Preview of the image file</value>
   </data>
-  <data name="UploadAdmin.NyBild.ConfirmReference" xml:space="preserve">
-    <value>I have checked that the preview shows the correct image.</value>
-  </data>
   <data name="UploadAdmin.NyBild.SaveVerifiedReference" xml:space="preserve">
     <value>Save verified image reference</value>
   </data>
