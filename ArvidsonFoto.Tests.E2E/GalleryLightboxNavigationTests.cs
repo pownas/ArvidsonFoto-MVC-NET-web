@@ -142,7 +142,8 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.SetViewportSizeAsync(390, 844);
         Assert.Equal(3, await galleryFigures.EvaluateAllAsync<int>(firstRowColumnCount));
         Assert.True(await page.Locator("#gallery .thumb-a-class img").EvaluateAllAsync<bool>(ThumbnailsFitCardsScript));
-        Assert.Equal("14px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
+        Assert.Equal("5.25px", await firstFigure.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
+        Assert.True(await firstImage.EvaluateAsync<double>("element => element.getBoundingClientRect().width") >= 80);
         Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingLeft"));
         Assert.Equal("7px", await firstLink.EvaluateAsync<string>("element => getComputedStyle(element).paddingTop"));
         Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
