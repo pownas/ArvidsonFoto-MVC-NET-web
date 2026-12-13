@@ -67,6 +67,64 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
     private static Task<double> GetContrastRatioAsync(IPage page, string foregroundSelector, string backgroundSelector) =>
         page.EvaluateAsync<double>(ContrastRatioScript, new { foregroundSelector, backgroundSelector });
 
+    [Theory]
+    [InlineData("sv-SE")]
+    [InlineData("en-US")]
+    public async Task Navigation_UsesTwoRowsOnFoldablesAndPortraitTablets(string culture)
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.RouteAsync("https://arvidsonfoto.se/**", route => route.AbortAsync());
+        await page.SetViewportSizeAsync(768, 1024);
+        await page.GotoAsync($"{app.BaseUrl}/?culture={culture}");
+
+        foreach (var width in new[] { 768, 820, 1024, 1199 })
+        {
+            await page.SetViewportSizeAsync(width, 1024);
+            Assert.True(await page.EvaluateAsync<bool>("""
+                () => {
+                    const brand = document.querySelector('.nav-brand').getBoundingClientRect();
+                    const links = [...document.querySelectorAll('#main-menu > li > a')];
+                    const items = links.map(link => link.getBoundingClientRect());
+                    const top = items.slice(-2);
+                    const categories = items.slice(0, -2);
+                    return categories.length > 1
+                        && top.every(rect => Math.abs(rect.top - brand.top) < 1 && rect.left >= brand.right && rect.right <= innerWidth)
+                        && categories.every(rect => Math.abs(rect.top - brand.bottom) < 1 && rect.left >= 0 && rect.right <= innerWidth)
+                        && document.documentElement.scrollWidth <= innerWidth;
+                }
+                """), $"Navigation should fit in two rows at {width}px ({culture}).");
+        }
+
+        await page.SetViewportSizeAsync(768, 1024);
+        Assert.True(await page.EvaluateAsync<bool>("""
+            () => {
+                const admin = document.querySelector('#main-menu > li:first-child');
+                const link = document.createElement('a');
+                link.textContent = 'Administration';
+                admin.append(link);
+                const brand = document.querySelector('.nav-brand').getBoundingClientRect();
+                const adminRect = link.getBoundingClientRect();
+                const categories = [...document.querySelectorAll('#main-menu > li:not(:first-child):not(:nth-last-child(-n+2)) > a')];
+                const fits = Math.abs(adminRect.top - brand.top) < 1
+                    && adminRect.left >= brand.right
+                    && categories.every(item => Math.abs(item.getBoundingClientRect().top - brand.bottom) < 1);
+                link.remove();
+                return fits;
+            }
+            """));
+        var latest = page.Locator("#main-menu > li").Nth(1);
+        await latest.Locator(".sub-arrow").First.ClickAsync();
+        await latest.Locator("ul").First.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+
+        await page.SetViewportSizeAsync(767, 1024);
+        Assert.False(await page.Locator("#main-menu").IsVisibleAsync());
+        await page.Locator(".main-menu-btn").ClickAsync();
+        await page.Locator("#main-menu").WaitForAsync(new() { State = WaitForSelectorState.Visible });
+
+        await page.SetViewportSizeAsync(1200, 900);
+        Assert.Equal("block", await page.Locator("#main-menu").EvaluateAsync<string>("element => getComputedStyle(element).display"));
+    }
+
     [Fact]
     public async Task Dagrovfaglar_TooltipHoverUsesPageContextAndDoesNotRedirect()
     {
