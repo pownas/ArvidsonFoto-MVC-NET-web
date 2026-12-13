@@ -74,10 +74,10 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
     {
         var page = await _browser!.NewPageAsync();
         await page.RouteAsync("https://arvidsonfoto.se/**", route => route.AbortAsync());
-        await page.SetViewportSizeAsync(768, 1024);
+        await page.SetViewportSizeAsync(540, 1024);
         await page.GotoAsync($"{app.BaseUrl}/?culture={culture}");
 
-        foreach (var width in new[] { 768, 820, 1024, 1199 })
+        foreach (var width in new[] { 540, 600, 767, 768, 820, 1024, 1199 })
         {
             await page.SetViewportSizeAsync(width, 1024);
             Assert.True(await page.EvaluateAsync<bool>("""
@@ -95,7 +95,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
                 """), $"Navigation should fit in two rows at {width}px ({culture}).");
         }
 
-        await page.SetViewportSizeAsync(768, 1024);
+        await page.SetViewportSizeAsync(540, 1024);
         Assert.True(await page.EvaluateAsync<bool>("""
             () => {
                 const admin = document.querySelector('#main-menu > li:first-child');
@@ -116,13 +116,37 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await latest.Locator(".sub-arrow").First.ClickAsync();
         await latest.Locator("ul").First.WaitForAsync(new() { State = WaitForSelectorState.Visible });
 
-        await page.SetViewportSizeAsync(767, 1024);
+        await page.SetViewportSizeAsync(539, 1024);
         Assert.False(await page.Locator("#main-menu").IsVisibleAsync());
         await page.Locator(".main-menu-btn").ClickAsync();
         await page.Locator("#main-menu").WaitForAsync(new() { State = WaitForSelectorState.Visible });
 
         await page.SetViewportSizeAsync(1200, 900);
         Assert.Equal("block", await page.Locator("#main-menu").EvaluateAsync<string>("element => getComputedStyle(element).display"));
+    }
+
+    [Theory]
+    [InlineData(390)]
+    [InlineData(539)]
+    [InlineData(540)]
+    [InlineData(767)]
+    public async Task Navigation_TouchCanOpenSubmenusAcrossBreakpoint(int width)
+    {
+        await using var context = await _browser!.NewContextAsync(new() { HasTouch = true, ViewportSize = new() { Width = width, Height = 900 } });
+        var page = await context.NewPageAsync();
+        await page.RouteAsync("https://arvidsonfoto.se/**", route => route.AbortAsync());
+        await page.GotoAsync($"{app.BaseUrl}/?culture=sv-SE");
+        if (width < 540)
+        {
+            await page.Locator(".main-menu-btn").TapAsync();
+            await page.Locator("#main-menu").WaitForAsync(new() { State = WaitForSelectorState.Visible });
+        }
+
+        var latest = page.Locator("#main-menu > li").Nth(1);
+        await latest.Locator(".sub-arrow").First.TapAsync();
+        await latest.Locator("ul").First.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+        await latest.Locator("ul a").First.TapAsync();
+        await page.WaitForURLAsync("**/senast/fotograferad");
     }
 
     [Fact]

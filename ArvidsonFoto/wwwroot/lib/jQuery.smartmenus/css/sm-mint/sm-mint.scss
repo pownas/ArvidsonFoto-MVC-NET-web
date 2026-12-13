@@ -1,4 +1,53 @@
 @import '_mixins.scss';
 
+$sm-mint__desktop-vp: 540px;
+$sm-mint__collapsible-toggle-bg: rgba(128, 128, 128, 0.2);
+$sm-mint__desktop-item-hover-bg: #333;
+$sm-mint__desktop-item-highlighted-bg: #ddd;
+$sm-mint__desktop-arrow-highlighted-color: #333;
+$sm-mint__desktop-sub-bg: #ccc;
+$sm-mint__desktop-sub-item-hover-bg: #333;
+$sm-mint__desktop-sub-item-disabled-color: #ccc;
+
 // the variables + the CSS
 @import '_sm-mint-theme.scss';
+
+.sm-mint {
+    border-top-color: #222;
+    border-bottom-color: #222;
+}
+
+@media (min-width: 540px) {
+    .sm-mint:not(.sm-rtl):not(.sm-vertical) > li > a .sub-arrow {
+        border-top-color: rgba(42, 67, 17, 0.6);
+    }
+
+    .sm-mint:not(.sm-rtl):not(.sm-vertical) > li > a.highlighted .sub-arrow,
+    .sm-mint:not(.sm-rtl):not(.sm-vertical) > li > a.disabled .sub-arrow {
+        border-top-color: #333;
+    }
+
+    .sm-mint:not(.sm-rtl) ul a .sub-arrow {
+        border-left-color: #888;
+    }
+
+    .sm-mint:not(.sm-rtl) ul a:hover .sub-arrow,
+    .sm-mint:not(.sm-rtl) ul a:focus .sub-arrow,
+    .sm-mint:not(.sm-rtl) ul a:active .sub-arrow,
+    .sm-mint:not(.sm-rtl) ul a.highlighted .sub-arrow {
+        border-left-color: #fff;
+    }
+
+    .sm-mint .scroll-up,
+    .sm-mint .scroll-down {
+        background: #ddd;
+    }
+
+    .sm-mint .scroll-up-arrow {
+        border-bottom-color: #888;
+    }
+
+    .sm-mint .scroll-down-arrow {
+        border-top-color: #888;
+    }
+}

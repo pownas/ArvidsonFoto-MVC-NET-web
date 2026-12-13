@@ -1,6 +1,6 @@
 .sm-mint {
-  border-top: 2px solid #222;
-  border-bottom: 2px solid #222;
+  border-top: 2px solid #8db863;
+  border-bottom: 2px solid #8db863;
   background: #fff;
 }
 .sm-mint a, .sm-mint a:hover, .sm-mint a:focus, .sm-mint a:active {
@@ -32,14 +32,14 @@
   font: bold 14px/34px monospace !important;
   text-align: center;
   text-shadow: none;
-  background: rgb(128, 128, 128, 0.2);
+  background: rgba(128, 128, 128, 0.2);
   border-radius: 4px;
 }
 .sm-mint a .sub-arrow::before {
-  content: '+';
+  content: "+";
 }
 .sm-mint a.highlighted .sub-arrow::before {
-  content: '-';
+  content: "-";
 }
 .sm-mint li {
   border-top: 1px solid rgba(141, 184, 99, 0.2);
@@ -79,7 +79,7 @@
   border-left: 40px solid transparent;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 540px) {
   /* Switch to desktop layout
   -----------------------------------------------
      These transform the menu tree from
@@ -90,31 +90,24 @@
     position: absolute;
     width: 12em;
   }
-
   .sm-mint li {
     float: left;
   }
-
   .sm-mint.sm-rtl li {
     float: right;
   }
-
   .sm-mint ul li, .sm-mint.sm-rtl ul li, .sm-mint.sm-vertical li {
     float: none;
   }
-
   .sm-mint a {
     white-space: nowrap;
   }
-
   .sm-mint ul a, .sm-mint.sm-vertical a {
     white-space: normal;
   }
-
   .sm-mint .sm-nowrap > li > a, .sm-mint .sm-nowrap > li > :not(ul) a {
     white-space: nowrap;
   }
-
   /* ...end */
   .sm-mint {
     border-top: 0;
@@ -150,7 +143,7 @@
     height: 0;
     border-width: 6px 4.02px 0 4.02px;
     border-style: solid dashed dashed dashed;
-    border-color: rgba(42, 67, 17, 0.60) transparent transparent transparent;
+    border-color: #8db863 transparent transparent transparent;
     background: transparent;
     border-radius: 0;
   }
@@ -161,7 +154,7 @@
     border-color: #333 transparent transparent transparent;
   }
   .sm-mint a.disabled .sub-arrow {
-    border-color: #333 transparent transparent transparent;
+    border-color: #8db863 transparent transparent transparent;
   }
   .sm-mint a .sub-arrow::before {
     display: none;
@@ -172,7 +165,7 @@
   .sm-mint ul {
     border: 0;
     padding: 8px 0;
-    background: #cccccc;
+    background: #ccc;
     border-radius: 0 4px 4px 4px;
     box-shadow: 0 4px 3px rgba(0, 0, 0, 0.25);
   }
@@ -186,13 +179,13 @@
     border-radius: 0;
   }
   .sm-mint ul a:hover, .sm-mint ul a:focus, .sm-mint ul a:active, .sm-mint ul a.highlighted {
-    background: #333333;
+    background: #333;
     color: #fff;
     box-shadow: none;
   }
   .sm-mint ul a.disabled {
     background: transparent;
-    color: #cccccc;
+    color: #ccc;
   }
   .sm-mint ul a.has-submenu {
     padding-right: 20px;
@@ -202,13 +195,13 @@
     margin-top: -4.02px;
     border-width: 4.02px 0 4.02px 6px;
     border-style: dashed dashed dashed solid;
-    border-color: transparent transparent transparent #888888;
+    border-color: transparent transparent transparent #8db863;
   }
   .sm-mint ul a:hover .sub-arrow, .sm-mint ul a:focus .sub-arrow, .sm-mint ul a:active .sub-arrow, .sm-mint ul a.highlighted .sub-arrow {
     border-color: transparent transparent transparent #fff;
   }
   .sm-mint ul a.disabled .sub-arrow {
-    border-color: transparent transparent transparent #888888;
+    border-color: transparent transparent transparent #8db863;
   }
   .sm-mint .scroll-up,
   .sm-mint .scroll-down {
@@ -216,7 +209,7 @@
     display: none;
     visibility: hidden;
     overflow: hidden;
-    background: #ddd;
+    background: #ccc;
     height: 20px;
   }
   .sm-mint .scroll-up-arrow,
@@ -230,12 +223,12 @@
     overflow: hidden;
     border-width: 0 6px 8px 6px;
     border-style: dashed dashed solid dashed;
-    border-color: transparent transparent #888 transparent;
+    border-color: transparent transparent #8db863 transparent;
   }
   .sm-mint .scroll-down-arrow {
     border-width: 8px 6px 0 6px;
     border-style: solid dashed dashed dashed;
-    border-color: #888 transparent transparent transparent;
+    border-color: #8db863 transparent transparent transparent;
   }
   .sm-mint.sm-rtl a.has-submenu {
     padding-right: 20px;
@@ -299,7 +292,7 @@
     border-radius: 4px 0 0 4px;
   }
   .sm-mint.sm-vertical a:hover, .sm-mint.sm-vertical a:focus, .sm-mint.sm-vertical a:active, .sm-mint.sm-vertical a.highlighted {
-    background: #8db863;
+    background: #333;
     color: #fff;
     box-shadow: none;
   }
@@ -325,6 +318,39 @@
   }
   .sm-mint.sm-vertical ul a {
     padding: 10px 20px;
+  }
+}
+.sm-mint {
+  border-top-color: #222;
+  border-bottom-color: #222;
+}
+
+@media (min-width: 540px) {
+  .sm-mint:not(.sm-rtl):not(.sm-vertical) > li > a .sub-arrow {
+    border-top-color: rgba(42, 67, 17, 0.6);
+  }
+  .sm-mint:not(.sm-rtl):not(.sm-vertical) > li > a.highlighted .sub-arrow,
+  .sm-mint:not(.sm-rtl):not(.sm-vertical) > li > a.disabled .sub-arrow {
+    border-top-color: #333;
+  }
+  .sm-mint:not(.sm-rtl) ul a .sub-arrow {
+    border-left-color: #888;
+  }
+  .sm-mint:not(.sm-rtl) ul a:hover .sub-arrow,
+  .sm-mint:not(.sm-rtl) ul a:focus .sub-arrow,
+  .sm-mint:not(.sm-rtl) ul a:active .sub-arrow,
+  .sm-mint:not(.sm-rtl) ul a.highlighted .sub-arrow {
+    border-left-color: #fff;
+  }
+  .sm-mint .scroll-up,
+  .sm-mint .scroll-down {
+    background: #ddd;
+  }
+  .sm-mint .scroll-up-arrow {
+    border-bottom-color: #888;
+  }
+  .sm-mint .scroll-down-arrow {
+    border-top-color: #888;
   }
 }
 
