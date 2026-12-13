@@ -86,6 +86,10 @@ Använd inte `dotnet dev-certs https --clean` som rutinåtgärd; det tar bort be
 
 Äldre moderniserings- och migreringsdokument är historiska ögonblicksbilder, inte aktuell installationsvägledning. Börja med den här README-filen och de aktuella guiderna nedan.
 
+### MVC-komponenter
+
+Bryt ut ett avgränsat ansvar i taget. Använd en partialvy med en explicit modell för presentation av data som sidan redan har, som `_GuestbookForm`. Använd en View Component när delen behöver egen datahämtning eller logik, som `GuestbookEntriesViewComponent`; skicka resultatet som modell till komponentens vy. Behåll språkresurser och säker HTML-kodning och testa den renderade sidan för båda språken.
+
 ### Dokumentation
 
 - 📖 [ASPIRE.md](wiki/ASPIRE.md) - Aktuell Aspire-konfiguration

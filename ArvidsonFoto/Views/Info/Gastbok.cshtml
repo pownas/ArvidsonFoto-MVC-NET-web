@@ -1,6 +1,4 @@
 ﻿@inject IStringLocalizer<InfoResource> I
-@using System.Web
-@using ArvidsonFoto.Core.Models
 @using ArvidsonFoto.Core.DTOs
 @using ArvidsonFoto.Core.Extensions
 @using ArvidsonFoto.Core
@@ -26,11 +24,6 @@
     <meta property="og:url" content="https://ArvidsonFoto.se@(LocalizedRoutes.Page("/Info/Gastbok"))" />
 }
 
-@inject IGuestBookService _guestBookService
-@{
-    List<ArvidsonFoto.Core.Models.TblGb> gbListView = _guestBookService.GetAll();
-}
-
 <nav id="page-breadcrumbs" aria-label="breadcrumb">
     <ol class="breadcrumb bg-dark-arvidsonfoto">
         <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">ArvidsonFoto.se</a></li>
@@ -44,107 +37,8 @@
 <h2><i class="bi bi-book"></i> @ViewData["Title"]</h2>
 
 <div id="page-content" class="brodtext">
-    <!-- Guestbook Form Section -->
-    <div class="card shadow-lg mb-7">
-        <div class="card-header bg-primary fg-contrast-primary">
-            <h3 class="mb-0"><i class="bi bi-pencil-square"></i> @I["Guestbook.Form.Header"]</h3>
-        </div>
-        <div class="card-body">
-            <form asp-action="@(nameof(InfoController.PostToGb))" method="post" data-bs-validate novalidate>
-                <div id="validationSummary" asp-validation-summary="All" class="alert theme-danger d-none" role="alert"></div>
-                @if (Model!.DisplayErrorPublish)
-                {
-                    <div class="alert theme-danger alert-dismissible fade show" role="alert">
-                        <strong><i class="bi bi-exclamation-triangle-fill"></i> @I["Form.Feedback.Error"]</strong> @I["Guestbook.Form.Feedback.Failed"]
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@I["Form.Button.Close"]"></button>
-                    </div>
-                }
-                @if (Model.DisplayPublished)
-                {
-                    <div class="alert theme-success alert-dismissible fade show" role="alert">
-                        <strong><i class="bi bi-check-circle-fill"></i> @I["Guestbook.Form.Feedback.Published"]</strong>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@I["Form.Button.Close"]"></button>
-                    </div>
-                }
-                <div class="row g-5">
-                    <div class="md:col-6">
-                        <label asp-for="Name" class="form-label"><i class="bi bi-person"></i> @T["Form.Label.Name"]</label>
-                        <input asp-for="Name" type="text" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Name"]" aria-describedby="validationName">
-                        <div id="validationName" class="invalid-feedback" asp-validation-for="Name"></div>
-                    </div>
-                    <div class="md:col-6">
-                        <label asp-for="Email" class="form-label"><i class="bi bi-envelope"></i> @T["Form.Label.Email"]</label>
-                        <input asp-for="Email" type="email" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Email"]" aria-describedby="validationEmail">
-                        <div id="validationEmail" class="invalid-feedback" asp-validation-for="Email"></div>
-                    </div>
-                    <div class="md:col-6">
-                        <label asp-for="Homepage" class="form-label"><i class="bi bi-globe"></i> @T["Form.Label.Homepage"]</label>
-                        <input asp-for="Homepage" type="url" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Website"]" aria-describedby="validationHomepage">
-                        <div id="validationHomepage" class="invalid-feedback" asp-validation-for="Homepage"></div>
-                    </div>
-                    <div class="md:col-6">
-                        <label asp-for="Code" class="form-label"><i class="bi bi-shield-check"></i> @I["Form.Captcha.Prompt"] <span class="fg-danger">*</span></label>
-                        <div class="d-flex align-items-center gap-5">
-                            <input asp-for="Code" class="form-control flex-grow-1" placeholder="@I["Guestbook.Form.Placeholder.Digits"]" required aria-required="true" aria-describedby="validationCode">
-                            <img src="/img/a575grj5dgs575389aw.gif" class="img-fluid rounded flex-shrink-0" alt="@I["Form.Captcha.Alt"]" style="max-width: 200px;">
-                        </div>
-                        <div id="validationCode" class="invalid-feedback" asp-validation-for="Code"></div>
-                    </div>
-                    <div class="col-12">
-                        <label asp-for="Message" class="form-label"><i class="bi bi-chat-left-text"></i> @T["Form.Label.Message"] <span class="fg-danger">*</span></label>
-                        <textarea asp-for="Message" class="form-control" placeholder="@I["Guestbook.Form.Placeholder.Message"]" rows="5" required aria-required="true" aria-describedby="validationMessage"></textarea>
-                        <div id="validationMessage" class="invalid-feedback" asp-validation-for="Message"></div>
-                    </div>
-                    <div class="col-12">
-                        <button id="SubmitButton" type="submit" class="btn btn-solid theme-primary btn-lg">
-                            <i class="bi bi-send-fill"></i> @I["Guestbook.Form.Button.Submit"]
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Guestbook Posts Section -->
-    <h3 class="mt-7 mb-5"><i class="bi bi-chat-dots"></i> @I["Guestbook.Posts"]</h3>
-
-    <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-3 g-5">
-        @if (_guestBookService is not null && gbListView is not null)
-        {
-            @foreach (var gbPost in gbListView)
-            {
-                DateTime gbDate = gbPost.GbDate ?? new DateTime(1900, 01, 01);
-
-                <div class="col">
-                    <div class="card h-100 shadow hover-shadow-lg transition-all">
-                        <div class="card-header">
-                            <div class="d-flex align-items-center">
-                                <i class="bi bi-person-circle me-5 fs-lg"></i>
-                                <strong>@(LocalizedText.Select(gbPost.GbName, gbPost.GbNameEn) is { Length: > 0 } name ? name : I["Guestbook.Entry.Anonymous"].Value)</strong>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            @* Decode HTML entities from database. Input is validated on submission. *@
-                            <p class="card-text" style="white-space: pre-wrap;">@HttpUtility.HtmlDecode(LocalizedText.Select(gbPost.GbText, gbPost.GbTextEn).Replace("<br>", "\n"))</p>
-                        </div>
-                        <div class="card-footer">
-                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-5">
-                                <div>
-                                    @if (!string.IsNullOrWhiteSpace(gbPost.GbHomepage))
-                                    {
-                                        <span class="badge theme-info"><i class="bi bi-globe2"></i> @gbPost.GbHomepage</span>
-                                    }
-                                </div>
-                                <small class="fg-secondary">
-                                    <i class="bi bi-calendar-event"></i> @gbDate.ToString("yyyy-MM-dd")
-                                </small>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            }
-        }
-    </div>
+    <partial name="_GuestbookForm" model="Model" />
+    @await Component.InvokeAsync("GuestbookEntries")
 </div>
 
 @*<!-- Kräver att man har denna för validerings-scriptet ska läsas in... -->*@
