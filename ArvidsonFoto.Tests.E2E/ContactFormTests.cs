@@ -75,7 +75,7 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
         await page.WaitForFunctionAsync("() => window.jQuery?.validator?.unobtrusive");
 
         Assert.Equal("4.1.0", await page.EvaluateAsync<string>("() => window.jQuery.fn.jquery"));
-        Assert.Equal("4.0.2", await page.EvaluateAsync<string>("() => window.jQuery.migrateVersion"));
+        Assert.Null(await page.EvaluateAsync<string?>("() => window.jQuery.migrateVersion"));
         Assert.False(await page.EvaluateAsync<bool>("() => window.jQuery('form').valid()"));
 
         await page.Locator("button[type='submit']").ClickAsync();
@@ -93,6 +93,7 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
         await page.WaitForFunctionAsync("() => window.jQuery?.validator?.unobtrusive");
 
         Assert.Equal("4.1.0", await page.EvaluateAsync<string>("() => window.jQuery.fn.jquery"));
+        Assert.Null(await page.EvaluateAsync<string?>("() => window.jQuery.migrateVersion"));
         Assert.False(await page.EvaluateAsync<bool>("() => window.jQuery('form').first().valid()"));
         Assert.Contains("/lib/jquery-validation/dist/jquery.validate.min.js", await page.Locator("script[src*='jquery.validate.min.js']").GetAttributeAsync("src"));
         Assert.Contains("/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js", await page.Locator("script[src*='jquery.validate.unobtrusive.min.js']").GetAttributeAsync("src"));

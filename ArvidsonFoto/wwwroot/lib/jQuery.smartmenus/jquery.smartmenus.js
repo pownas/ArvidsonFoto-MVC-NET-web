@@ -150,32 +150,32 @@
 						.attr('data-smartmenus-id', this.rootId)
 						.dataSM('level', 1)
 						.on(getEventsNS({
-							'mouseover focusin': $.proxy(this.rootOver, this),
-							'mouseout focusout': $.proxy(this.rootOut, this),
-							'keydown': $.proxy(this.rootKeyDown, this)
+							'mouseover focusin': this.rootOver.bind(this),
+							'mouseout focusout': this.rootOut.bind(this),
+							'keydown': this.rootKeyDown.bind(this)
 						}, eNS))
 						.on(getEventsNS({
-							'mouseenter': $.proxy(this.itemEnter, this),
-							'mouseleave': $.proxy(this.itemLeave, this),
-							'mousedown': $.proxy(this.itemDown, this),
-							'focus': $.proxy(this.itemFocus, this),
-							'blur': $.proxy(this.itemBlur, this),
-							'click': $.proxy(this.itemClick, this)
+							'mouseenter': this.itemEnter.bind(this),
+							'mouseleave': this.itemLeave.bind(this),
+							'mousedown': this.itemDown.bind(this),
+							'focus': this.itemFocus.bind(this),
+							'blur': this.itemBlur.bind(this),
+							'click': this.itemClick.bind(this)
 						}, eNS), 'a');
 
 					// hide menus on tap or click outside the root UL
 					eNS += this.rootId;
 					if (this.opts.hideOnClick) {
 						$(document).on(getEventsNS({
-							'touchstart': $.proxy(this.docTouchStart, this),
-							'touchmove': $.proxy(this.docTouchMove, this),
-							'touchend': $.proxy(this.docTouchEnd, this),
+							'touchstart': this.docTouchStart.bind(this),
+							'touchmove': this.docTouchMove.bind(this),
+							'touchend': this.docTouchEnd.bind(this),
 							// for Opera Mobile < 11.5, webOS browser, etc. we'll check click too
-							'click': $.proxy(this.docClick, this)
+							'click': this.docClick.bind(this)
 						}, eNS));
 					}
 					// hide sub menus on resize
-					$(window).on(getEventsNS({ 'resize orientationchange': $.proxy(this.winResize, this) }, eNS));
+					$(window).on(getEventsNS({ 'resize orientationchange': this.winResize.bind(this) }, eNS));
 
 					if (this.opts.subIndicators) {
 						this.$subArrow = $('<span/>').addClass('sub-arrow');
