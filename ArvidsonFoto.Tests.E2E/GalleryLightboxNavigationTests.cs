@@ -186,6 +186,30 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.False(await page.Locator("#page-counter-bottom").IsVisibleAsync());
     }
 
+    [Theory]
+    [InlineData("sv-SE", "/bilder/faglar/hackspettar/storre-hackspett", "/bilder/faglar/hackspettar", "Tillbaka till kategorin Hackspettar")]
+    [InlineData("en-US", "/images/birds/woodpeckers/great-spotted-woodpecker", "/images/birds/woodpeckers", "Back to category Woodpeckers")]
+    public async Task Gallery_ShowsLocalizedParentCategoryLinkAtBottom(string culture, string galleryPath, string parentPath, string expectedLabel)
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{app.BaseUrl}{galleryPath}?culture={culture}");
+
+        var parentLink = page.Locator("#parent-category-link");
+        Assert.True(await parentLink.IsVisibleAsync());
+        Assert.Equal(parentPath, await parentLink.GetAttributeAsync("href"));
+        Assert.Equal(expectedLabel, (await parentLink.InnerTextAsync()).Trim());
+        Assert.True(await parentLink.EvaluateAsync<bool>("element => element.getBoundingClientRect().top + window.scrollY >= document.querySelector('#gallery').getBoundingClientRect().bottom + window.scrollY"));
+    }
+
+    [Fact]
+    public async Task TopLevelCategory_DoesNotShowParentCategoryLink()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{app.BaseUrl}/bilder/faglar");
+
+        Assert.Equal(0, await page.Locator("#parent-category-link").CountAsync());
+    }
+
     [Fact]
     public async Task Gallery_UsesBootstrapSixBreadcrumbsAndResponsiveCardSpacing()
     {

@@ -38,9 +38,14 @@
 @{
   List<CategoryDto> subCategories = new List<CategoryDto>();
   List<CategoryDto> allCategories = new List<CategoryDto>();
+  CategoryDto? parentCategory = null;
   try
   {
     allCategories = _categoryService.GetAll();
+    if (Model.SelectedCategory.ParentCategoryId is int parentCategoryId)
+    {
+      parentCategory = allCategories.FirstOrDefault(category => category.CategoryId == parentCategoryId);
+    }
     subCategories = _categoryService.GetSubsList(Model!.SelectedCategory.CategoryId ?? 0)
                                     .OrderBy(c => LocalizedText.Select(c.NameSv, c.NameEn))
                                     .ToList();
@@ -151,4 +156,13 @@ else
   {
     <p id="page-image-counter-bottom" class="text-center">@G["Gallery.Counter.Images", Model.TotalImageCount, Model.CurrentPage, Model.TotalPages]</p>
   }
+}
+
+@if (parentCategory is { CategoryId: int parentIdForUrl })
+{
+  <div id="parent-category-navigation" class="d-flex justify-content-center my-4">
+    <a id="parent-category-link" class="btn btn-solid theme-secondary" href="@ArvidsonFoto.Core.Extensions.LocalizedRoutes.CategoryForId(parentIdForUrl, allCategories)">
+      @G["Gallery.Category.Parent", LocalizedText.Select(parentCategory.NameSv, parentCategory.NameEn)]
+    </a>
+  </div>
 }
