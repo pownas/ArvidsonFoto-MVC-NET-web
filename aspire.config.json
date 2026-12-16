@@ -1,5 +1,8 @@
 {
   "appHost": {
     "path": "ArvidsonFoto.AppHost/ArvidsonFoto.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.2"
   }
 }
