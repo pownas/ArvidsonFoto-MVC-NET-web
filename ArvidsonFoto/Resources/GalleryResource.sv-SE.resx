@@ -17,7 +17,7 @@
   <data name="Gallery.Pagination.Current" xml:space="preserve"><value>Nuvarande</value></data>
   <data name="Gallery.Pagination.Next" xml:space="preserve"><value>Nästa</value></data>
   <data name="Gallery.Pagination.Last" xml:space="preserve"><value>Sista</value></data>
-  <data name="Gallery.Category.Parent" xml:space="preserve"><value>Tillbaka till kategorin {0}</value></data>
+  <data name="Gallery.Category.Parent" xml:space="preserve"><value>Gå upp till kategorin "{0}"</value></data>
   <data name="Gallery.Empty.ChooseBirdCategory" xml:space="preserve"><value>Välj en fågel-kategori här ovanför</value></data>
   <data name="Gallery.Empty.SeeAllPhotos" xml:space="preserve"><value>Se istället alla bilder på sidan:</value></data>
   <data name="Gallery.Empty.RabbitInstead" xml:space="preserve"><value>Här är en bild på en söt kanin istället:</value></data>

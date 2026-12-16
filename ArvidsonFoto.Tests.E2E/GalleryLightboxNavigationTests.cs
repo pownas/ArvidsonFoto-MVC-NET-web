@@ -187,18 +187,26 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
     }
 
     [Theory]
-    [InlineData("sv-SE", "/bilder/faglar/hackspettar/storre-hackspett", "/bilder/faglar/hackspettar", "Tillbaka till kategorin Hackspettar")]
-    [InlineData("en-US", "/images/birds/woodpeckers/great-spotted-woodpecker", "/images/birds/woodpeckers", "Back to category Woodpeckers")]
+    [InlineData("sv-SE", "/bilder/faglar/hackspettar/storre-hackspett", "/bilder/faglar/hackspettar", "Gå upp till kategorin Hackspettar")]
+    [InlineData("en-US", "/images/birds/woodpeckers/great-spotted-woodpecker", "/images/birds/woodpeckers", "Go up to category Woodpeckers")]
     public async Task Gallery_ShowsLocalizedParentCategoryLinkAtBottom(string culture, string galleryPath, string parentPath, string expectedLabel)
     {
         var page = await _browser!.NewPageAsync();
         await page.GotoAsync($"{app.BaseUrl}{galleryPath}?culture={culture}");
 
-        var parentLink = page.Locator("#parent-category-link");
-        Assert.True(await parentLink.IsVisibleAsync());
-        Assert.Equal(parentPath, await parentLink.GetAttributeAsync("href"));
-        Assert.Equal(expectedLabel, (await parentLink.InnerTextAsync()).Trim());
-        Assert.True(await parentLink.EvaluateAsync<bool>("element => element.getBoundingClientRect().top + window.scrollY >= document.querySelector('#gallery').getBoundingClientRect().bottom + window.scrollY"));
+        var topParentLink = page.Locator("#parent-category-link-top");
+        var bottomParentLink = page.Locator("#parent-category-link-bottom");
+        Assert.Equal(2, await page.Locator(".parent-category-link").CountAsync());
+
+        foreach (var parentLink in new[] { topParentLink, bottomParentLink })
+        {
+            Assert.True(await parentLink.IsVisibleAsync());
+            Assert.Equal(parentPath, await parentLink.GetAttributeAsync("href"));
+            Assert.Equal(expectedLabel, (await parentLink.InnerTextAsync()).Trim());
+            Assert.Equal(1, await parentLink.Locator("i.bi-arrow-up-circle[aria-hidden='true']").CountAsync());
+        }
+
+        Assert.True(await bottomParentLink.EvaluateAsync<bool>("element => element.getBoundingClientRect().top + window.scrollY >= document.querySelector('#gallery').getBoundingClientRect().bottom + window.scrollY"));
     }
 
     [Fact]
@@ -207,7 +215,7 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         var page = await _browser!.NewPageAsync();
         await page.GotoAsync($"{app.BaseUrl}/bilder/faglar");
 
-        Assert.Equal(0, await page.Locator("#parent-category-link").CountAsync());
+        Assert.Equal(0, await page.Locator(".parent-category-link").CountAsync());
     }
 
     [Fact]
