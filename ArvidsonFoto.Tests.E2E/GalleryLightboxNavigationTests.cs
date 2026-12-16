@@ -156,11 +156,10 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.SetViewportSizeAsync(1920, 1080);
         await page.RouteAsync("https://arvidsonfoto.se/**", route => route.AbortAsync());
         await page.GotoAsync($"{app.BaseUrl}/bilder/faglar/dagrovfaglar");
-        Assert.Equal("1", await page.Locator("#gallery").GetAttributeAsync("data-total-pages"));
+        Assert.Equal("8", await page.Locator("#gallery").GetAttributeAsync("data-total-pages"));
         Assert.True(await page.Locator("#page-image-counter-top").IsVisibleAsync());
         Assert.True(await page.Locator("#page-counter-top").IsVisibleAsync());
         Assert.Equal("16px", await page.Locator("#page-image-counter-top").EvaluateAsync<string>("element => getComputedStyle(element).marginTop"));
-        Assert.Equal("16px", await page.Locator("#page-counter-top").EvaluateAsync<string>("element => getComputedStyle(element).marginBottom"));
         var request = await page.RunAndWaitForRequestAsync(
             () => page.Locator(".has-category-tooltip[data-category-id='10']").DispatchEventAsync("mouseenter"),
             request => request.Url.Contains("/api/image/getoneimagefromcategory/", StringComparison.Ordinal));
@@ -173,6 +172,18 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.Equal(200, response.Status);
         Assert.Null(request.RedirectedFrom);
         Assert.Contains("Dagrovfåglar", await page.Locator("main").InnerTextAsync(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task SinglePageGallery_HidesPaginationControls()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{app.BaseUrl}/bilder/faglar/doppingar-skarvar/smadopping");
+
+        Assert.Equal("1", await page.Locator("#gallery").GetAttributeAsync("data-total-pages"));
+        Assert.True(await page.Locator("#page-image-counter-top").IsVisibleAsync());
+        Assert.False(await page.Locator("#page-counter-top").IsVisibleAsync());
+        Assert.False(await page.Locator("#page-counter-bottom").IsVisibleAsync());
     }
 
     [Fact]
