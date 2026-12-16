@@ -20,7 +20,7 @@ $(function () {
             }
         });
         // hide mobile menu beforeunload
-        $(window).bind('beforeunload unload', function () {
+        $(window).on('beforeunload unload', function () {
             if ($mainMenuState[0].checked) {
                 $mainMenuState[0].click();
             }

@@ -17,6 +17,7 @@
   <data name="Gallery.Pagination.Current" xml:space="preserve"><value>Current</value></data>
   <data name="Gallery.Pagination.Next" xml:space="preserve"><value>Next</value></data>
   <data name="Gallery.Pagination.Last" xml:space="preserve"><value>Last</value></data>
+  <data name="Gallery.Category.Parent" xml:space="preserve"><value>Go up to category "{0}"</value></data>
   <data name="Gallery.Empty.ChooseBirdCategory" xml:space="preserve"><value>Choose a bird category above</value></data>
   <data name="Gallery.Empty.SeeAllPhotos" xml:space="preserve"><value>See all photos instead at:</value></data>
   <data name="Gallery.Empty.RabbitInstead" xml:space="preserve"><value>Here is a photo of a rabbit instead:</value></data>

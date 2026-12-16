@@ -156,11 +156,10 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         await page.SetViewportSizeAsync(1920, 1080);
         await page.RouteAsync("https://arvidsonfoto.se/**", route => route.AbortAsync());
         await page.GotoAsync($"{app.BaseUrl}/bilder/faglar/dagrovfaglar");
-        Assert.Equal("1", await page.Locator("#gallery").GetAttributeAsync("data-total-pages"));
+        Assert.Equal("8", await page.Locator("#gallery").GetAttributeAsync("data-total-pages"));
         Assert.True(await page.Locator("#page-image-counter-top").IsVisibleAsync());
         Assert.True(await page.Locator("#page-counter-top").IsVisibleAsync());
         Assert.Equal("16px", await page.Locator("#page-image-counter-top").EvaluateAsync<string>("element => getComputedStyle(element).marginTop"));
-        Assert.Equal("16px", await page.Locator("#page-counter-top").EvaluateAsync<string>("element => getComputedStyle(element).marginBottom"));
         var request = await page.RunAndWaitForRequestAsync(
             () => page.Locator(".has-category-tooltip[data-category-id='10']").DispatchEventAsync("mouseenter"),
             request => request.Url.Contains("/api/image/getoneimagefromcategory/", StringComparison.Ordinal));
@@ -173,6 +172,50 @@ public sealed class GalleryLightboxNavigationTests(E2EWebApplicationFactory app)
         Assert.Equal(200, response.Status);
         Assert.Null(request.RedirectedFrom);
         Assert.Contains("Dagrovfåglar", await page.Locator("main").InnerTextAsync(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task SinglePageGallery_HidesPaginationControls()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{app.BaseUrl}/bilder/faglar/doppingar-skarvar/smadopping");
+
+        Assert.Equal("1", await page.Locator("#gallery").GetAttributeAsync("data-total-pages"));
+        Assert.True(await page.Locator("#page-image-counter-top").IsVisibleAsync());
+        Assert.False(await page.Locator("#page-counter-top").IsVisibleAsync());
+        Assert.False(await page.Locator("#page-counter-bottom").IsVisibleAsync());
+    }
+
+    [Theory]
+    [InlineData("sv-SE", "/bilder/faglar/hackspettar/storre-hackspett", "/bilder/faglar/hackspettar", "Gå upp till kategorin Hackspettar")]
+    [InlineData("en-US", "/images/birds/woodpeckers/great-spotted-woodpecker", "/images/birds/woodpeckers", "Go up to category Woodpeckers")]
+    public async Task Gallery_ShowsLocalizedParentCategoryLinkAtBottom(string culture, string galleryPath, string parentPath, string expectedLabel)
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{app.BaseUrl}{galleryPath}?culture={culture}");
+
+        var topParentLink = page.Locator("#parent-category-link-top");
+        var bottomParentLink = page.Locator("#parent-category-link-bottom");
+        Assert.Equal(2, await page.Locator(".parent-category-link").CountAsync());
+
+        foreach (var parentLink in new[] { topParentLink, bottomParentLink })
+        {
+            Assert.True(await parentLink.IsVisibleAsync());
+            Assert.Equal(parentPath, await parentLink.GetAttributeAsync("href"));
+            Assert.Equal(expectedLabel, (await parentLink.InnerTextAsync()).Trim());
+            Assert.Equal(1, await parentLink.Locator("i.bi-arrow-up-circle[aria-hidden='true']").CountAsync());
+        }
+
+        Assert.True(await bottomParentLink.EvaluateAsync<bool>("element => element.getBoundingClientRect().top + window.scrollY >= document.querySelector('#gallery').getBoundingClientRect().bottom + window.scrollY"));
+    }
+
+    [Fact]
+    public async Task TopLevelCategory_DoesNotShowParentCategoryLink()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{app.BaseUrl}/bilder/faglar");
+
+        Assert.Equal(0, await page.Locator(".parent-category-link").CountAsync());
     }
 
     [Fact]

@@ -16,7 +16,7 @@
   </p>
 }
 
-@if (Model.TotalPages > 1 || (idSuffix == "-top" && Model.TotalImageCount > 0)) // === Page-counter (Sidräknaren) ===
+@if (Model.TotalPages > 1) // === Page-counter (Sidräknaren) ===
 {
   <nav id="page-counter@(idSuffix)" class="mb-5" aria-label="@G["Gallery.Pagination.Label"]">
     <ul class="pagination justify-content-center mb-0">

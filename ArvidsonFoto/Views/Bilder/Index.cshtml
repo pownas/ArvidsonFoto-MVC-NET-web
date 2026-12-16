@@ -38,9 +38,21 @@
 @{
   List<CategoryDto> subCategories = new List<CategoryDto>();
   List<CategoryDto> allCategories = new List<CategoryDto>();
+  CategoryDto? parentCategory = null;
+  string parentCategoryUrl = string.Empty;
+  string parentCategoryButtonLabel = string.Empty;
   try
   {
     allCategories = _categoryService.GetAll();
+    if (Model.SelectedCategory.ParentCategoryId is int parentCategoryId)
+    {
+      parentCategory = allCategories.FirstOrDefault(category => category.CategoryId == parentCategoryId);
+    }
+    if (parentCategory is { CategoryId: int parentId })
+    {
+      parentCategoryUrl = ArvidsonFoto.Core.Extensions.LocalizedRoutes.CategoryForId(parentId, allCategories);
+      parentCategoryButtonLabel = G["Gallery.Category.Parent", LocalizedText.Select(parentCategory.NameSv, parentCategory.NameEn)].Value;
+    }
     subCategories = _categoryService.GetSubsList(Model!.SelectedCategory.CategoryId ?? 0)
                                     .OrderBy(c => LocalizedText.Select(c.NameSv, c.NameEn))
                                     .ToList();
@@ -124,6 +136,15 @@ else
   }
 }
 
+@if (!string.IsNullOrEmpty(parentCategoryUrl))
+{
+  <div id="parent-category-navigation-top" class="d-flex justify-content-center my-3">
+    <a id="parent-category-link-top" class="parent-category-link btn btn-solid theme-secondary" href="@parentCategoryUrl">
+      <i class="bi bi-arrow-up-circle me-2" aria-hidden="true"></i>@parentCategoryButtonLabel
+    </a>
+  </div>
+}
+
 @if (subCategories is not null)
 {
   <div class="categories">
@@ -140,6 +161,15 @@ else
 <partial name="_PageCounter" model="Model" view-data="@(new ViewDataDictionary(ViewData) { { "suffix", "-top" } })" />
 
 <partial name="_Gallery" model="Model" />
+
+@if (!string.IsNullOrEmpty(parentCategoryUrl))
+{
+  <div id="parent-category-navigation-bottom" class="d-flex justify-content-center my-4">
+    <a id="parent-category-link-bottom" class="parent-category-link btn btn-solid theme-secondary" href="@parentCategoryUrl">
+      <i class="bi bi-arrow-up-circle me-2" aria-hidden="true"></i>@parentCategoryButtonLabel
+    </a>
+  </div>
+}
 
 @if (Model.TotalPages > 1)
 {

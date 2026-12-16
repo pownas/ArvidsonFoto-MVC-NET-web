@@ -113,6 +113,29 @@ public class UploadAdminWorkflowTests
         Assert.Contains(handler.Requests, uri => uri.AbsolutePath.EndsWith("/birds/published-file.thumb.jpg", StringComparison.Ordinal));
     }
 
+    [Fact]
+    public async Task CreateImageLinkDoesNotSaveBirdRootAsMainFamily()
+    {
+        using var db = CreateContext();
+        db.TblMenus.AddRange(
+            new TblMenu { Id = 1, MenuCategoryId = 1, MenuParentCategoryId = 0, MenuDisplayName = "Fåglar", MenuUrlSegment = "faglar" },
+            new TblMenu { Id = 2, MenuCategoryId = 114, MenuParentCategoryId = 1, MenuDisplayName = "Tättingar", MenuUrlSegment = "tattingar" },
+            new TblMenu { Id = 3, MenuCategoryId = 116, MenuParentCategoryId = 114, MenuDisplayName = "Nötkråka", MenuUrlSegment = "notkraka" });
+        db.SaveChanges();
+        var handler = new StatusHandler(HttpStatusCode.OK);
+        var controller = CreateController(db, new StubHttpClientFactory(handler));
+        SetControllerContext(controller, db);
+        var input = NewImage("bird-file");
+        input.ImageArt = 116;
+
+        _ = await controller.CreateImageLink(input);
+
+        var savedImage = Assert.Single(db.TblImages);
+        Assert.Equal(116, savedImage.ImageCategoryId);
+        Assert.Equal(114, savedImage.ImageFamilyId);
+        Assert.Null(savedImage.ImageMainFamilyId);
+    }
+
     private static TblGb GuestbookPost(int id, bool isRead, DateTime date) =>
         new() { Id = id, GbId = id, GbReadPost = isRead, GbDate = date, GbText = "Entry" };
 

@@ -62,6 +62,7 @@ public sealed class SitemapCategoryTooltipTests(E2EWebApplicationFactory app) : 
         var categoryLink = categoryLinks.First;
         categoryId = await categoryLink.GetAttributeAsync("data-category-id");
         Assert.False(string.IsNullOrWhiteSpace(categoryId));
+        await categoryLink.EvaluateAsync("element => { element.style.position = 'fixed'; element.style.left = '1000px'; element.style.top = '400px'; }");
 
         await page.WaitForTimeoutAsync(2500);
         Assert.Equal(0, categoryRequests);
@@ -72,6 +73,11 @@ public sealed class SitemapCategoryTooltipTests(E2EWebApplicationFactory app) : 
         await page.Locator(".category-tooltip-content").WaitForAsync();
 
         Assert.Equal(1, categoryRequests);
+        var linkBounds = await categoryLink.BoundingBoxAsync();
+        var popoverBounds = await page.Locator(".category-tooltip-popover").BoundingBoxAsync();
+        Assert.NotNull(linkBounds);
+        Assert.NotNull(popoverBounds);
+        Assert.True(popoverBounds.X + popoverBounds.Width <= linkBounds.X, "The category preview should appear to the left of its menu link when space is available.");
         Assert.Contains(await categoryLink.GetAttributeAsync("data-category-name"), await page.Locator(".category-tooltip-content").InnerTextAsync());
         Assert.Contains("category-preview.thumb.jpg", await page.Locator(".category-tooltip-content img").GetAttributeAsync("src"));
 

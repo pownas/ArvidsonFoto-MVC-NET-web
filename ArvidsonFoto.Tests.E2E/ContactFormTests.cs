@@ -68,6 +68,40 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
     }
 
     [Fact]
+    public async Task ContactForm_JQueryFourLoadsAndClientValidationRejectsEmptyFields()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{BaseUrl}/Info/Kontakta");
+        await page.WaitForFunctionAsync("() => window.jQuery?.validator?.unobtrusive");
+
+        Assert.Equal("4.1.0", await page.EvaluateAsync<string>("() => window.jQuery.fn.jquery"));
+        Assert.Null(await page.EvaluateAsync<string?>("() => window.jQuery.migrateVersion"));
+        Assert.False(await page.EvaluateAsync<bool>("() => window.jQuery('form').valid()"));
+
+        await page.Locator("button[type='submit']").ClickAsync();
+
+        Assert.False(await page.Locator("#validationSummary").EvaluateAsync<bool>("element => element.classList.contains('d-none')"));
+        Assert.Equal("/info/kontakta", new Uri(page.Url).AbsolutePath);
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task IdentityLogin_UsesUpdatedLocalValidationScripts()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{BaseUrl}/Identity/Account/Login");
+        await page.WaitForFunctionAsync("() => window.jQuery?.validator?.unobtrusive");
+
+        Assert.Equal("4.1.0", await page.EvaluateAsync<string>("() => window.jQuery.fn.jquery"));
+        Assert.Null(await page.EvaluateAsync<string?>("() => window.jQuery.migrateVersion"));
+        Assert.False(await page.EvaluateAsync<bool>("() => window.jQuery('form').first().valid()"));
+        Assert.Contains("/lib/jquery-validation/dist/jquery.validate.min.js", await page.Locator("script[src*='jquery.validate.min.js']").GetAttributeAsync("src"));
+        Assert.Contains("/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js", await page.Locator("script[src*='jquery.validate.unobtrusive.min.js']").GetAttributeAsync("src"));
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
     public async Task GuestbookForm_UsesCompactResponsiveSpacing()
     {
         var page = await _browser!.NewPageAsync();
@@ -76,11 +110,29 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
         var formRow = page.Locator("form .row");
         await formRow.WaitForAsync();
         Assert.Equal("16px", await formRow.EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
-        const string captchaIsInline = "() => { const input = document.querySelector(\"input[aria-describedby='validationCode']\"); const image = input.parentElement.querySelector(\"img\"); const inputBounds = input.getBoundingClientRect(); const imageBounds = image.getBoundingClientRect(); return imageBounds.left >= inputBounds.right && Math.abs((imageBounds.top + imageBounds.height / 2) - (inputBounds.top + inputBounds.height / 2)) < 1; }";
+        const string captchaIsInline = "() => { const input = document.querySelector(\"input[aria-describedby='validationCode']\"); const row = input?.closest('.d-flex'); const image = row?.querySelector(\"img\"); if (!input || !image) return false; const inputBounds = input.getBoundingClientRect(); const imageBounds = image.getBoundingClientRect(); return imageBounds.left >= inputBounds.right && Math.abs((imageBounds.top + imageBounds.height / 2) - (inputBounds.top + inputBounds.height / 2)) < 1; }";
         Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
 
         await page.SetViewportSizeAsync(390, 844);
         Assert.Equal("14px", await formRow.EvaluateAsync<string>("element => getComputedStyle(element).rowGap"));
+        Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
+        Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
+
+        await page.CloseAsync();
+    }
+
+    [Theory]
+    [InlineData("/Info/Kontakta")]
+    [InlineData("/Info/Kop_av_bilder")]
+    public async Task ContactAndPurchaseForms_KeepCaptchaInline(string path)
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{BaseUrl}{path}");
+        const string captchaIsInline = "() => { const input = document.querySelector(\"input[aria-describedby='validationCode']\"); const row = input?.closest('.d-flex'); const image = row?.querySelector(\"img\"); if (!input || !image) return false; const inputBounds = input.getBoundingClientRect(); const imageBounds = image.getBoundingClientRect(); return imageBounds.left >= inputBounds.right && Math.abs((imageBounds.top + imageBounds.height / 2) - (inputBounds.top + inputBounds.height / 2)) < 1; }";
+
+        Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
+
+        await page.SetViewportSizeAsync(390, 844);
         Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
         Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
 
