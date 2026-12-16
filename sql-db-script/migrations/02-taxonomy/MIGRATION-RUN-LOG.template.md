@@ -1,4 +1,4 @@
-# Körlogg för taxonomimigrering
+﻿# Körlogg för taxonomimigrering
 
 Kopiera den här mallen för varje test- eller produktionsmigrering. Spara
 förhandsvisningarna från SQL, filflyttens CSV-plan och loggen tillsammans.
@@ -24,6 +24,7 @@ förhandsvisningarna från SQL, filflyttens CSV-plan och loggen tillsammans.
 - Olösta bildtexter godkända eller mappade:
 - Föräldralösa `image_art`-rader:
 - Ogiltiga `menu_URLtext`-värden:
+- Dubbla fullständiga mappsökvägar:
 - Befintliga däggdjurs-ID:n bekräftade oförändrade:
 - Engelska namn som behöver översättning:
 

@@ -1,4 +1,4 @@
-# Migrering av taxonomi och bildmappar
+﻿# Migrering av taxonomi och bildmappar
 
 Den här migreringen är förberedd från den kompletta SQL-dumpen. Bildträdet är
 ännu inte komplett. Kör därför inte filflytten förrän samtliga bilder har
@@ -8,7 +8,8 @@ laddats ned.
 
 1. `00-review-taxonomy.sql` är skrivskyddat. Det listar befintligt biologiskt
    kategoriträd, bildantal, bildtexter, saknade eller olösta kategori-ID:n,
-   svenska mappsluggar och befintliga däggdjurskopplingar.
+   ogiltiga eller kolliderande svenska mappsökvägar och befintliga
+   däggdjurskopplingar.
 2. `01-update-species-categories.sql` skapar art- och godkända restkategorier
    i `tbl_menu`. Det ändrar `tbl_images.image_art` endast för exakta
    bildtexter eller uttryckligen angivna alias. Standardläget är förhandsvisning.
@@ -68,7 +69,10 @@ svampar, Trädgårdsväxter, Skalbaggar och Övriga insekter. Bildtexten
 `01-update-species-categories.sql` är den auktoritativa listan över arter och
 bildtextalias. Den återanvänder befintlig kategori för `Körsbärsträd` under
 Träd och buskar och skapar `Äppelträd` där endast om den saknas. Ingen blandad
-bildtext görs om till en enda art.
+bildtext görs om till en enda art. Exakta bildtexter i samma källkategori
+matchas redan mot artlistan; aliaslistan är endast för varianter eller avsiktliga
+flyttar mellan kategorier. SQL-skriptet avbryter om ett alias duplicerar en
+sådan exakt matchning.
 
 Vissa texter anger inte en art eller ens en insekt. Spindlar och fästingar
 som ligger under Övriga insekter samt lavar som ligger under Bär och svampar
@@ -97,7 +101,11 @@ $database = 'ArvidsonFotoTaxonomyTest'
 $sqlDataDirectory = 'D:\SQL' # Mapp på SQL Server-värden.
 $backupDirectory = 'D:\SQL\Backups' # Mapp på SQL Server-värden.
 $workDirectory = 'C:\TaxonomyMigration'
-$sourceDump = (Resolve-Path '.\SQL-db-backup-2026-11-12.sql').Path
+$taxonomyDirectory = '.\sql-db-script\migrations\02-taxonomy'
+$reviewScript = Join-Path $taxonomyDirectory '00-review-taxonomy.sql'
+$updateScript = Join-Path $taxonomyDirectory '01-update-species-categories.sql'
+$imageOrganizer = Join-Path $taxonomyDirectory '02-organize-species-images.ps1'
+$sourceDump = (Resolve-Path '.\SQL-db-backup-2026-11-12.sql').Path # Ändra om dumpen ligger någon annanstans.
 $sqlcmd = (Get-Command sqlcmd -ErrorAction Stop).Source
 
 New-Item -ItemType Directory -Path $workDirectory -Force | Out-Null
@@ -179,7 +187,7 @@ New-Item -ItemType Directory -Path $auditDirectory -Force | Out-Null
 $reviewBefore = Join-Path $auditDirectory '00-review-before.txt'
 
 & $sqlcmd -S $server -E -d $database -b -f 65001 `
-  -i '.\Scripts\Taxonomy\00-review-taxonomy.sql' `
+  -i $reviewScript `
   -o $reviewBefore
 if ($LASTEXITCODE -ne 0) {
     throw "Taxonomigranskningen misslyckades. Läs $reviewBefore; fortsätt inte."
@@ -189,9 +197,9 @@ if ($LASTEXITCODE -ne 0) {
 Läs alla resultatset i `$reviewBefore`. Avbryt om någon nödvändig
 föräldrakategori saknas. Följande ID:n ska finnas med rätt kategorinamn:
 `1`, `2`, `3`, `5`, `6`, `35`, `37`, `303`, `337`, `338` och `357`.
-Granska även föräldralösa `image_art`-värden och ogiltiga `menu_URLtext`.
-Rätta källdatabasen eller migreringsmappen och kör granskningen igen innan
-du fortsätter.
+Granska även föräldralösa `image_art`-värden, ogiltiga `menu_URLtext` och
+kolliderande fullständiga mappsökvägar. Rätta källdatabasen eller
+migreringsmappen och kör granskningen igen innan du fortsätter.
 
 ### 3. Förhandsgranska och godkänn SQL-mappningen
 
@@ -201,7 +209,7 @@ förhandsvisningsläget. Kör det och spara hela resultatet:
 ```powershell
 $sqlPreview = Join-Path $auditDirectory '01-update-preview.txt'
 & $sqlcmd -S $server -E -d $database -b -f 65001 `
-  -i '.\Scripts\Taxonomy\01-update-species-categories.sql' `
+  -i $updateScript `
   -o $sqlPreview
 if ($LASTEXITCODE -ne 0) {
     throw "SQL-förhandsvisningen misslyckades. Läs $sqlPreview; applicera inte ändringar."
@@ -215,8 +223,9 @@ Godkänn förhandsvisningen först när allt detta stämmer:
 2. Alla olösta bildtexter är förstådda. I den medföljande dumpen förväntas
    tomma bildtexter, `Kartlav` samt spindel-/fästingtexter under Övriga
    insekter bli kvar för granskning. De gissas inte till arter.
-3. Det finns inga oväntade olösta bildtexter, ogiltiga sluggar eller SQL-fel.
-   Alla fel, inklusive `51000`, `51001` eller `51002`, innebär stopp.
+3. Det finns inga oväntade olösta bildtexter, ogiltiga sluggar, dubbla fulla
+   mappsökvägar eller SQL-fel. Alla fel, inklusive `51000`–`51004`, innebär
+   stopp.
 4. Antalet föreslagna bildändringar har antecknats i körloggen. Fortsätt inte
    enbart för att `sqlcmd` returnerade returkod `0`.
 
@@ -244,7 +253,7 @@ förhandsvisningsläge:
 
 ```powershell
 $applyScript = Join-Path $workDirectory '01-update-species-categories-apply.sql'
-$sqlText = Get-Content -LiteralPath '.\Scripts\Taxonomy\01-update-species-categories.sql' -Raw -Encoding UTF8
+$sqlText = Get-Content -LiteralPath $updateScript -Raw -Encoding UTF8
 $previewDeclaration = 'DECLARE @ApplyChanges bit = 0;'
 $declarationCount = [regex]::Matches($sqlText, [regex]::Escape($previewDeclaration)).Count
 if ($declarationCount -ne 1) {
@@ -285,7 +294,7 @@ Kör inventeringen igen:
 ```powershell
 $reviewAfter = Join-Path $auditDirectory '00-review-after-sql.txt'
 & $sqlcmd -S $server -E -d $database -b -f 65001 `
-  -i '.\Scripts\Taxonomy\00-review-taxonomy.sql' `
+  -i $reviewScript `
   -o $reviewAfter
 if ($LASTEXITCODE -ne 0) {
     throw "Granskning efter SQL-applicering misslyckades. Läs $reviewAfter; flytta inte filer."
@@ -301,16 +310,23 @@ databassäkerhetskopian från före appliceringen innan du felsöker vidare.
 ### 6. Förhandsgranska filflytten
 
 Börja inte förrän hela bildträdet har laddats ned och säkerhetskopierats.
-Ange anslutningssträngen för den nyss verifierade testdatabasen. Ange
-`$picturesRoot` till den befintliga roten (`Bilder` före migrering eller
-`bilder` om den redan har gemener). Spara CSV-planen utanför bildträdet:
+Testa mot en separat arbetskopia så att originalets mappar inte ändras. Välj
+en ny målkatalog för varje testkörning; koden avbryter om den redan finns:
 
 ```powershell
+$sourcePicturesRoot = 'C:\path\to\Bilder' # Kan också heta 'bilder'.
+$testPicturesParent = Join-Path $workDirectory "Pictures-$database"
+if (Test-Path -LiteralPath $testPicturesParent) {
+    throw "Testmappen finns redan. Välj ett nytt databas-/testnamn: $testPicturesParent"
+}
+New-Item -ItemType Directory -Path $testPicturesParent -Force | Out-Null
+Copy-Item -LiteralPath $sourcePicturesRoot -Destination $testPicturesParent -Recurse
+$picturesRoot = Join-Path $testPicturesParent (Split-Path -Leaf $sourcePicturesRoot)
+
 $connectionString = "Server=$server;Database=$database;Integrated Security=True;TrustServerCertificate=True"
-$picturesRoot = 'C:\path\to\Bilder'
 $movePlan = Join-Path $auditDirectory '02-image-move-plan.csv'
 
-.\Scripts\Taxonomy\02-organize-species-images.ps1 `
+& $imageOrganizer `
   -ConnectionString $connectionString `
   -PicturesRoot $picturesRoot `
   -PlanCsvPath $movePlan
@@ -334,13 +350,14 @@ igen. Kontrollera att målsökvägarna innehåller exempelvis
 `bilder\faglar\dagrovfaglar\tornfalk` och att artbildernas mål använder rätt
 svenska slug.
 
-### 7. Säkerhetskopiera och applicera filflytten
+### 7. Applicera filflytten på testkopian
 
-Skapa en separat, återställningsbar kopia av hela bildträdet och skriv dess
-sökväg i körloggen. Kör sedan samma kommando igen med `-Apply`:
+Bekräfta att `$picturesRoot` pekar på testkopian och att originalets backup är
+verifierad. `-Apply` flyttar filerna i testkopian; originalträdet lämnas orört.
+Kör sedan samma kommando igen med `-Apply`:
 
 ```powershell
-.\Scripts\Taxonomy\02-organize-species-images.ps1 `
+& $imageOrganizer `
   -ConnectionString $connectionString `
   -PicturesRoot $picturesRoot `
   -PlanCsvPath $movePlan `
@@ -354,11 +371,34 @@ inte över befintliga mål. Om `$picturesRoot` var `Bilder` döps roten om till
 det andra namnbytet misslyckas återställs det ursprungliga rotmappnamnet.
 Avbryt inte processen medan filer flyttas.
 
-Om ett I/O-fel avbryter flytten ska du behålla båda säkerhetskopiorna. Kör
+Om ett I/O-fel avbryter flytten ska du behålla originalbackupen och testkopian. Kör
 inte om med `-AllowIncomplete`. Granska först CSV-planen och filsystemet;
 kör sedan en vanlig förhandsvisning med det rotmappnamn som faktiskt finns.
 Skriptet skiljer på `Ready` och `AlreadyInPlace`, så en granskad omkörning
 kan fortsätta utan att skriva över färdiga mål.
+
+### Bilder som redan ligger rätt och stegvis körning
+
+Planen omfattar alla bildrader i testdatabasen. En bild som redan finns på sin
+beräknade målsökväg får status `AlreadyInPlace` och lämnas orörd; `Ready`-bilder
+flyttas automatiskt i samma körning. Det behövs alltså ingen manuell flytt per
+bild eller mapp. Granska CSV-planen först; `-Apply` kör sedan igenom alla
+`Ready`-rader och skriver ut varje genomförd flytt.
+
+`02-organize-species-images.ps1` arbetar inom en enda `PicturesRoot`: den har
+inte separata gamla och nya rötter och är inte en produktionsväxling mellan två
+parallella träd. För ett säkert prov kan den gamla bildroten kopieras till en
+arbetskatalog och testkörningen göras mot kopian; originalet lämnas då orört.
+Det kräver tillräckligt med diskutrymme för kopian.
+
+Kör inte en avsiktligt ofullständig mappflytt i produktion medan webbplatsen
+använder den nya taxonomin. SQL-steget uppdaterar kategoritilldelningarna i en
+transaktion, medan filflytten är separat; om bara vissa filer flyttas kan den
+nya sökvägen saknas för resten. `-AllowIncomplete` är inte en normal
+batchfunktion. Om samma-root-flytt avbryts av ett I/O-fel kan den däremot
+granskas och återupptas: redan flyttade filer rapporteras som
+`AlreadyInPlace`, och återstående filer som `Ready`. Behåll backupen tills
+efterkontrollerna är klara.
 
 ### 8. Verifiera den färdiga testmigreringen
 

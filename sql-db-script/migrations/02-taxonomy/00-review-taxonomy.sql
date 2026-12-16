@@ -1,4 +1,4 @@
-/*
+﻿/*
     Read-only inventory for the restored database.
     Run this first and save/export every result set before editing the map
     in 01-update-species-categories.sql.
@@ -127,27 +127,49 @@ ORDER BY i.image_art;
 
 ;WITH CategoryTree AS
 (
-    SELECT m.menu_ID, m.menu_mainID, m.menu_text, m.menu_URLtext, m.menu_ID AS RootMenuId
+    SELECT
+        m.menu_ID,
+        m.menu_mainID,
+        m.menu_text,
+        m.menu_URLtext,
+        m.menu_ID AS RootMenuId,
+        CONVERT(nvarchar(2000), COALESCE(m.menu_URLtext, N'')) AS RelativeFolder
     FROM dbo.tbl_menu AS m
     WHERE m.menu_mainID = 0
 
     UNION ALL
 
-    SELECT child.menu_ID, child.menu_mainID, child.menu_text, child.menu_URLtext, parent.RootMenuId
+    SELECT
+        child.menu_ID,
+        child.menu_mainID,
+        child.menu_text,
+        child.menu_URLtext,
+        parent.RootMenuId,
+        CONVERT(nvarchar(2000), parent.RelativeFolder + N'\' + COALESCE(child.menu_URLtext, N''))
     FROM dbo.tbl_menu AS child
     INNER JOIN CategoryTree AS parent ON child.menu_mainID = parent.menu_ID
+),
+ValidatedPaths AS
+(
+    SELECT
+        t.*,
+        COUNT_BIG(*) OVER (PARTITION BY t.RootMenuId, t.RelativeFolder) AS CategoriesAtPath
+    FROM CategoryTree AS t
 )
 SELECT
     t.RootMenuId,
     t.menu_ID AS MenuId,
     t.menu_mainID AS ParentMenuId,
     t.menu_text AS NameSv,
-    t.menu_URLtext AS UrlSv
-FROM CategoryTree AS t
+    t.menu_URLtext AS UrlSv,
+    t.RelativeFolder,
+    t.CategoriesAtPath
+FROM ValidatedPaths AS t
 WHERE t.menu_URLtext IS NULL
    OR LTRIM(RTRIM(t.menu_URLtext)) = N''
    OR t.menu_URLtext COLLATE Latin1_General_100_BIN2 LIKE N'%[^a-z0-9,-]%'
    OR t.menu_URLtext COLLATE Latin1_General_100_BIN2 LIKE N'%[åäöÅÄÖ]%'
+   OR t.CategoriesAtPath > 1
 ORDER BY t.RootMenuId, t.menu_ID
 OPTION (MAXRECURSION 100);
 

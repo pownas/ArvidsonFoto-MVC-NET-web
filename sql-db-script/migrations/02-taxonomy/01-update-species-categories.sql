@@ -1,4 +1,4 @@
-/*
+﻿/*
     Adds approved species categories below the existing biological groups
     and moves only exact/explicitly mapped image captions to those new IDs.
 
@@ -15,6 +15,7 @@ CREATE TABLE #Species
 (
     ParentMenuId int NOT NULL,
     SpeciesName nvarchar(50) NOT NULL,
+    MenuUrlText nvarchar(50) NULL,
     PRIMARY KEY (ParentMenuId, SpeciesName)
 );
 
@@ -205,6 +206,22 @@ VALUES
     (35, N'Vårtbitare'),
     (6, N'Blåstång');
 
+UPDATE #Species
+SET MenuUrlText = REPLACE(
+    REPLACE(
+        REPLACE(
+            LOWER(TRANSLATE(SpeciesName, N'ÅÄÖåäöÉé', N'AAOaaoEe')),
+            N' ',
+            N'-'
+        ),
+        N'''',
+        N''
+    ),
+    N'.',
+    N''
+);
+
+-- Exact same-category captions are already handled by #Species above.
 CREATE TABLE #CaptionAliases
 (
     SourceCategoryId int NOT NULL,
@@ -282,13 +299,11 @@ VALUES
     (37, 37, N'hona', N'Övriga skalbaggar'),
     (37, 37, N'Långhorning', N'Långhorningar'),
     (37, 37, N'Nyckelpiga', N'Nyckelpigor'),
-    (37, 37, N'Taggbock', N'Taggbock'),
     (37, 37, N'Vivel', N'Vivlar'),
     (37, 37, N'Grön Sandjägare', N'Grön sandjägare'),
     (37, 37, N'Myskbock, parande', N'Myskbock'),
     (37, 37, N'Smedbock (även kallad större vedbock)', N'Smedbock'),
     (35, 35, N'Bi på födosök', N'Bin'),
-    (35, 35, N'Bin', N'Bin'),
     (35, 35, N'Broms', N'Bromsar'),
     (35, 35, N'Bärfis', N'Bärfisar'),
     (35, 35, N'Fluga', N'Flugor'),
@@ -314,28 +329,34 @@ IF EXISTS
 (
     SELECT 1
     FROM #Species AS s
-    CROSS APPLY
-    (
-        VALUES
-        (
-            REPLACE(
-                REPLACE(
-                    REPLACE(
-                        LOWER(TRANSLATE(s.SpeciesName, N'ÅÄÖåäöÉé', N'AAOaaoEe')),
-                        N' ',
-                        N'-'
-                    ),
-                    N'''',
-                    N''
-                ),
-                N'.',
-                N''
-            )
-        )
-    ) AS generated(MenuUrlText)
-    WHERE generated.MenuUrlText COLLATE Latin1_General_100_BIN2 LIKE N'%[^a-z0-9,-]%'
+    WHERE s.MenuUrlText IS NULL
+       OR s.MenuUrlText COLLATE Latin1_General_100_BIN2 LIKE N'%[^a-z0-9,-]%'
 )
     THROW 51002, 'A species name generates a non-ASCII folder slug. Correct the transliteration map before applying.', 1;
+
+IF EXISTS
+(
+    SELECT s.ParentMenuId, s.MenuUrlText
+    FROM #Species AS s
+    GROUP BY s.ParentMenuId, s.MenuUrlText
+    HAVING COUNT_BIG(*) > 1
+)
+OR EXISTS
+(
+    SELECT 1
+    FROM #Species AS s
+    INNER JOIN dbo.tbl_menu AS existing
+        ON existing.menu_mainID = s.ParentMenuId
+       AND LOWER(existing.menu_URLtext) COLLATE Latin1_General_100_BIN2 = s.MenuUrlText COLLATE Latin1_General_100_BIN2
+    WHERE NOT EXISTS
+    (
+        SELECT 1
+        FROM dbo.tbl_menu AS sameSpecies
+        WHERE sameSpecies.menu_mainID = s.ParentMenuId
+          AND sameSpecies.menu_text = s.SpeciesName
+    )
+)
+    THROW 51004, 'Multiple categories would use the same sibling folder slug. Resolve the collision before applying.', 1;
 
 IF EXISTS
 (
@@ -347,6 +368,18 @@ IF EXISTS
     WHERE s.SpeciesName IS NULL
 )
     THROW 51001, 'A caption alias points to a species absent from #Species.', 1;
+
+IF EXISTS
+(
+    SELECT 1
+    FROM #CaptionAliases AS a
+    INNER JOIN #Species AS s
+        ON s.ParentMenuId = a.ParentMenuId
+       AND s.SpeciesName COLLATE Latin1_General_100_BIN2 = a.SpeciesName COLLATE Latin1_General_100_BIN2
+    WHERE a.SourceCategoryId = a.ParentMenuId
+      AND LTRIM(RTRIM(a.Caption)) COLLATE Latin1_General_100_BIN2 = s.SpeciesName COLLATE Latin1_General_100_BIN2
+)
+    THROW 51003, 'An exact same-category caption is already handled by #Species; remove the redundant alias.', 1;
 
 CREATE TABLE #ImagePlan
 (
@@ -437,8 +470,12 @@ BEGIN TRY
         SELECT
             r.ParentMenuId,
             r.SpeciesName,
+            s.MenuUrlText,
             ROW_NUMBER() OVER (ORDER BY r.ParentMenuId, r.SpeciesName) AS RowNumber
         FROM RequiredSpecies AS r
+        INNER JOIN #Species AS s
+            ON s.ParentMenuId = r.ParentMenuId
+           AND s.SpeciesName = r.SpeciesName
         WHERE NOT EXISTS
         (
             SELECT 1
@@ -466,19 +503,7 @@ BEGIN TRY
         @LastMenuId + CONVERT(int, missing.RowNumber),
         missing.ParentMenuId,
         missing.SpeciesName,
-        REPLACE(
-            REPLACE(
-                REPLACE(
-                LOWER(TRANSLATE(missing.SpeciesName, N'ÅÄÖåäöÉé', N'AAOaaoEe')),
-                    N' ',
-                    N'-'
-                ),
-                N'''',
-                N''
-            ),
-            N'.',
-            N''
-        ),
+        missing.MenuUrlText,
         GETDATE(),
         NULL,
         0,
