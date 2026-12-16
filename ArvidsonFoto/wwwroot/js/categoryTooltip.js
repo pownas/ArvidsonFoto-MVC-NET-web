@@ -139,8 +139,8 @@ import { Popover } from '../lib/bootstrap/js/bootstrap.bundle.min.js?v=6.0.0-alp
         return {
             trigger: 'manual',
             html: true,
-            placement: 'right',
-            fallbackPlacements: ['left', 'bottom', 'top'],
+            placement: 'left',
+            fallbackPlacements: ['bottom', 'top'],
             container: 'body',
             content: content,
             template: '<div class="popover category-tooltip-popover" role="tooltip"><div class="popover-arrow"></div><div class="popover-body"></div></div>',
