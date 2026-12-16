@@ -370,24 +370,8 @@ public class ApiImageService(ILogger<ApiImageService> logger, ArvidsonFotoCoreDb
                 return [];
             }
 
-            var images = _entityContext.TblImages
-                        .Where(i => i.ImageCategoryId == categoryID
-                                 || i.ImageFamilyId == categoryID
-                                 || i.ImageMainFamilyId == categoryID)
-                        .ToList();
-
-            // If no direct images found, check descendant categories (e.g. parent category like "Fåglar")
-            if (images.Count == 0)
-            {
-                var descendantIds = apiCategoryService.GetAllDescendantCategoryIds(categoryID);
-                if (descendantIds.Count != 0)
-                {
-                    images = [.. _entityContext.TblImages
-                        .Where(i => (i.ImageCategoryId.HasValue && descendantIds.Contains(i.ImageCategoryId.Value))
-                                 || (i.ImageFamilyId.HasValue && descendantIds.Contains(i.ImageFamilyId.Value))
-                                 || (i.ImageMainFamilyId.HasValue && descendantIds.Contains(i.ImageMainFamilyId.Value)))];
-                }
-            }
+            var descendantIds = apiCategoryService.GetAllDescendantCategoryIds(categoryID);
+            var images = GetCategoryImageQuery(categoryID, descendantIds).ToList();
 
             // Early return if no images found
             if (images.Count == 0)
@@ -461,36 +445,14 @@ public class ApiImageService(ILogger<ApiImageService> logger, ArvidsonFotoCoreDb
 
             activity?.SetTag("arvidsonfoto.page.number", page);
             activity?.SetTag("arvidsonfoto.page.size", pageSize);
-            activity?.SetTag("arvidsonfoto.image.descendants", false);
-            // Try direct category images first (materialised to avoid a second .Any() round-trip)
-            var images = _entityContext.TblImages
-                        .Where(i => i.ImageCategoryId == categoryID
-                                 || i.ImageFamilyId == categoryID
-                                 || i.ImageMainFamilyId == categoryID)
-                        .OrderByDescending(i => i.ImageId)
-                        .ThenByDescending(i => i.ImageDate)
-                        .Skip((page - 1) * pageSize)
-                        .Take(pageSize)
-                        .ToList();
-
-            // If no direct images found on this page, check whether there are descendant categories
-            // (e.g. a parent category like "Fåglar" that has no images assigned directly)
-            if (images.Count == 0)
-            {
-                var descendantIds = apiCategoryService.GetAllDescendantCategoryIds(categoryID);
-                if (descendantIds.Count != 0)
-                {
-                    activity?.SetTag("arvidsonfoto.image.descendants", true);
-                    images = [.. _entityContext.TblImages
-                        .Where(i => (i.ImageCategoryId.HasValue && descendantIds.Contains(i.ImageCategoryId.Value))
-                                 || (i.ImageFamilyId.HasValue && descendantIds.Contains(i.ImageFamilyId.Value))
-                                 || (i.ImageMainFamilyId.HasValue && descendantIds.Contains(i.ImageMainFamilyId.Value)))
-                        .OrderByDescending(i => i.ImageId)
-                        .ThenByDescending(i => i.ImageDate)
-                        .Skip((page - 1) * pageSize)
-                        .Take(pageSize)];
-                }
-            }
+            var descendantIds = apiCategoryService.GetAllDescendantCategoryIds(categoryID);
+            activity?.SetTag("arvidsonfoto.image.descendants", descendantIds.Count != 0);
+            var images = GetCategoryImageQuery(categoryID, descendantIds)
+                .OrderByDescending(i => i.ImageId)
+                .ThenByDescending(i => i.ImageDate)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
 
             activity?.SetTag("arvidsonfoto.result.count", images.Count);
             if (activity is not null)
@@ -684,27 +646,9 @@ public class ApiImageService(ILogger<ApiImageService> logger, ArvidsonFotoCoreDb
         activity?.SetTag("arvidsonfoto.image.descendants", false);
         try
         {
-            var imagesCategoryCount = _entityContext.TblImages.Count(x => x.ImageCategoryId == categoryId);
-            var imagesFamilyCount = _entityContext.TblImages.Count(x => x.ImageFamilyId == categoryId);
-            var imagesMainFamilyCount = _entityContext.TblImages.Count(x => x.ImageMainFamilyId == categoryId);
-            var totalImagesForCategoryId = imagesCategoryCount + imagesFamilyCount + imagesMainFamilyCount;
-            activity?.SetTag("arvidsonfoto.image.direct_count", imagesCategoryCount);
-            activity?.SetTag("arvidsonfoto.image.family_count", imagesFamilyCount);
-            activity?.SetTag("arvidsonfoto.image.main_family_count", imagesMainFamilyCount);
-
-            // If no direct images, count from all descendant categories
-            if (totalImagesForCategoryId == 0)
-            {
-                var descendantIds = apiCategoryService.GetAllDescendantCategoryIds(categoryId);
-                if (descendantIds.Count != 0)
-                {
-                    activity?.SetTag("arvidsonfoto.image.descendants", true);
-                    totalImagesForCategoryId = _entityContext.TblImages
-                        .Count(x => (x.ImageCategoryId.HasValue && descendantIds.Contains(x.ImageCategoryId.Value))
-                                 || (x.ImageFamilyId.HasValue && descendantIds.Contains(x.ImageFamilyId.Value))
-                                 || (x.ImageMainFamilyId.HasValue && descendantIds.Contains(x.ImageMainFamilyId.Value)));
-                }
-            }
+            var descendantIds = apiCategoryService.GetAllDescendantCategoryIds(categoryId);
+            activity?.SetTag("arvidsonfoto.image.descendants", descendantIds.Count != 0);
+            var totalImagesForCategoryId = GetCategoryImageQuery(categoryId, descendantIds).Count();
 
             activity?.SetTag("arvidsonfoto.result.count", totalImagesForCategoryId);
             if (activity is not null)
@@ -718,6 +662,17 @@ public class ApiImageService(ILogger<ApiImageService> logger, ArvidsonFotoCoreDb
             AppTelemetry.RecordError(activity, exception);
             throw;
         }
+    }
+
+    private IQueryable<TblImage> GetCategoryImageQuery(int categoryId, List<int> descendantCategoryIds)
+    {
+        return _entityContext.TblImages.Where(image =>
+            image.ImageCategoryId == categoryId ||
+            image.ImageFamilyId == categoryId ||
+            image.ImageMainFamilyId == categoryId ||
+            (image.ImageCategoryId.HasValue && descendantCategoryIds.Contains(image.ImageCategoryId.Value)) ||
+            (image.ImageFamilyId.HasValue && descendantCategoryIds.Contains(image.ImageFamilyId.Value)) ||
+            (image.ImageMainFamilyId.HasValue && descendantCategoryIds.Contains(image.ImageMainFamilyId.Value)));
     }
 
     /// <summary>

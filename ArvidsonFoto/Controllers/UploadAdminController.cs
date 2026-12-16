@@ -209,9 +209,18 @@ public class UploadAdminController(
             }
 
             var selectedCategory = _categoryService.GetById(model.ImageArt)!;
-            model.ImageFamilj = selectedCategory.ParentCategoryId;
-            model.ImageHuvudfamilj = selectedCategory.ParentCategoryId is int parentId
-                ? _categoryService.GetById(parentId)?.ParentCategoryId
+            var familyCategory = selectedCategory.ParentCategoryId is int familyId
+                ? _categoryService.GetById(familyId)
+                : null;
+            // Legacy image-family fields omit top-level categories such as Fåglar.
+            model.ImageFamilj = familyCategory?.ParentCategoryId is > 0
+                ? familyCategory.CategoryId
+                : null;
+            var mainFamilyCategory = familyCategory?.ParentCategoryId is int mainFamilyId
+                ? _categoryService.GetById(mainFamilyId)
+                : null;
+            model.ImageHuvudfamilj = mainFamilyCategory?.ParentCategoryId is > 0
+                ? mainFamilyCategory.CategoryId
                 : null;
 
             Core.Models.TblImage newImage = new()
