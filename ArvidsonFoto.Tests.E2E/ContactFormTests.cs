@@ -87,6 +87,24 @@ public sealed class ContactFormTests(E2EWebApplicationFactory app) : IAsyncLifet
         await page.CloseAsync();
     }
 
+    [Theory]
+    [InlineData("/Info/Kontakta")]
+    [InlineData("/Info/Kop_av_bilder")]
+    public async Task ContactAndPurchaseForms_KeepCaptchaInline(string path)
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync($"{BaseUrl}{path}");
+        const string captchaIsInline = "() => { const input = document.querySelector(\"input[aria-describedby='validationCode']\"); const image = input.parentElement.querySelector(\"img\"); const inputBounds = input.getBoundingClientRect(); const imageBounds = image.getBoundingClientRect(); return imageBounds.left >= inputBounds.right && Math.abs((imageBounds.top + imageBounds.height / 2) - (inputBounds.top + inputBounds.height / 2)) < 1; }";
+
+        Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
+
+        await page.SetViewportSizeAsync(390, 844);
+        Assert.True(await page.EvaluateAsync<bool>(captchaIsInline));
+        Assert.True(await page.EvaluateAsync<bool>("() => document.documentElement.scrollWidth <= window.innerWidth"));
+
+        await page.CloseAsync();
+    }
+
     [Fact]
     public async Task ContactForm_ShowsValidationErrors_WhenFieldsEmpty()
     {
