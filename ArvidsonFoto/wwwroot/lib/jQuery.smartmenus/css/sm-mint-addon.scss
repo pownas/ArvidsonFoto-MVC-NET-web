@@ -42,7 +42,7 @@
 }
 
 /* färger på mobile-nav */
-@media (max-width: 767px) {
+@media (max-width: 539px) {
     .sm-mint a:hover, .sm-mint a:focus, .sm-mint a:active {
         color: #ccc;
         background: #333
@@ -63,7 +63,7 @@
 }
 
 
-@media (min-width: 768px) {
+@media (min-width: 540px) {
     #main-menu {
         float: right;
         clear: none;
@@ -159,7 +159,7 @@
     display: block;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 540px) {
     /* hide the button in desktop view */
     .main-menu-btn {
         position: absolute;
