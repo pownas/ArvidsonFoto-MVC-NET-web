@@ -145,8 +145,8 @@ header {
     }
 
     #main-menu > li > a {
-        padding-left: 4px;
-        padding-right: 4px;
+        padding-left: 8px;
+        padding-right: 8px;
     }
 
     #main-menu > li > a.has-submenu {
@@ -162,8 +162,8 @@ header {
 @media (min-width: 540px) and (max-width: 767px) {
     #main-menu > li > a {
         font-size: 12px;
-        padding-left: 2px;
-        padding-right: 2px;
+        padding-left: 4px;
+        padding-right: 4px;
     }
 
     #main-menu > li > a.has-submenu {
